@@ -15,6 +15,7 @@ import { setAccessToken, setRefreshToken, setUserId, setUserEmail, setAdminProfi
 import { useSessionStore } from "@/stores/sessionStore";
 import { useSessionStoreHydrated } from "@/hooks/useSessionStoreHydrated";
 import { SessionHydrationFallback } from "@/components/auth/SessionHydrationFallback";
+import diaspoplugLogo from "@/assets/diaspoplug-logo.svg";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -142,12 +143,9 @@ export default function Login() {
         <div className="w-full max-w-md space-y-8">
           {/* Logo */}
           <div className="text-center">
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <div className="h-12 w-12 rounded-xl bg-primary flex items-center justify-center">
-                <span className="text-2xl font-bold text-primary-foreground">D</span>
-              </div>
-            </div>
-            <h1 className="text-2xl font-bold text-foreground">DiaspoPlug</h1>
+            {/* The logo carries the wordmark; the heading stays for screen readers. */}
+            <img src={diaspoplugLogo} alt="" className="mx-auto mb-1 h-32 w-auto" />
+            <h1 className="sr-only">DiaspoPlug</h1>
             <p className="text-sm text-muted-foreground">Admin Portal</p>
           </div>
 
