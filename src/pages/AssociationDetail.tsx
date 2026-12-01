@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { Button } from "@/components/ui/button";
+import { VerifiedToggle } from "@/components/orgApplications/VerifiedToggle";
 import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -66,7 +67,7 @@ export default function AssociationDetail() {
   const { toast } = useToast();
 
   // ── Live data ──────────────────────────────────────────────────────────────
-  const { data: assocData, loading: assocLoading } = useGetAssociation(id ?? null);
+  const { data: assocData, loading: assocLoading, refetch: refetchAssociation } = useGetAssociation(id ?? null);
   const association = assocData?.getAssociation;
 
   const countriesLabel =
@@ -390,6 +391,9 @@ export default function AssociationDetail() {
             <div className="flex items-center gap-3">
               <h1 className="text-2xl font-semibold text-foreground">{association?.name ?? "Association"}</h1>
               {getStatusBadge(association?.membershipStatus ?? "Active")}
+              {association?.isVerified && (
+                <Badge variant="outline" className="border-info text-info">{t("orgApplications.verified.badge")}</Badge>
+              )}
             </div>
             <div className="flex items-center gap-4 mt-1 text-sm text-muted-foreground">
               <span className="font-mono">{association?.id ?? "—"}</span>
@@ -398,6 +402,9 @@ export default function AssociationDetail() {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            {association && (
+              <VerifiedToggle kind="ASSOCIATION" id={association.id} isVerified={!!association.isVerified} onChanged={refetchAssociation} />
+            )}
             <Button variant="outline" onClick={() => setEditOpen(true)}>
               <Edit className="mr-2 h-4 w-4" /> Edit
             </Button>

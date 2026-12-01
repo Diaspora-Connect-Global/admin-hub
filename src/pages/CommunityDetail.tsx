@@ -75,6 +75,7 @@ import { CommunityVendorTab } from "@/components/community/CommunityVendorTab";
 import { CommunityServicesTab } from "@/components/community/CommunityServicesTab";
 import { CommunityAuditTab } from "@/components/community/CommunityAuditTab";
 import { EditCommunityDialog } from "@/components/community/EditCommunityDialog";
+import { VerifiedToggle } from "@/components/orgApplications/VerifiedToggle";
 import { SuspendCommunityDialog } from "@/components/community/SuspendCommunityDialog";
 import { LinkAssociationDialog, AssignAdminDialog } from "@/components/community/CommunityAdminDialogs";
 import { uploadCommunityAvatar, uploadCommunityCover } from "@/lib/communityImageUpload";
@@ -989,6 +990,9 @@ export default function CommunityDetail() {
                 {community.isSuspended && (
                   <Badge variant="destructive">{t("communities.suspended")}</Badge>
                 )}
+                {community.isVerified && (
+                  <Badge variant="outline" className="border-info text-info">{t("orgApplications.verified.badge")}</Badge>
+                )}
               </div>
               <p className="text-sm text-muted-foreground mt-1 flex items-center gap-1">
                 <Globe className="h-3 w-3" /> {countryLabel}
@@ -996,6 +1000,7 @@ export default function CommunityDetail() {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <VerifiedToggle kind="COMMUNITY" id={community.id} isVerified={!!community.isVerified} onChanged={refetch} />
             <Button variant="outline" onClick={() => setEditOpen(true)}><Edit className="mr-2 h-4 w-4" /> Edit</Button>
             <Button variant="outline" onClick={() => setLinkAssociationOpen(true)}><Link2 className="mr-2 h-4 w-4" /> Link Associations</Button>
             <Button variant="outline" onClick={() => setAssignAdminOpen(true)}><UserPlus className="mr-2 h-4 w-4" /> Assign Admins</Button>
