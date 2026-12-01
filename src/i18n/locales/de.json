@@ -80,7 +80,8 @@
     "circlePlans": "Circle-Tarife",
     "tasks": "Aufgaben",
     "moderation": "Moderation",
-    "payments": "Zahlungen"
+    "payments": "Zahlungen",
+    "communityApplications": "Applications"
   },
   "navSection": {
     "menu": "Hauptmenü",
@@ -1978,5 +1979,167 @@
     "errSend": "Der Code konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
     "successTitle": "Passwort festgelegt",
     "successBody": "Ihr Passwort wurde festgelegt. Melden Sie sich mit Ihrem neuen Passwort an."
+  },
+  "orgApplications": {
+    "nav": {
+      "badge_one": "{{count}} application waiting",
+      "badge_other": "{{count}} applications waiting"
+    },
+    "cancel": "Cancel",
+    "required": "This field is required.",
+    "internalNoteLabel": "Internal note (admins only, optional)",
+    "kind": {
+      "COMMUNITY": "Community",
+      "ASSOCIATION": "Association"
+    },
+    "status": {
+      "EMAIL_UNVERIFIED": "Email not confirmed",
+      "SUBMITTED": "Submitted",
+      "UNDER_REVIEW": "Under review",
+      "CHANGES_REQUESTED": "Changes requested",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "WITHDRAWN": "Withdrawn",
+      "SPAM": "Spam"
+    },
+    "docType": {
+      "REGISTRATION_CERTIFICATE": "Registration certificate",
+      "CONSTITUTION": "Constitution",
+      "OFFICIAL_LETTER": "Official letter",
+      "OTHER": "Other"
+    },
+    "columns": {
+      "reference": "Reference",
+      "kind": "Type",
+      "name": "Name",
+      "country": "Country",
+      "contact": "Contact",
+      "submitted": "Submitted",
+      "status": "Status"
+    },
+    "queue": {
+      "title": "Community & association applications",
+      "subtitle": "Review groups that asked to join the platform.",
+      "search": "Search",
+      "searchPlaceholder": "Name, reference or contact",
+      "statusFilter": "Status",
+      "allStatuses": "All statuses",
+      "searchStatuses": "Search statuses",
+      "kindFilter": "Type",
+      "allKinds": "All types",
+      "badgeOnly": "Verified badge requested",
+      "badgeRequested": "Verified badge requested",
+      "loading": "Loading...",
+      "error": "Could not load applications. Please try again.",
+      "empty": "No applications match these filters.",
+      "loadMore": "Load more"
+    },
+    "detail": {
+      "loading": "Loading application...",
+      "error": "Could not load this application.",
+      "notFound": "Application not found.",
+      "back": "Back to applications",
+      "application": "Application",
+      "description": "What the group does",
+      "publicLink": "Public link",
+      "opensNewTab": "(opens in a new tab)",
+      "contactName": "Contact name",
+      "contactRole": "Role",
+      "contactEmail": "Contact email",
+      "contactPhone": "Contact phone",
+      "documents": "Documents",
+      "noDocuments": "No documents were uploaded.",
+      "linksExpire": "Document links expire after 15 minutes. Use Refresh links to get new ones.",
+      "refreshLinks": "Refresh links",
+      "open": "Open",
+      "history": "History",
+      "decision": "Decision",
+      "decidedBy": "Decided by",
+      "decisionNote": "Note to the applicant",
+      "shownToApplicant": "Shown to the applicant.",
+      "badgeGranted": "Verified badge granted"
+    },
+    "checks": {
+      "title": "Checks",
+      "nameConflicts": "Name conflicts",
+      "none": "None",
+      "openFromEmail": "Open applications from this email",
+      "disposable": "Disposable email domain",
+      "hasAccount": "Applicant has an account",
+      "accountAge": "Yes, {{count}} days old",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "actions": {
+      "group": "Review actions",
+      "startReview": "Start review",
+      "requestChanges": "Request changes",
+      "approve": "Approve",
+      "reject": "Reject",
+      "markSpam": "Mark as spam"
+    },
+    "requestChangesDialog": {
+      "title": "Request changes",
+      "description": "The applicant will receive this note by email and can edit and resubmit.",
+      "label": "What needs to change (shown to the applicant)",
+      "submit": "Send request"
+    },
+    "rejectDialog": {
+      "title": "Reject application",
+      "description": "The applicant will receive this reason by email and may apply again.",
+      "label": "Reason (shown to the applicant)",
+      "submit": "Reject application"
+    },
+    "approveDialog": {
+      "title": "Approve application",
+      "description": {
+        "COMMUNITY": "This creates the community and invites the contact as its console admin.",
+        "ASSOCIATION": "This creates the association and invites the contact as its console admin."
+      },
+      "typeLabel": "Community type",
+      "typePlaceholder": "Choose a type",
+      "typeRequired": "Choose a community type to continue.",
+      "badgeLabel": "Grant Verified badge",
+      "badgeHelp": "Based on the documents the applicant uploaded.",
+      "badgeNoDocuments": "Not available: the applicant uploaded no documents.",
+      "submit": "Approve and create"
+    },
+    "spamDialog": {
+      "title": "Mark as spam",
+      "description": "This email address will be blocked from applying for 30 days. No email is sent to the applicant.",
+      "submit": "Mark as spam"
+    },
+    "approved": {
+      "title": "{{name}} was created",
+      "open": {
+        "COMMUNITY": "Open the community",
+        "ASSOCIATION": "Open the association"
+      },
+      "inviteFailed": "Invite email failed - add an admin manually."
+    },
+    "toast": {
+      "reviewStarted": "Review started",
+      "changesRequested": "Changes requested",
+      "approved": "Application approved",
+      "rejected": "Application rejected",
+      "spam": "Marked as spam"
+    },
+    "verified": {
+      "label": "Verified",
+      "badge": "Verified",
+      "granted": "Verified badge granted",
+      "removed": "Verified badge removed",
+      "failed": "Could not change the Verified badge"
+    },
+    "errors": {
+      "actionFailed": "Action failed",
+      "GENERIC": "Something went wrong. Please try again.",
+      "ALREADY_DECIDED": "Another admin already decided this application.",
+      "NOT_FOUND": "This application no longer exists.",
+      "VALIDATION_FAILED": "Some of the information was not accepted. Please check it and try again.",
+      "NAME_TAKEN": "An organisation with this name already exists.",
+      "RATE_LIMITED": "Too many requests. Please wait a moment.",
+      "NOT_ENABLED": "Organisation applications are not enabled yet."
+    }
   }
 }

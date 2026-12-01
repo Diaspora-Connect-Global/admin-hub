@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ChevronLeft, ChevronRight, LogOut } from "lucide-react";
+import { OrgApplicationsNavBadge } from "@/components/orgApplications/OrgApplicationsNavBadge";
 import { TasksNavBadge } from "@/components/tasks/TasksNavBadge";
 import { cn } from "@/lib/utils";
 import { activeNavItemId, resolveNavGroups } from "./navGroups";
@@ -73,11 +74,12 @@ function SidebarContent({ collapsed = false, onToggleCollapse, onNavigate }: Sid
                       onClick={onNavigate}
                       aria-current={active ? "page" : undefined}
                       aria-label={collapsed ? t(item.titleKey) : undefined}
-                      className={cn("sidebar-item", active ? "sidebar-item-active" : "sidebar-item-inactive", item.id === "tasks" && collapsed && "relative")}
+                      className={cn("sidebar-item", active ? "sidebar-item-active" : "sidebar-item-inactive", (item.id === "tasks" || item.id === "community_applications") && collapsed && "relative")}
                     >
                       <item.icon className={cn("w-5 h-5 flex-shrink-0", collapsed && "mx-auto")} />
                       {!collapsed && <span>{t(item.titleKey)}</span>}
                       {item.id === "tasks" && <TasksNavBadge collapsed={collapsed} />}
+                      {item.id === "community_applications" && <OrgApplicationsNavBadge collapsed={collapsed} />}
                     </Link>
                   </li>
                 );

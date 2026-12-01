@@ -29,6 +29,8 @@ const UserManagement = lazyRoute(() => import("./pages/UserManagement"));
 const UserDetail = lazyRoute(() => import("./pages/UserDetail"));
 const DeletionRequests = lazyRoute(() => import("./pages/DeletionRequests"));
 const KycVerifications = lazyRoute(() => import("./pages/KycVerifications"));
+const CommunityApplications = lazyRoute(() => import("./pages/CommunityApplications"));
+const CommunityApplicationDetail = lazyRoute(() => import("./pages/CommunityApplicationDetail"));
 const Associations = lazyRoute(() => import("./pages/Associations"));
 const AssociationDetail = lazyRoute(() => import("./pages/AssociationDetail"));
 const VendorManagement = lazyRoute(() => import("./pages/VendorManagement"));
@@ -97,6 +99,8 @@ const App = () => (
                   <Route path="/users/:id" element={<UserDetail />} />
                   <Route path="/deletion-requests" element={<DeletionRequests />} />
                   <Route path="/kyc" element={<KycVerifications />} />
+                  <Route path="/community-applications" element={<CommunityApplications />} />
+                  <Route path="/community-applications/:reference" element={<CommunityApplicationDetail />} />
                   <Route path="/chats" element={<ChatManagement />} />
                   <Route path="/escrow" element={<EscrowManagement />} />
                   {/* Escrow Wallet / Ledger / Payout (escrow-service) */}

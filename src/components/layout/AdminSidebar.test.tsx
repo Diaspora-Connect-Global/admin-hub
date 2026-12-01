@@ -16,6 +16,7 @@ vi.mock("@/hooks/auth/useAdminAuth", () => ({
   getPortalRoleTranslationKey: (): string => "roles.admin",
 }));
 vi.mock("@/components/tasks/TasksNavBadge", () => ({ TasksNavBadge: (): null => null }));
+vi.mock("@/components/orgApplications/OrgApplicationsNavBadge", () => ({ OrgApplicationsNavBadge: (): null => null }));
 
 import { AdminSidebarMobile } from "./AdminSidebar";
 import { activeNavItemId, resolveNavGroups } from "./navGroups";
@@ -31,7 +32,7 @@ const menu = () => screen.getByRole("navigation", { name: "Main menu" });
 const hrefs = () => within(menu()).getAllByRole("link").map((l) => l.getAttribute("href"));
 
 describe("AdminSidebar", () => {
-  it("groups a system admin's menu into 18 entries under headings", () => {
+  it("groups a system admin's menu into 19 entries under headings", () => {
     viewer.isSystemAdmin = true;
     viewer.scopedRole = null;
     renderAt("/");
@@ -47,7 +48,7 @@ describe("AdminSidebar", () => {
     expect(hrefs()).toEqual([
       "/", "/tasks",
       "/users",
-      "/communities", "/associations", "/circles",
+      "/communities", "/associations", "/community-applications", "/circles",
       "/moderation", "/events", "/opportunities",
       "/vendors", "/escrow",
       "/support", "/chats", "/notifications",
@@ -81,6 +82,17 @@ describe("AdminSidebar", () => {
     viewer.scopedRole = "COMMUNITY_ADMIN";
     renderAt("/communities");
     expect(hrefs()).toEqual(["/communities", "/events", "/opportunities"]);
+  });
+
+  it("hides the applications queue from scoped admins and lights it up on a detail route", () => {
+    viewer.isSystemAdmin = false;
+    viewer.scopedRole = "COMMUNITY_ADMIN";
+    renderAt("/communities");
+    expect(hrefs()).not.toContain("/community-applications");
+    viewer.isSystemAdmin = true;
+    viewer.scopedRole = null;
+    const groups = resolveNavGroups({ isSystemAdmin: true, scopedRole: null });
+    expect(activeNavItemId(groups, "/community-applications/ORG-7K3D9QXM")).toBe("community_applications");
   });
 
   it("styles the active entry without a coloured left border", () => {

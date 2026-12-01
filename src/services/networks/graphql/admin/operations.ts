@@ -722,6 +722,8 @@ export interface Community {
   enabledServices?: string[] | null;
   /** True while a platform suspension is in force (content, joining and discovery closed). */
   isSuspended?: boolean | null;
+  /** Verified badge (org-onboarding contract §3/§7). */
+  isVerified?: boolean | null;
 }
 
 /** CommunityListResponse (listCommunities). */
@@ -836,6 +838,7 @@ export const GET_COMMUNITY = gql`
       whoCanPost
       enabledServices
       isSuspended
+      isVerified
     }
   }
 `;
@@ -950,6 +953,8 @@ export interface AssociationMyMembership {
 export interface Association {
   id: string;
   name: string;
+  /** Verified badge (org-onboarding contract §3/§7). */
+  isVerified?: boolean | null;
   description?: string;
   visibility: "PUBLIC" | "PRIVATE";
   joinPolicy: "OPEN" | "REQUEST" | "APPROVAL" | "INVITE_ONLY" | "PAID";
@@ -1394,6 +1399,7 @@ export const GET_ASSOCIATION = gql`
       countriesServed
       enabledServices
       defaultGroupId
+      isVerified
       associationType {
         id
         name

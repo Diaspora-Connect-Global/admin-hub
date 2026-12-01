@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, Wallet, Settings, Bell, FileText, HeadphonesIcon, Shield, Store, Key, Activity, MessageSquare, Calendar, Briefcase, Landmark, CircleDot, ListChecks } from "lucide-react";
+import { LayoutDashboard, Users, Wallet, Settings, Bell, FileText, HeadphonesIcon, Shield, Store, Key, Activity, MessageSquare, Calendar, Briefcase, Landmark, CircleDot, ListChecks, ClipboardCheck } from "lucide-react";
 import { isNavItemVisible, type NavViewer, type NavVisibilityRules } from "@/lib/navVisibility";
 import { pathMatches, visibleSectionTabs, type SectionId } from "@/lib/navSections";
 
@@ -55,6 +55,8 @@ const navGroups: NavGroup[] = [
     items: [
       { id: "communities", titleKey: "nav.communities", icon: Users, path: "/communities", scopedRoles: ["COMMUNITY_ADMIN", "MODERATOR"] },
       { id: "associations", titleKey: "nav.associations", icon: Landmark, path: "/associations", scopedRoles: ["ASSOCIATION_ADMIN"] },
+      // Applications from new communities / associations; the routes sit behind RequireSystemAdmin.
+      { id: "community_applications", titleKey: "nav.communityApplications", icon: ClipboardCheck, path: "/community-applications", systemAdminOnly: true },
       // Circles · Plans
       { id: "circles", titleKey: "nav.circles", icon: CircleDot, path: "/circles", section: "circles" },
     ],
