@@ -81,7 +81,7 @@
     "tasks": "Taken",
     "moderation": "Moderatie",
     "payments": "Betalingen",
-    "communityApplications": "Applications"
+    "communityApplications": "Aanvragen"
   },
   "navSection": {
     "menu": "Hoofdmenu",
@@ -1982,164 +1982,164 @@
   },
   "orgApplications": {
     "nav": {
-      "badge_one": "{{count}} application waiting",
-      "badge_other": "{{count}} applications waiting"
+      "badge_one": "{{count}} aanvraag wacht",
+      "badge_other": "{{count}} aanvragen wachten"
     },
-    "cancel": "Cancel",
-    "required": "This field is required.",
-    "internalNoteLabel": "Internal note (admins only, optional)",
+    "cancel": "Annuleren",
+    "required": "Dit veld is verplicht.",
+    "internalNoteLabel": "Interne notitie (alleen voor beheerders, optioneel)",
     "kind": {
       "COMMUNITY": "Community",
-      "ASSOCIATION": "Association"
+      "ASSOCIATION": "Vereniging"
     },
     "status": {
-      "EMAIL_UNVERIFIED": "Email not confirmed",
-      "SUBMITTED": "Submitted",
-      "UNDER_REVIEW": "Under review",
-      "CHANGES_REQUESTED": "Changes requested",
-      "APPROVED": "Approved",
-      "REJECTED": "Rejected",
-      "WITHDRAWN": "Withdrawn",
+      "EMAIL_UNVERIFIED": "E-mailadres niet bevestigd",
+      "SUBMITTED": "Ingediend",
+      "UNDER_REVIEW": "In beoordeling",
+      "CHANGES_REQUESTED": "Wijzigingen gevraagd",
+      "APPROVED": "Goedgekeurd",
+      "REJECTED": "Afgewezen",
+      "WITHDRAWN": "Ingetrokken",
       "SPAM": "Spam"
     },
     "docType": {
-      "REGISTRATION_CERTIFICATE": "Registration certificate",
-      "CONSTITUTION": "Constitution",
-      "OFFICIAL_LETTER": "Official letter",
-      "OTHER": "Other"
+      "REGISTRATION_CERTIFICATE": "Inschrijvingsbewijs",
+      "CONSTITUTION": "Statuten",
+      "OFFICIAL_LETTER": "Officiële brief",
+      "OTHER": "Overig"
     },
     "columns": {
-      "reference": "Reference",
+      "reference": "Referentie",
       "kind": "Type",
-      "name": "Name",
-      "country": "Country",
+      "name": "Naam",
+      "country": "Land",
       "contact": "Contact",
-      "submitted": "Submitted",
+      "submitted": "Ingediend",
       "status": "Status"
     },
     "queue": {
-      "title": "Community & association applications",
-      "subtitle": "Review groups that asked to join the platform.",
-      "search": "Search",
-      "searchPlaceholder": "Name, reference or contact",
+      "title": "Aanvragen van communities en verenigingen",
+      "subtitle": "Beoordeel groepen die hebben gevraagd om zich bij het platform aan te sluiten.",
+      "search": "Zoeken",
+      "searchPlaceholder": "Naam, referentie of contactpersoon",
       "statusFilter": "Status",
-      "allStatuses": "All statuses",
-      "searchStatuses": "Search statuses",
+      "allStatuses": "Alle statussen",
+      "searchStatuses": "Statussen zoeken",
       "kindFilter": "Type",
-      "allKinds": "All types",
-      "badgeOnly": "Verified badge requested",
-      "badgeRequested": "Verified badge requested",
-      "loading": "Loading...",
-      "error": "Could not load applications. Please try again.",
-      "empty": "No applications match these filters.",
-      "loadMore": "Load more"
+      "allKinds": "Alle typen",
+      "badgeOnly": "Verified-badge aangevraagd",
+      "badgeRequested": "Verified-badge aangevraagd",
+      "loading": "Laden...",
+      "error": "Aanvragen konden niet worden geladen. Probeer het opnieuw.",
+      "empty": "Geen aanvragen komen overeen met deze filters.",
+      "loadMore": "Meer laden"
     },
     "detail": {
-      "loading": "Loading application...",
-      "error": "Could not load this application.",
-      "notFound": "Application not found.",
-      "back": "Back to applications",
-      "application": "Application",
-      "description": "What the group does",
-      "publicLink": "Public link",
-      "opensNewTab": "(opens in a new tab)",
-      "contactName": "Contact name",
-      "contactRole": "Role",
-      "contactEmail": "Contact email",
-      "contactPhone": "Contact phone",
-      "documents": "Documents",
-      "noDocuments": "No documents were uploaded.",
-      "linksExpire": "Document links expire after 15 minutes. Use Refresh links to get new ones.",
-      "refreshLinks": "Refresh links",
-      "open": "Open",
-      "history": "History",
-      "decision": "Decision",
-      "decidedBy": "Decided by",
-      "decisionNote": "Note to the applicant",
-      "shownToApplicant": "Shown to the applicant.",
-      "badgeGranted": "Verified badge granted"
+      "loading": "Aanvraag laden...",
+      "error": "Deze aanvraag kon niet worden geladen.",
+      "notFound": "Aanvraag niet gevonden.",
+      "back": "Terug naar aanvragen",
+      "application": "Aanvraag",
+      "description": "Wat de groep doet",
+      "publicLink": "Openbare link",
+      "opensNewTab": "(opent in een nieuw tabblad)",
+      "contactName": "Naam contactpersoon",
+      "contactRole": "Functie",
+      "contactEmail": "E-mailadres contactpersoon",
+      "contactPhone": "Telefoonnummer contactpersoon",
+      "documents": "Documenten",
+      "noDocuments": "Er zijn geen documenten geüpload.",
+      "linksExpire": "Documentlinks verlopen na 15 minuten. Gebruik Links vernieuwen om nieuwe te krijgen.",
+      "refreshLinks": "Links vernieuwen",
+      "open": "Openen",
+      "history": "Geschiedenis",
+      "decision": "Beslissing",
+      "decidedBy": "Beslist door",
+      "decisionNote": "Notitie voor de aanvrager",
+      "shownToApplicant": "Wordt aan de aanvrager getoond.",
+      "badgeGranted": "Verified-badge toegekend"
     },
     "checks": {
-      "title": "Checks",
-      "nameConflicts": "Name conflicts",
-      "none": "None",
-      "openFromEmail": "Open applications from this email",
-      "disposable": "Disposable email domain",
-      "hasAccount": "Applicant has an account",
-      "accountAge": "Yes, {{count}} days old",
-      "yes": "Yes",
-      "no": "No"
+      "title": "Controles",
+      "nameConflicts": "Naamconflicten",
+      "none": "Geen",
+      "openFromEmail": "Openstaande aanvragen met dit e-mailadres",
+      "disposable": "Wegwerp-e-maildomein",
+      "hasAccount": "Aanvrager heeft een account",
+      "accountAge": "Ja, {{count}} dagen oud",
+      "yes": "Ja",
+      "no": "Nee"
     },
     "actions": {
-      "group": "Review actions",
-      "startReview": "Start review",
-      "requestChanges": "Request changes",
-      "approve": "Approve",
-      "reject": "Reject",
-      "markSpam": "Mark as spam"
+      "group": "Beoordelingsacties",
+      "startReview": "Beoordeling starten",
+      "requestChanges": "Wijzigingen vragen",
+      "approve": "Goedkeuren",
+      "reject": "Afwijzen",
+      "markSpam": "Markeren als spam"
     },
     "requestChangesDialog": {
-      "title": "Request changes",
-      "description": "The applicant will receive this note by email and can edit and resubmit.",
-      "label": "What needs to change (shown to the applicant)",
-      "submit": "Send request"
+      "title": "Wijzigingen vragen",
+      "description": "De aanvrager ontvangt deze notitie per e-mail en kan de aanvraag aanpassen en opnieuw indienen.",
+      "label": "Wat moet worden gewijzigd (wordt aan de aanvrager getoond)",
+      "submit": "Verzoek versturen"
     },
     "rejectDialog": {
-      "title": "Reject application",
-      "description": "The applicant will receive this reason by email and may apply again.",
-      "label": "Reason (shown to the applicant)",
-      "submit": "Reject application"
+      "title": "Aanvraag afwijzen",
+      "description": "De aanvrager ontvangt deze reden per e-mail en kan opnieuw een aanvraag indienen.",
+      "label": "Reden (wordt aan de aanvrager getoond)",
+      "submit": "Aanvraag afwijzen"
     },
     "approveDialog": {
-      "title": "Approve application",
+      "title": "Aanvraag goedkeuren",
       "description": {
-        "COMMUNITY": "This creates the community and invites the contact as its console admin.",
-        "ASSOCIATION": "This creates the association and invites the contact as its console admin."
+        "COMMUNITY": "Hiermee wordt de community aangemaakt en de contactpersoon uitgenodigd als beheerder van de console.",
+        "ASSOCIATION": "Hiermee wordt de vereniging aangemaakt en de contactpersoon uitgenodigd als beheerder van de console."
       },
-      "typeLabel": "Community type",
-      "typePlaceholder": "Choose a type",
-      "typeRequired": "Choose a community type to continue.",
-      "badgeLabel": "Grant Verified badge",
-      "badgeHelp": "Based on the documents the applicant uploaded.",
-      "badgeNoDocuments": "Not available: the applicant uploaded no documents.",
-      "submit": "Approve and create"
+      "typeLabel": "Communitytype",
+      "typePlaceholder": "Kies een type",
+      "typeRequired": "Kies een communitytype om door te gaan.",
+      "badgeLabel": "Verified-badge toekennen",
+      "badgeHelp": "Gebaseerd op de documenten die de aanvrager heeft geüpload.",
+      "badgeNoDocuments": "Niet beschikbaar: de aanvrager heeft geen documenten geüpload.",
+      "submit": "Goedkeuren en aanmaken"
     },
     "spamDialog": {
-      "title": "Mark as spam",
-      "description": "This email address will be blocked from applying for 30 days. No email is sent to the applicant.",
-      "submit": "Mark as spam"
+      "title": "Markeren als spam",
+      "description": "Dit e-mailadres kan 30 dagen lang geen aanvraag indienen. Er wordt geen e-mail naar de aanvrager gestuurd.",
+      "submit": "Markeren als spam"
     },
     "approved": {
-      "title": "{{name}} was created",
+      "title": "{{name}} is aangemaakt",
       "open": {
-        "COMMUNITY": "Open the community",
-        "ASSOCIATION": "Open the association"
+        "COMMUNITY": "De community openen",
+        "ASSOCIATION": "De vereniging openen"
       },
-      "inviteFailed": "Invite email failed - add an admin manually."
+      "inviteFailed": "Uitnodigingsmail mislukt - voeg handmatig een beheerder toe."
     },
     "toast": {
-      "reviewStarted": "Review started",
-      "changesRequested": "Changes requested",
-      "approved": "Application approved",
-      "rejected": "Application rejected",
-      "spam": "Marked as spam"
+      "reviewStarted": "Beoordeling gestart",
+      "changesRequested": "Wijzigingen gevraagd",
+      "approved": "Aanvraag goedgekeurd",
+      "rejected": "Aanvraag afgewezen",
+      "spam": "Gemarkeerd als spam"
     },
     "verified": {
       "label": "Verified",
       "badge": "Verified",
-      "granted": "Verified badge granted",
-      "removed": "Verified badge removed",
-      "failed": "Could not change the Verified badge"
+      "granted": "Verified-badge toegekend",
+      "removed": "Verified-badge verwijderd",
+      "failed": "De Verified-badge kon niet worden gewijzigd"
     },
     "errors": {
-      "actionFailed": "Action failed",
-      "GENERIC": "Something went wrong. Please try again.",
-      "ALREADY_DECIDED": "Another admin already decided this application.",
-      "NOT_FOUND": "This application no longer exists.",
-      "VALIDATION_FAILED": "Some of the information was not accepted. Please check it and try again.",
-      "NAME_TAKEN": "An organisation with this name already exists.",
-      "RATE_LIMITED": "Too many requests. Please wait a moment.",
-      "NOT_ENABLED": "Organisation applications are not enabled yet."
+      "actionFailed": "Actie mislukt",
+      "GENERIC": "Er is iets misgegaan. Probeer het opnieuw.",
+      "ALREADY_DECIDED": "Een andere beheerder heeft al over deze aanvraag beslist.",
+      "NOT_FOUND": "Deze aanvraag bestaat niet meer.",
+      "VALIDATION_FAILED": "Een deel van de gegevens is niet geaccepteerd. Controleer ze en probeer het opnieuw.",
+      "NAME_TAKEN": "Er bestaat al een organisatie met deze naam.",
+      "RATE_LIMITED": "Te veel verzoeken. Wacht even.",
+      "NOT_ENABLED": "Organisatieaanvragen zijn nog niet ingeschakeld."
     }
   }
 }

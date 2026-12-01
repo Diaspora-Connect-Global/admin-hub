@@ -81,7 +81,7 @@
     "tasks": "Tareas",
     "moderation": "Moderación",
     "payments": "Pagos",
-    "communityApplications": "Applications"
+    "communityApplications": "Solicitudes"
   },
   "navSection": {
     "menu": "Menú principal",
@@ -1982,164 +1982,164 @@
   },
   "orgApplications": {
     "nav": {
-      "badge_one": "{{count}} application waiting",
-      "badge_other": "{{count}} applications waiting"
+      "badge_one": "{{count}} solicitud en espera",
+      "badge_other": "{{count}} solicitudes en espera"
     },
-    "cancel": "Cancel",
-    "required": "This field is required.",
-    "internalNoteLabel": "Internal note (admins only, optional)",
+    "cancel": "Cancelar",
+    "required": "Este campo es obligatorio.",
+    "internalNoteLabel": "Nota interna (solo para administradores, opcional)",
     "kind": {
-      "COMMUNITY": "Community",
-      "ASSOCIATION": "Association"
+      "COMMUNITY": "Comunidad",
+      "ASSOCIATION": "Asociación"
     },
     "status": {
-      "EMAIL_UNVERIFIED": "Email not confirmed",
-      "SUBMITTED": "Submitted",
-      "UNDER_REVIEW": "Under review",
-      "CHANGES_REQUESTED": "Changes requested",
-      "APPROVED": "Approved",
-      "REJECTED": "Rejected",
-      "WITHDRAWN": "Withdrawn",
+      "EMAIL_UNVERIFIED": "Correo sin confirmar",
+      "SUBMITTED": "Enviada",
+      "UNDER_REVIEW": "En revisión",
+      "CHANGES_REQUESTED": "Cambios solicitados",
+      "APPROVED": "Aprobada",
+      "REJECTED": "Rechazada",
+      "WITHDRAWN": "Retirada",
       "SPAM": "Spam"
     },
     "docType": {
-      "REGISTRATION_CERTIFICATE": "Registration certificate",
-      "CONSTITUTION": "Constitution",
-      "OFFICIAL_LETTER": "Official letter",
-      "OTHER": "Other"
+      "REGISTRATION_CERTIFICATE": "Certificado de registro",
+      "CONSTITUTION": "Estatutos",
+      "OFFICIAL_LETTER": "Carta oficial",
+      "OTHER": "Otro"
     },
     "columns": {
-      "reference": "Reference",
-      "kind": "Type",
-      "name": "Name",
-      "country": "Country",
-      "contact": "Contact",
-      "submitted": "Submitted",
-      "status": "Status"
+      "reference": "Referencia",
+      "kind": "Tipo",
+      "name": "Nombre",
+      "country": "País",
+      "contact": "Contacto",
+      "submitted": "Enviada",
+      "status": "Estado"
     },
     "queue": {
-      "title": "Community & association applications",
-      "subtitle": "Review groups that asked to join the platform.",
-      "search": "Search",
-      "searchPlaceholder": "Name, reference or contact",
-      "statusFilter": "Status",
-      "allStatuses": "All statuses",
-      "searchStatuses": "Search statuses",
-      "kindFilter": "Type",
-      "allKinds": "All types",
-      "badgeOnly": "Verified badge requested",
-      "badgeRequested": "Verified badge requested",
-      "loading": "Loading...",
-      "error": "Could not load applications. Please try again.",
-      "empty": "No applications match these filters.",
-      "loadMore": "Load more"
+      "title": "Solicitudes de comunidades y asociaciones",
+      "subtitle": "Revisa los grupos que han pedido unirse a la plataforma.",
+      "search": "Buscar",
+      "searchPlaceholder": "Nombre, referencia o contacto",
+      "statusFilter": "Estado",
+      "allStatuses": "Todos los estados",
+      "searchStatuses": "Buscar estados",
+      "kindFilter": "Tipo",
+      "allKinds": "Todos los tipos",
+      "badgeOnly": "Insignia de verificado solicitada",
+      "badgeRequested": "Insignia de verificado solicitada",
+      "loading": "Cargando...",
+      "error": "No se pudieron cargar las solicitudes. Inténtalo de nuevo.",
+      "empty": "Ninguna solicitud coincide con estos filtros.",
+      "loadMore": "Cargar más"
     },
     "detail": {
-      "loading": "Loading application...",
-      "error": "Could not load this application.",
-      "notFound": "Application not found.",
-      "back": "Back to applications",
-      "application": "Application",
-      "description": "What the group does",
-      "publicLink": "Public link",
-      "opensNewTab": "(opens in a new tab)",
-      "contactName": "Contact name",
-      "contactRole": "Role",
-      "contactEmail": "Contact email",
-      "contactPhone": "Contact phone",
-      "documents": "Documents",
-      "noDocuments": "No documents were uploaded.",
-      "linksExpire": "Document links expire after 15 minutes. Use Refresh links to get new ones.",
-      "refreshLinks": "Refresh links",
-      "open": "Open",
-      "history": "History",
-      "decision": "Decision",
-      "decidedBy": "Decided by",
-      "decisionNote": "Note to the applicant",
-      "shownToApplicant": "Shown to the applicant.",
-      "badgeGranted": "Verified badge granted"
+      "loading": "Cargando solicitud...",
+      "error": "No se pudo cargar esta solicitud.",
+      "notFound": "Solicitud no encontrada.",
+      "back": "Volver a las solicitudes",
+      "application": "Solicitud",
+      "description": "Qué hace el grupo",
+      "publicLink": "Enlace público",
+      "opensNewTab": "(se abre en una pestaña nueva)",
+      "contactName": "Nombre del contacto",
+      "contactRole": "Cargo",
+      "contactEmail": "Correo del contacto",
+      "contactPhone": "Teléfono del contacto",
+      "documents": "Documentos",
+      "noDocuments": "No se subió ningún documento.",
+      "linksExpire": "Los enlaces de los documentos caducan a los 15 minutos. Usa Actualizar enlaces para obtener otros nuevos.",
+      "refreshLinks": "Actualizar enlaces",
+      "open": "Abrir",
+      "history": "Historial",
+      "decision": "Decisión",
+      "decidedBy": "Decidido por",
+      "decisionNote": "Nota para el solicitante",
+      "shownToApplicant": "Se muestra al solicitante.",
+      "badgeGranted": "Insignia de verificado concedida"
     },
     "checks": {
-      "title": "Checks",
-      "nameConflicts": "Name conflicts",
-      "none": "None",
-      "openFromEmail": "Open applications from this email",
-      "disposable": "Disposable email domain",
-      "hasAccount": "Applicant has an account",
-      "accountAge": "Yes, {{count}} days old",
-      "yes": "Yes",
+      "title": "Comprobaciones",
+      "nameConflicts": "Conflictos de nombre",
+      "none": "Ninguno",
+      "openFromEmail": "Solicitudes abiertas con este correo",
+      "disposable": "Dominio de correo desechable",
+      "hasAccount": "El solicitante tiene una cuenta",
+      "accountAge": "Sí, con {{count}} días de antigüedad",
+      "yes": "Sí",
       "no": "No"
     },
     "actions": {
-      "group": "Review actions",
-      "startReview": "Start review",
-      "requestChanges": "Request changes",
-      "approve": "Approve",
-      "reject": "Reject",
-      "markSpam": "Mark as spam"
+      "group": "Acciones de revisión",
+      "startReview": "Iniciar revisión",
+      "requestChanges": "Solicitar cambios",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "markSpam": "Marcar como spam"
     },
     "requestChangesDialog": {
-      "title": "Request changes",
-      "description": "The applicant will receive this note by email and can edit and resubmit.",
-      "label": "What needs to change (shown to the applicant)",
-      "submit": "Send request"
+      "title": "Solicitar cambios",
+      "description": "El solicitante recibirá esta nota por correo y podrá editar y volver a enviar la solicitud.",
+      "label": "Qué hay que cambiar (se muestra al solicitante)",
+      "submit": "Enviar solicitud"
     },
     "rejectDialog": {
-      "title": "Reject application",
-      "description": "The applicant will receive this reason by email and may apply again.",
-      "label": "Reason (shown to the applicant)",
-      "submit": "Reject application"
+      "title": "Rechazar solicitud",
+      "description": "El solicitante recibirá este motivo por correo y podrá volver a presentar una solicitud.",
+      "label": "Motivo (se muestra al solicitante)",
+      "submit": "Rechazar solicitud"
     },
     "approveDialog": {
-      "title": "Approve application",
+      "title": "Aprobar solicitud",
       "description": {
-        "COMMUNITY": "This creates the community and invites the contact as its console admin.",
-        "ASSOCIATION": "This creates the association and invites the contact as its console admin."
+        "COMMUNITY": "Esto crea la comunidad e invita al contacto como administrador de su consola.",
+        "ASSOCIATION": "Esto crea la asociación e invita al contacto como administrador de su consola."
       },
-      "typeLabel": "Community type",
-      "typePlaceholder": "Choose a type",
-      "typeRequired": "Choose a community type to continue.",
-      "badgeLabel": "Grant Verified badge",
-      "badgeHelp": "Based on the documents the applicant uploaded.",
-      "badgeNoDocuments": "Not available: the applicant uploaded no documents.",
-      "submit": "Approve and create"
+      "typeLabel": "Tipo de comunidad",
+      "typePlaceholder": "Elige un tipo",
+      "typeRequired": "Elige un tipo de comunidad para continuar.",
+      "badgeLabel": "Conceder insignia de verificado",
+      "badgeHelp": "Según los documentos que subió el solicitante.",
+      "badgeNoDocuments": "No disponible: el solicitante no subió ningún documento.",
+      "submit": "Aprobar y crear"
     },
     "spamDialog": {
-      "title": "Mark as spam",
-      "description": "This email address will be blocked from applying for 30 days. No email is sent to the applicant.",
-      "submit": "Mark as spam"
+      "title": "Marcar como spam",
+      "description": "Esta dirección de correo no podrá presentar solicitudes durante 30 días. No se envía ningún correo al solicitante.",
+      "submit": "Marcar como spam"
     },
     "approved": {
-      "title": "{{name}} was created",
+      "title": "Se creó {{name}}",
       "open": {
-        "COMMUNITY": "Open the community",
-        "ASSOCIATION": "Open the association"
+        "COMMUNITY": "Abrir la comunidad",
+        "ASSOCIATION": "Abrir la asociación"
       },
-      "inviteFailed": "Invite email failed - add an admin manually."
+      "inviteFailed": "Falló el correo de invitación: añade un administrador manualmente."
     },
     "toast": {
-      "reviewStarted": "Review started",
-      "changesRequested": "Changes requested",
-      "approved": "Application approved",
-      "rejected": "Application rejected",
-      "spam": "Marked as spam"
+      "reviewStarted": "Revisión iniciada",
+      "changesRequested": "Cambios solicitados",
+      "approved": "Solicitud aprobada",
+      "rejected": "Solicitud rechazada",
+      "spam": "Marcada como spam"
     },
     "verified": {
-      "label": "Verified",
-      "badge": "Verified",
-      "granted": "Verified badge granted",
-      "removed": "Verified badge removed",
-      "failed": "Could not change the Verified badge"
+      "label": "Verificado",
+      "badge": "Verificado",
+      "granted": "Insignia de verificado concedida",
+      "removed": "Insignia de verificado retirada",
+      "failed": "No se pudo cambiar la insignia de verificado"
     },
     "errors": {
-      "actionFailed": "Action failed",
-      "GENERIC": "Something went wrong. Please try again.",
-      "ALREADY_DECIDED": "Another admin already decided this application.",
-      "NOT_FOUND": "This application no longer exists.",
-      "VALIDATION_FAILED": "Some of the information was not accepted. Please check it and try again.",
-      "NAME_TAKEN": "An organisation with this name already exists.",
-      "RATE_LIMITED": "Too many requests. Please wait a moment.",
-      "NOT_ENABLED": "Organisation applications are not enabled yet."
+      "actionFailed": "La acción falló",
+      "GENERIC": "Algo salió mal. Inténtalo de nuevo.",
+      "ALREADY_DECIDED": "Otro administrador ya decidió esta solicitud.",
+      "NOT_FOUND": "Esta solicitud ya no existe.",
+      "VALIDATION_FAILED": "Algunos datos no fueron aceptados. Compruébalos e inténtalo de nuevo.",
+      "NAME_TAKEN": "Ya existe una organización con este nombre.",
+      "RATE_LIMITED": "Demasiadas solicitudes. Espera un momento.",
+      "NOT_ENABLED": "Las solicitudes de organizaciones aún no están habilitadas."
     }
   }
 }
