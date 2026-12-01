@@ -1993,7 +1993,6 @@
       "ASSOCIATION": "Association"
     },
     "status": {
-      "EMAIL_UNVERIFIED": "Email not confirmed",
       "SUBMITTED": "Submitted",
       "UNDER_REVIEW": "Under review",
       "CHANGES_REQUESTED": "Changes requested",
@@ -2106,7 +2105,7 @@
     },
     "spamDialog": {
       "title": "Mark as spam",
-      "description": "This email address will be blocked from applying for 30 days. No email is sent to the applicant.",
+      "description": "This account will be blocked from applying for 30 days. No email is sent to the applicant.",
       "submit": "Mark as spam"
     },
     "approved": {

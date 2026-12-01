@@ -3,7 +3,6 @@ import { taskErrorCode } from "@/lib/adminTasks";
 
 export type OrgKind = "COMMUNITY" | "ASSOCIATION";
 export const ORG_STATUSES = [
-  "EMAIL_UNVERIFIED",
   "SUBMITTED",
   "UNDER_REVIEW",
   "CHANGES_REQUESTED",
@@ -14,7 +13,7 @@ export const ORG_STATUSES = [
 ] as const;
 export type OrgApplicationStatus = (typeof ORG_STATUSES)[number];
 
-/** Statuses the review queue shows by default (contract §2: open, minus the unconfirmed-email ones). */
+/** Statuses the review queue shows by default (contract v2: every open status; applying requires an account). */
 export const QUEUE_DEFAULT_STATUSES: OrgApplicationStatus[] = ["SUBMITTED", "UNDER_REVIEW", "CHANGES_REQUESTED"];
 
 export interface OrgDocument {
@@ -81,7 +80,6 @@ export interface OrgApplicationAdminView extends OrgApplicationRow {
 export type OrgAction = "startReview" | "requestChanges" | "approve" | "reject" | "markSpam";
 
 const OPEN: ReadonlySet<OrgApplicationStatus> = new Set([
-  "EMAIL_UNVERIFIED",
   "SUBMITTED",
   "UNDER_REVIEW",
   "CHANGES_REQUESTED",

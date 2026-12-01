@@ -1993,7 +1993,6 @@
       "ASSOCIATION": "Association"
     },
     "status": {
-      "EMAIL_UNVERIFIED": "E-mail non confirmé",
       "SUBMITTED": "Soumise",
       "UNDER_REVIEW": "En cours d'examen",
       "CHANGES_REQUESTED": "Modifications demandées",
@@ -2106,7 +2105,7 @@
     },
     "spamDialog": {
       "title": "Marquer comme spam",
-      "description": "Cette adresse e-mail ne pourra plus déposer de candidature pendant 30 jours. Aucun e-mail n'est envoyé au candidat.",
+      "description": "Ce compte ne pourra plus déposer de candidature pendant 30 jours. Aucun e-mail n'est envoyé au candidat.",
       "submit": "Marquer comme spam"
     },
     "approved": {

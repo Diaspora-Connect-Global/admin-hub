@@ -1993,7 +1993,6 @@
       "ASSOCIATION": "Vereniging"
     },
     "status": {
-      "EMAIL_UNVERIFIED": "E-mailadres niet bevestigd",
       "SUBMITTED": "Ingediend",
       "UNDER_REVIEW": "In beoordeling",
       "CHANGES_REQUESTED": "Wijzigingen gevraagd",
@@ -2106,7 +2105,7 @@
     },
     "spamDialog": {
       "title": "Markeren als spam",
-      "description": "Dit e-mailadres kan 30 dagen lang geen aanvraag indienen. Er wordt geen e-mail naar de aanvrager gestuurd.",
+      "description": "Dit account kan 30 dagen lang geen aanvraag indienen. Er wordt geen e-mail naar de aanvrager gestuurd.",
       "submit": "Markeren als spam"
     },
     "approved": {

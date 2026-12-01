@@ -1993,7 +1993,6 @@
       "ASSOCIATION": "Asociación"
     },
     "status": {
-      "EMAIL_UNVERIFIED": "Correo sin confirmar",
       "SUBMITTED": "Enviada",
       "UNDER_REVIEW": "En revisión",
       "CHANGES_REQUESTED": "Cambios solicitados",
@@ -2106,7 +2105,7 @@
     },
     "spamDialog": {
       "title": "Marcar como spam",
-      "description": "Esta dirección de correo no podrá presentar solicitudes durante 30 días. No se envía ningún correo al solicitante.",
+      "description": "Esta cuenta no podrá presentar solicitudes durante 30 días. No se envía ningún correo al solicitante.",
       "submit": "Marcar como spam"
     },
     "approved": {

@@ -1993,7 +1993,6 @@
       "ASSOCIATION": "Vereinigung"
     },
     "status": {
-      "EMAIL_UNVERIFIED": "E-Mail nicht bestätigt",
       "SUBMITTED": "Eingereicht",
       "UNDER_REVIEW": "In Prüfung",
       "CHANGES_REQUESTED": "Änderungen angefordert",
@@ -2106,7 +2105,7 @@
     },
     "spamDialog": {
       "title": "Als Spam markieren",
-      "description": "Diese E-Mail-Adresse kann sich 30 Tage lang nicht mehr bewerben. Es wird keine E-Mail an die antragstellende Person gesendet.",
+      "description": "Dieses Konto kann sich 30 Tage lang nicht mehr bewerben. Es wird keine E-Mail an die antragstellende Person gesendet.",
       "submit": "Als Spam markieren"
     },
     "approved": {

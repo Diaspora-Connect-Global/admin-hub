@@ -18,7 +18,6 @@ const gqlError = (code: string) => ({ errors: [{ message: "x", extensions: { cod
 
 describe("availableActions (contract §2)", () => {
   it.each([
-    ["EMAIL_UNVERIFIED", ["markSpam"]],
     ["SUBMITTED", ["startReview", "requestChanges", "approve", "reject", "markSpam"]],
     ["UNDER_REVIEW", ["requestChanges", "approve", "reject", "markSpam"]],
     ["CHANGES_REQUESTED", ["reject", "markSpam"]],
@@ -31,7 +30,7 @@ describe("availableActions (contract §2)", () => {
   });
 
   it("covers every status", () => {
-    expect(ORG_STATUSES).toHaveLength(8);
+    expect(ORG_STATUSES).toHaveLength(7); // contract v2: no EMAIL_UNVERIFIED (applying requires an account)
   });
 });
 
