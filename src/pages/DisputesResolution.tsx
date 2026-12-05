@@ -72,6 +72,7 @@ import {
   Shield,
 } from "lucide-react";
 import { userLabel } from "@/lib/userLabel";
+import { codeLabel } from "@/lib/codeLabel";
 
 
 export default function DisputesResolution() {
@@ -299,7 +300,7 @@ export default function DisputesResolution() {
             <div className="relative flex-1 max-w-sm">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Dispute ID, user, vendor, association, keyword"
+                placeholder="User, vendor, association, keyword"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
@@ -396,7 +397,7 @@ export default function DisputesResolution() {
                     onCheckedChange={handleSelectAll}
                   />
                 </TableHead>
-                <TableHead>Dispute ID</TableHead>
+                <TableHead>Reason</TableHead>
                 <TableHead>Type</TableHead>
                 <TableHead>Title / Summary</TableHead>
                 <TableHead>Status</TableHead>
@@ -416,14 +417,14 @@ export default function DisputesResolution() {
                       onCheckedChange={(checked) => handleSelectDispute(dispute.id, checked as boolean)}
                     />
                   </TableCell>
-                  <TableCell className="font-medium">{dispute.id}</TableCell>
+                  <TableCell className="font-medium">{codeLabel(dispute.reason, "Dispute")}</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
                       {getTypeIcon(dispute.type)}
                       <span className="text-sm">{dispute.type}</span>
                     </div>
                   </TableCell>
-                  <TableCell className="max-w-[200px] truncate">{dispute.title_summary}</TableCell>
+                  <TableCell className="max-w-[200px] truncate">{dispute.title_summary ?? dispute.description ?? "—"}</TableCell>
                   <TableCell>{getStatusBadge(dispute.status)}</TableCell>
                   <TableCell>{getPriorityBadge(dispute.priority)}</TableCell>
                   <TableCell>{raisedByOf(dispute)}</TableCell>
@@ -473,10 +474,9 @@ export default function DisputesResolution() {
               <>
                 <SheetHeader>
                   <SheetTitle className="flex items-center gap-3">
-                    {selectedDispute.title_summary}
+                    {selectedDispute.title_summary ?? codeLabel(selectedDispute.reason, "Dispute")}
                   </SheetTitle>
                   <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <Badge variant="outline">{selectedDispute.id}</Badge>
                     <Badge variant="outline">{selectedDispute.type}</Badge>
                     {getPriorityBadge(selectedDispute.priority)}
                     {getStatusBadge(selectedDispute.status)}
@@ -512,7 +512,6 @@ export default function DisputesResolution() {
                     <div className="p-4 rounded-lg border bg-card space-y-3">
                       <h4 className="font-semibold">Dispute Details</h4>
                       <div className="grid grid-cols-2 gap-4 text-sm">
-                        <div><span className="text-muted-foreground">Dispute ID:</span> <span className="ml-2">{selectedDispute.id}</span></div>
                         <div><span className="text-muted-foreground">Type:</span> <span className="ml-2">{selectedDispute.type}</span></div>
                         <div><span className="text-muted-foreground">Status:</span> <span className="ml-2">{selectedDispute.status}</span></div>
                         <div><span className="text-muted-foreground">Priority:</span> <span className="ml-2">{selectedDispute.priority}</span></div>

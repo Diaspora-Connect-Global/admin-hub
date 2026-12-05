@@ -755,7 +755,7 @@ export default function SupportTicketing() {
                             {isImage(ev.mimeType) && ev.readUrl ? (
                               <img
                                 src={ev.readUrl}
-                                alt={ev.fileName ?? ev.id}
+                                alt={ev.fileName ?? titleCase(ev.kind)}
                                 className="h-24 w-full rounded object-cover"
                               />
                             ) : (
@@ -766,7 +766,7 @@ export default function SupportTicketing() {
                             <div className="mt-2 flex items-center gap-1 text-xs">
                               <ExternalLink className="h-3 w-3 flex-shrink-0" />
                               <span className="truncate">
-                                {ev.fileName ?? titleCase(ev.kind) ?? ev.id}
+                                {ev.fileName ?? titleCase(ev.kind)}
                               </span>
                             </div>
                           </a>

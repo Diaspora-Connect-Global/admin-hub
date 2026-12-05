@@ -156,7 +156,7 @@ export default function VendorManagement() {
     !selectedVendor
   );
   // `suspendedBy` is an admin/user id — resolve it; ids are never displayed.
-  const suspenderLabels = useUserLabels(suspensions.map((s) => s.suspendedBy));
+  const suspenderLabels = useUserLabels(suspensions.flatMap((s) => [s.suspendedBy, s.reinstatedBy]));
 
   // Mutations
   const [suspendVendor] = useSuspendVendor();
@@ -342,7 +342,7 @@ export default function VendorManagement() {
             <div className="relative flex-1 max-w-sm">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Vendor name or ID"
+                placeholder="Vendor name"
                 value={searchQuery}
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
@@ -438,7 +438,6 @@ export default function VendorManagement() {
                     />
                   </TableHead>
                   <TableHead>Vendor Name</TableHead>
-                  <TableHead>Vendor ID</TableHead>
                   <TableHead>Type</TableHead>
                   <TableHead>Rating</TableHead>
                   <TableHead>Status</TableHead>
@@ -460,9 +459,6 @@ export default function VendorManagement() {
                       </TableCell>
                       <TableCell className="font-medium">
                         {vendor.displayName}
-                      </TableCell>
-                      <TableCell className="text-sm text-muted-foreground">
-                        {vendor.id}
                       </TableCell>
                       <TableCell>
                         <Badge variant="outline">{vendor.type || vendor.vendorType}</Badge>
@@ -528,7 +524,7 @@ export default function VendorManagement() {
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={8} className="py-16 text-center">
+                    <TableCell colSpan={7} className="py-16 text-center">
                       <div className="flex flex-col items-center gap-2 text-muted-foreground">
                         <Package className="h-8 w-8 opacity-40" />
                         <p className="font-medium">No vendors found</p>
@@ -597,7 +593,6 @@ export default function VendorManagement() {
                     )}
                   </SheetTitle>
                   <div className="text-sm text-muted-foreground space-y-1 mt-4">
-                    <p>ID: {selectedVendor.id}</p>
                     <p>Type: {selectedVendor.type}</p>
                     {selectedVendor.createdAt && (
                       <p>
@@ -795,7 +790,6 @@ export default function VendorManagement() {
                         <Table>
                           <TableHeader>
                             <TableRow>
-                              <TableHead>Order ID</TableHead>
                               <TableHead>Status</TableHead>
                               <TableHead>Amount</TableHead>
                               <TableHead>Created</TableHead>
@@ -804,9 +798,6 @@ export default function VendorManagement() {
                           <TableBody>
                             {ordersData.listVendorOrders.items.map((order) => (
                               <TableRow key={order.id}>
-                                <TableCell className="font-medium">
-                                  {order.id}
-                                </TableCell>
                                 <TableCell>
                                   {getStatusBadge(order.status ?? undefined)}
                                 </TableCell>
@@ -864,7 +855,7 @@ export default function VendorManagement() {
                                   {s.reinstatedAt
                                     ? new Date(s.reinstatedAt).toLocaleDateString()
                                     : s.reinstatedBy
-                                    ? s.reinstatedBy
+                                    ? suspenderLabels.get(s.reinstatedBy) ?? t("common.unknownUser")
                                     : "-"}
                                 </TableCell>
                                 <TableCell>

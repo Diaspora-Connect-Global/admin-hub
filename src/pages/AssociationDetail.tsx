@@ -33,7 +33,7 @@ import {
 } from "@/hooks/admin/useAssociation";
 import { uploadAssociationAvatar, uploadAssociationCover } from "@/lib/associationImageUpload";
 import { iso2OrLabelToDisplayName } from "@/lib/countriesServedIso";
-import { useGetUsers } from "@/hooks/admin";
+import { useGetUsers, useListCommunities } from "@/hooks/admin";
 import { ListPager } from "@/components/community/ListPager";
 import { Loader2 } from "lucide-react";
 import { 
@@ -77,8 +77,7 @@ export default function AssociationDetail() {
           .filter(Boolean)
           .join(", ")
       : "—";
-  const associationTypeLabel =
-    association?.associationType?.name ?? association?.associationTypeId ?? "—";
+  const associationTypeLabel = association?.associationType?.name ?? "—";
 
   // Members list — page-based (server caps a page at 200; page smaller here).
   const MEMBERS_PAGE_SIZE = 50;
@@ -200,8 +199,7 @@ export default function AssociationDetail() {
     try {
       await linkCommunityMutation({ variables: { input: { associationId: id, communityId: linkCommunityId } } });
       toast({ title: "Community linked" });
-      setLinkCommunityId("");
-      setLinkCommunitiesOpen(false);
+      closeLinkCommunities(false);
     } catch (err) {
       toast({ title: "Error", description: err instanceof Error ? err.message : "Failed", variant: "destructive" });
     }
@@ -258,6 +256,27 @@ export default function AssociationDetail() {
     website: "",
     address: "",
   });
+
+  // Communities are picked by name: their ids are never shown, so nobody could type one.
+  const [linkSearch, setLinkSearch] = useState("");
+  const [linkSearchTerm, setLinkSearchTerm] = useState("");
+  useEffect(() => {
+    const timer = setTimeout(() => setLinkSearchTerm(linkSearch.trim()), 300);
+    return () => clearTimeout(timer);
+  }, [linkSearch]);
+  const { data: linkCandidatesData, loading: linkCandidatesLoading } = useListCommunities({
+    limit: 20,
+    searchTerm: linkSearchTerm,
+    skip: !linkCommunitiesOpen,
+  });
+  const linkCandidates = linkCandidatesData?.listCommunities?.communities ?? [];
+  const closeLinkCommunities = (open: boolean) => {
+    setLinkCommunitiesOpen(open);
+    if (!open) {
+      setLinkCommunityId("");
+      setLinkSearch("");
+    }
+  };
 
   useEffect(() => {
     if (!association) return;
@@ -676,7 +695,6 @@ export default function AssociationDetail() {
                 <Table>
                   <TableHeader>
                     <TableRow className="border-border/50">
-                      <TableHead>Post ID</TableHead>
                       <TableHead>Author</TableHead>
                       <TableHead>Content Preview</TableHead>
                       <TableHead>Likes</TableHead>
@@ -688,7 +706,7 @@ export default function AssociationDetail() {
                   </TableHeader>
                   <TableBody>
                     <TableRow>
-                      <TableCell colSpan={8} className="text-center py-8 text-muted-foreground">
+                      <TableCell colSpan={7} className="text-center py-8 text-muted-foreground">
                         Posts are not available from the current backend query.
                       </TableCell>
                     </TableRow>
@@ -716,7 +734,6 @@ export default function AssociationDetail() {
                 <Table>
                   <TableHeader>
                     <TableRow className="border-border/50">
-                      <TableHead>Opportunity ID</TableHead>
                       <TableHead>Title</TableHead>
                       <TableHead>Type</TableHead>
                       <TableHead>Applications</TableHead>
@@ -727,7 +744,7 @@ export default function AssociationDetail() {
                   </TableHeader>
                   <TableBody>
                     <TableRow>
-                      <TableCell colSpan={7} className="text-center py-8 text-muted-foreground">
+                      <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">
                         Opportunities are not available from the current backend query.
                       </TableCell>
                     </TableRow>
@@ -898,24 +915,55 @@ export default function AssociationDetail() {
       </div>
 
       {/* Link Communities Modal */}
-      <Dialog open={linkCommunitiesOpen} onOpenChange={setLinkCommunitiesOpen}>
+      <Dialog open={linkCommunitiesOpen} onOpenChange={closeLinkCommunities}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Link Association to Communities</DialogTitle>
-            <DialogDescription>Enter the Community ID to link this association.</DialogDescription>
+            <DialogDescription>Pick the community to link this association to.</DialogDescription>
           </DialogHeader>
-          <div className="space-y-4 py-4">
+          <div className="space-y-3 py-4">
             <div className="space-y-2">
-              <Label>Community ID</Label>
+              <Label htmlFor="linkCommunitySearch">Find a community</Label>
               <Input
-                placeholder="Enter community UUID..."
-                value={linkCommunityId}
-                onChange={(e) => setLinkCommunityId(e.target.value)}
+                id="linkCommunitySearch"
+                placeholder="Search by name"
+                value={linkSearch}
+                onChange={(e) => setLinkSearch(e.target.value)}
               />
+            </div>
+            <div className="max-h-56 overflow-y-auto rounded-md border border-border/50 divide-y divide-border/40">
+              {linkCandidates.map((c) => {
+                const details = [
+                  c.communityType?.name,
+                  c.locationCountry ? iso2OrLabelToDisplayName(c.locationCountry) : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ");
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-pressed={linkCommunityId === c.id}
+                    onClick={() => setLinkCommunityId(c.id)}
+                    className={`flex w-full flex-col items-start px-3 py-2 text-left text-sm hover:bg-muted/50 ${
+                      linkCommunityId === c.id ? "bg-primary/10" : ""
+                    }`}
+                  >
+                    <span className="font-medium">{c.name}</span>
+                    {details && <span className="text-xs text-muted-foreground">{details}</span>}
+                  </button>
+                );
+              })}
+              {linkCandidatesLoading && linkCandidates.length === 0 && (
+                <p className="px-3 py-4 text-sm text-muted-foreground">Searching…</p>
+              )}
+              {!linkCandidatesLoading && linkCandidates.length === 0 && (
+                <p className="px-3 py-4 text-sm text-muted-foreground">No communities found.</p>
+              )}
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setLinkCommunitiesOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => closeLinkCommunities(false)}>Cancel</Button>
             <Button onClick={handleLinkCommunity} disabled={!linkCommunityId}>Link</Button>
           </DialogFooter>
         </DialogContent>

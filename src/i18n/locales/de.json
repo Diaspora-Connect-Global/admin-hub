@@ -364,7 +364,6 @@
       "transactions": {
         "title": "Transaktionen",
         "description": "Treuhand- und Plattformtransaktionen, an denen dieser Benutzer beteiligt war.",
-        "id": "ID",
         "currency": "Währung",
         "empty": "Keine Transaktionen für diesen Benutzer"
       },
@@ -1395,9 +1394,7 @@
     "totalBalance": "Gesamtguthaben",
     "balanceError": "Wallet-Guthaben konnte nicht geladen werden.",
     "transactionHistory": "Transaktionsverlauf",
-    "entryId": "Eintrags-ID",
     "entryType": "Typ",
-    "batchId": "Batch-ID",
     "createdAt": "Erstellt am",
     "noEntries": "Keine Hauptbucheinträge für diesen Eigentümer gefunden.",
     "historyError": "Transaktionsverlauf konnte nicht geladen werden.",

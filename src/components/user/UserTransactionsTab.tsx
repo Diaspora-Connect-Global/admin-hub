@@ -44,7 +44,6 @@ export function UserTransactionsTab({
       <Table>
         <TableHeader>
           <TableRow className="border-border/50">
-            <TableHead>{t("users.detail.transactions.id")}</TableHead>
             <TableHead>{t("common.type")}</TableHead>
             <TableHead>{t("common.amount")}</TableHead>
             <TableHead>{t("users.detail.transactions.currency")}</TableHead>
@@ -56,9 +55,6 @@ export function UserTransactionsTab({
         <TableBody>
           {transactions.map((tx) => (
             <TableRow key={tx.id} className="border-border/50">
-              <TableCell className="font-mono text-xs text-muted-foreground">
-                {tx.id.slice(0, 8)}…
-              </TableCell>
               <TableCell>{tx.type ? <Badge variant="secondary">{tx.type}</Badge> : "—"}</TableCell>
               <TableCell className="font-medium">{formatAmount(tx.amount)}</TableCell>
               <TableCell className="text-muted-foreground">{tx.currency ?? "—"}</TableCell>

@@ -364,7 +364,6 @@
       "transactions": {
         "title": "Transactions",
         "description": "Transactions d'entiercement et de plateforme auxquelles cet utilisateur a participé.",
-        "id": "ID",
         "currency": "Devise",
         "empty": "Aucune transaction pour cet utilisateur"
       },
@@ -1395,9 +1394,7 @@
     "totalBalance": "Solde total",
     "balanceError": "Échec du chargement du solde du portefeuille.",
     "transactionHistory": "Historique des transactions",
-    "entryId": "ID de l'écriture",
     "entryType": "Type",
-    "batchId": "ID du lot",
     "createdAt": "Créé le",
     "noEntries": "Aucune écriture du grand livre trouvée pour ce propriétaire.",
     "historyError": "Échec du chargement de l'historique des transactions.",

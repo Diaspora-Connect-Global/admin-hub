@@ -32,7 +32,6 @@ export function CommunityEventsTab({ communityEvents, t }: CommunityEventsTabPro
           <Table>
             <TableHeader>
               <TableRow className="border-border/50">
-                <TableHead>Event ID</TableHead>
                 <TableHead>Title</TableHead>
                 <TableHead>Location</TableHead>
                 <TableHead>Date</TableHead>
@@ -44,7 +43,6 @@ export function CommunityEventsTab({ communityEvents, t }: CommunityEventsTabPro
             <TableBody>
               {communityEvents.map((evt) => (
                 <TableRow key={evt.id} className="border-border/50">
-                  <TableCell className="font-mono text-xs">{evt.id}</TableCell>
                   <TableCell className="font-medium">{evt.title}</TableCell>
                   <TableCell>{evt.locationDetails?.city || evt.locationDetails?.venueName || evt.locationDetails?.platform || "—"}</TableCell>
                   <TableCell className="text-muted-foreground">{evt.startAt || "—"}</TableCell>

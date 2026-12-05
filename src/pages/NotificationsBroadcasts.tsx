@@ -903,7 +903,6 @@ export default function NotificationsBroadcasts() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>ID</TableHead>
                       <TableHead>Title</TableHead>
                       <TableHead>Type</TableHead>
                       <TableHead>Recipients</TableHead>
@@ -917,7 +916,7 @@ export default function NotificationsBroadcasts() {
                     {pushLoading ? (
                       <TableRow>
                         <TableCell
-                          colSpan={8}
+                          colSpan={7}
                           className="text-center text-muted-foreground py-8"
                         >
                           <RefreshCw className="inline h-4 w-4 animate-spin mr-2" /> Loading…
@@ -926,7 +925,7 @@ export default function NotificationsBroadcasts() {
                     ) : pushItems.length === 0 ? (
                       <TableRow>
                         <TableCell
-                          colSpan={8}
+                          colSpan={7}
                           className="text-center text-muted-foreground py-8"
                         >
                           No push notifications found
@@ -943,9 +942,6 @@ export default function NotificationsBroadcasts() {
                         )
                         .map((item) => (
                           <TableRow key={item.id}>
-                            <TableCell className="text-xs font-mono text-muted-foreground truncate max-w-[80px]">
-                              {item.id.slice(-8)}
-                            </TableCell>
                             <TableCell className="font-medium">{item.title}</TableCell>
                             <TableCell className="text-muted-foreground capitalize">
                               {item.type}
@@ -1066,7 +1062,6 @@ export default function NotificationsBroadcasts() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>ID</TableHead>
                       <TableHead>Title</TableHead>
                       <TableHead>Type</TableHead>
                       <TableHead>Priority</TableHead>
@@ -1080,7 +1075,7 @@ export default function NotificationsBroadcasts() {
                     {inAppLoading ? (
                       <TableRow>
                         <TableCell
-                          colSpan={8}
+                          colSpan={7}
                           className="text-center text-muted-foreground py-8"
                         >
                           <RefreshCw className="inline h-4 w-4 animate-spin mr-2" /> Loading…
@@ -1089,7 +1084,7 @@ export default function NotificationsBroadcasts() {
                     ) : inAppItems.length === 0 ? (
                       <TableRow>
                         <TableCell
-                          colSpan={8}
+                          colSpan={7}
                           className="text-center text-muted-foreground py-8"
                         >
                           No in-app notifications found
@@ -1106,9 +1101,6 @@ export default function NotificationsBroadcasts() {
                         )
                         .map((item) => (
                           <TableRow key={item.id}>
-                            <TableCell className="text-xs font-mono text-muted-foreground truncate max-w-[80px]">
-                              {item.id.slice(-8)}
-                            </TableCell>
                             <TableCell className="font-medium">{item.title}</TableCell>
                             <TableCell className="text-muted-foreground capitalize">
                               {item.type}
@@ -1394,7 +1386,6 @@ export default function NotificationsBroadcasts() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>ID</TableHead>
                       <TableHead>Name</TableHead>
                       <TableHead>Type</TableHead>
                       <TableHead>Category</TableHead>
@@ -1408,7 +1399,7 @@ export default function NotificationsBroadcasts() {
                     {templatesLoading ? (
                       <TableRow>
                         <TableCell
-                          colSpan={8}
+                          colSpan={7}
                           className="text-center text-muted-foreground py-8"
                         >
                           <RefreshCw className="inline h-4 w-4 animate-spin mr-2" /> Loading…
@@ -1417,7 +1408,7 @@ export default function NotificationsBroadcasts() {
                     ) : templateItems.length === 0 ? (
                       <TableRow>
                         <TableCell
-                          colSpan={8}
+                          colSpan={7}
                           className="text-center text-muted-foreground py-8"
                         >
                           No templates found
@@ -1432,9 +1423,6 @@ export default function NotificationsBroadcasts() {
                         )
                         .map((item) => (
                           <TableRow key={item.id}>
-                            <TableCell className="text-xs font-mono text-muted-foreground truncate max-w-[80px]">
-                              {item.id.slice(-8)}
-                            </TableCell>
                             <TableCell className="font-medium">{item.name}</TableCell>
                             <TableCell className="capitalize text-muted-foreground">
                               {item.type}

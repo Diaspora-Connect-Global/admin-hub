@@ -33,7 +33,6 @@ export function CommunityOpportunitiesTab({ communityOpportunities, t }: Communi
           <Table>
             <TableHeader>
               <TableRow className="border-border/50">
-                <TableHead>Opportunity ID</TableHead>
                 <TableHead>Title</TableHead>
                 <TableHead>Type</TableHead>
                 <TableHead>Applications</TableHead>
@@ -45,7 +44,6 @@ export function CommunityOpportunitiesTab({ communityOpportunities, t }: Communi
             <TableBody>
               {communityOpportunities.map((opp) => (
                 <TableRow key={opp.id} className="border-border/50">
-                  <TableCell className="font-mono text-xs">{opp.id}</TableCell>
                   <TableCell className="font-medium">{opp.title}</TableCell>
                   <TableCell><Badge variant="outline">{opp.type}</Badge></TableCell>
                   <TableCell>{opp.applicationCount ?? 0}</TableCell>

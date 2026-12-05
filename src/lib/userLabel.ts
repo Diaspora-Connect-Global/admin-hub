@@ -56,8 +56,8 @@ export function isPersonResourceType(type?: string | null): boolean {
 
 /**
  * Label for an audit-log resource: its resolved label/name when present; for a
- * person-typed resource `personFallback` (never the id); otherwise a shortened
- * record id (post/escrow/etc. ids are not user ids).
+ * person-typed resource `personFallback`; otherwise "—". No id is ever shown
+ * (product rule) — callers render the resource type beside it.
  */
 export function resourceLabel(
   r: { resourceLabel?: string | null; resourceName?: string | null; resourceType?: string | null; resourceId?: string | null },
@@ -66,6 +66,5 @@ export function resourceLabel(
   const named = r.resourceLabel?.trim() || r.resourceName?.trim();
   if (named && !looksLikeId(named)) return named;
   if (isPersonResourceType(r.resourceType)) return personFallback;
-  if (!r.resourceId) return "—";
-  return r.resourceId.length > 12 ? `${r.resourceId.slice(0, 8)}…` : r.resourceId;
+  return "—";
 }

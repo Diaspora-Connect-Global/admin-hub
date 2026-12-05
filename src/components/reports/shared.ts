@@ -20,7 +20,3 @@ export const statusConfig: Record<string, { label: string; className: string }> 
 export function formatAmount(amount: number, currency?: string) {
   return `${currency ?? "USD"} ${amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
-
-export function truncateId(id: string) {
-  return id.length > 12 ? `${id.slice(0, 8)}…` : id;
-}

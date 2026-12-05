@@ -364,7 +364,6 @@
       "transactions": {
         "title": "Transacciones",
         "description": "Transacciones de depósito en garantía y de la plataforma en las que participó este usuario.",
-        "id": "ID",
         "currency": "Moneda",
         "empty": "Este usuario no tiene transacciones"
       },
@@ -1395,9 +1394,7 @@
     "totalBalance": "Saldo total",
     "balanceError": "No se pudo cargar el saldo de la billetera.",
     "transactionHistory": "Historial de transacciones",
-    "entryId": "ID de entrada",
     "entryType": "Tipo",
-    "batchId": "ID de lote",
     "createdAt": "Creado el",
     "noEntries": "No se encontraron entradas del libro mayor para este propietario.",
     "historyError": "No se pudo cargar el historial de transacciones.",

@@ -361,8 +361,9 @@ export function useListCommunities(options: {
   searchTerm?: string;
   visibility?: string;
   communityTypeId?: string;
+  skip?: boolean;
 }) {
-  const { limit = 20, offset = 0, searchTerm, visibility, communityTypeId } = options;
+  const { limit = 20, offset = 0, searchTerm, visibility, communityTypeId, skip } = options;
   return useQuery<import("@/services/networks/graphql/admin").ListCommunitiesQueryResult>(LIST_COMMUNITIES, {
     variables: {
       limit,
@@ -371,6 +372,7 @@ export function useListCommunities(options: {
       visibility: visibility || undefined,
       communityTypeId: communityTypeId || undefined,
     },
+    skip,
   });
 }
 

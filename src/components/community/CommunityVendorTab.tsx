@@ -50,7 +50,6 @@ export function CommunityVendorTab({
             <Table>
               <TableHeader>
                 <TableRow className="border-border/50">
-                  <TableHead>Item ID</TableHead>
                   <TableHead>Title</TableHead>
                   <TableHead>Vendor</TableHead>
                   <TableHead>Type</TableHead>
@@ -63,9 +62,8 @@ export function CommunityVendorTab({
               <TableBody>
                 {communityProducts.map((item) => (
                   <TableRow key={item.id} className="border-border/50">
-                    <TableCell className="font-mono text-xs">{item.id}</TableCell>
                     <TableCell className="font-medium">{item.title ?? item.name ?? "—"}</TableCell>
-                    <TableCell>{item.vendorName ?? item.vendorId ?? "—"}</TableCell>
+                    <TableCell>{item.vendorName ?? "—"}</TableCell>
                     <TableCell>{item.productType ?? "—"}</TableCell>
                     <TableCell>{item.price != null ? `${item.currency ?? ""} ${item.price}`.trim() : "—"}</TableCell>
                     <TableCell>{item.inventoryCount ?? "—"}</TableCell>

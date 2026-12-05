@@ -18,7 +18,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { statusConfig, truncateId } from "./shared";
+import { statusConfig } from "./shared";
 
 interface StatusDatum {
   name: string;
@@ -164,9 +164,6 @@ export function DisputesReportTab({ disputeSummary, disputeStatusData, disputes 
         <Table>
           <TableHeader>
             <TableRow className="border-border/50 hover:bg-transparent">
-              <TableHead>Dispute ID</TableHead>
-              <TableHead>Escrow ID</TableHead>
-              <TableHead>Payment Intent</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Reason</TableHead>
               <TableHead>Created At</TableHead>
@@ -177,20 +174,13 @@ export function DisputesReportTab({ disputeSummary, disputeStatusData, disputes 
           <TableBody>
             {disputes.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={8} className="text-center text-muted-foreground py-6">
+                <TableCell colSpan={5} className="text-center text-muted-foreground py-6">
                   No disputes found
                 </TableCell>
               </TableRow>
             ) : (
               disputes.map((d) => (
                 <TableRow key={d.id} className="border-border/50">
-                  <TableCell className="font-mono text-sm">{truncateId(d.id)}</TableCell>
-                  <TableCell className="font-mono text-sm text-muted-foreground">
-                    {d.escrowId ? truncateId(d.escrowId) : "—"}
-                  </TableCell>
-                  <TableCell className="font-mono text-sm text-muted-foreground">
-                    {d.paymentIntentId ? truncateId(d.paymentIntentId) : "—"}
-                  </TableCell>
                   <TableCell>
                     <Badge variant="outline" className={statusConfig[d.status]?.className}>
                       {statusConfig[d.status]?.label ?? d.status}

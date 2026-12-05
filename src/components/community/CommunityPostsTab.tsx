@@ -52,7 +52,6 @@ export function CommunityPostsTab({
             <Table>
               <TableHeader>
                 <TableRow className="border-border/50">
-                  <TableHead>Post ID</TableHead>
                   <TableHead>Author</TableHead>
                   <TableHead>Content Preview</TableHead>
                   <TableHead>Media</TableHead>
@@ -66,7 +65,6 @@ export function CommunityPostsTab({
               <TableBody>
                 {communityPosts.map((post) => (
                   <TableRow key={post.id} className="border-border/50">
-                    <TableCell className="font-mono text-xs">{post.id}</TableCell>
                     <TableCell>{userLabel({ name: post.authorName }, t("common.unknownUser"))}</TableCell>
                     <TableCell className="max-w-[200px] truncate">{post.content ?? "—"}</TableCell>
                     <TableCell>{post.mediaCount != null ? `${post.mediaCount} file(s)` : "—"}</TableCell>

@@ -101,7 +101,7 @@ export function CommunityOverviewTab({
               </div>
               <div>
                 <p className="text-muted-foreground text-xs">Type</p>
-                <p>{community.communityType?.name ?? community.communityTypeId ?? "—"}</p>
+                <p>{community.communityType?.name ?? "—"}</p>
               </div>
               <div className="col-span-2">
                 <p className="text-muted-foreground text-xs">Countries served</p>

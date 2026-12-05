@@ -281,7 +281,6 @@ export default function Reports() {
         downloadCSV(
           "top-associations.csv",
           (topAssociationsData?.getTopAssociations?.items ?? []).map((a) => ({
-            associationId: a.associationId,
             associationName: a.associationName,
             communityName: a.communityName,
             posts: a.posts,
@@ -295,7 +294,6 @@ export default function Reports() {
         downloadCSV(
           "top-vendors.csv",
           topVendors.map((v) => ({
-            vendorId: v.vendorId,
             vendorName: v.vendorName,
             productsSold: v.productsSold,
             revenue: v.revenue,
@@ -308,7 +306,6 @@ export default function Reports() {
         downloadCSV(
           "escrows.csv",
           escrows.map((e) => ({
-            id: e.id,
             amount: e.amount ?? 0,
             currency: e.currency,
             status: e.status,
@@ -321,9 +318,6 @@ export default function Reports() {
         downloadCSV(
           "disputes.csv",
           disputes.map((d) => ({
-            id: d.id,
-            escrowId: d.escrowId ?? "",
-            paymentIntentId: d.paymentIntentId ?? "",
             status: d.status,
             reason: d.reason ?? "",
             createdAt: d.createdAt,
@@ -345,7 +339,6 @@ export default function Reports() {
         downloadCSV(
           "active-chats.csv",
           topActiveChats.map((c) => ({
-            chatId: c.chatId,
             chatName: c.chatName,
             chatType: c.chatType,
             memberCount: c.memberCount,

@@ -17,7 +17,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { statusConfig, truncateId } from "./shared";
+import { statusConfig } from "./shared";
 import { resourceLabel, userLabel } from "@/lib/userLabel";
 
 interface HealthDatum {
@@ -135,7 +135,6 @@ export function SystemReportTab({ systemHealthPieData, services, auditItems }: S
         <Table>
           <TableHeader>
             <TableRow className="border-border/50 hover:bg-transparent">
-              <TableHead>Event ID</TableHead>
               <TableHead>Actor</TableHead>
               <TableHead>Action</TableHead>
               <TableHead>Resource Type</TableHead>
@@ -146,14 +145,13 @@ export function SystemReportTab({ systemHealthPieData, services, auditItems }: S
           <TableBody>
             {auditItems.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-center text-muted-foreground py-6">
+                <TableCell colSpan={5} className="text-center text-muted-foreground py-6">
                   No audit events found
                 </TableCell>
               </TableRow>
             ) : (
               auditItems.map((ev: AuditItem) => (
                 <TableRow key={ev.id} className="border-border/50">
-                  <TableCell className="font-mono text-sm">{truncateId(ev.id)}</TableCell>
                   <TableCell className="text-sm">
                     {userLabel(
                       { name: ev.actorLabel, email: ev.actorEmail },

@@ -526,9 +526,6 @@ export default function Payouts() {
               {lastPayout && (
                 <div className="rounded-lg border border-success/40 bg-success/10 p-3 space-y-1 text-sm">
                   <p className="font-medium text-foreground">{t("payouts.lastPayout")}</p>
-                  <p className="text-muted-foreground font-mono text-xs break-all">
-                    {lastPayout.id}
-                  </p>
                   <p className="text-foreground">
                     {/* AdminPayout.amount is MINOR units — divide by 100 to display. */}
                     {formatMinorUnits(lastPayout.amount, lastPayout.currency)} ·{" "}

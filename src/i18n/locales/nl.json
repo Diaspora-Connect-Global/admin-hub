@@ -364,7 +364,6 @@
       "transactions": {
         "title": "Transacties",
         "description": "Escrow- en platformtransacties waaraan deze gebruiker heeft deelgenomen.",
-        "id": "ID",
         "currency": "Valuta",
         "empty": "Geen transacties voor deze gebruiker"
       },
@@ -1395,9 +1394,7 @@
     "totalBalance": "Totaalsaldo",
     "balanceError": "Wallet-saldo kon niet worden geladen.",
     "transactionHistory": "Transactiegeschiedenis",
-    "entryId": "Boeking-ID",
     "entryType": "Type",
-    "batchId": "Batch-ID",
     "createdAt": "Aangemaakt op",
     "noEntries": "Geen grootboekboekingen gevonden voor deze eigenaar.",
     "historyError": "Transactiegeschiedenis kon niet worden geladen.",

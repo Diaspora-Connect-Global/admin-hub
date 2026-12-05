@@ -67,7 +67,7 @@ function mapCommunityToRow(c: Community): CommunityRow {
   return {
     id: c.id,
     name: c.name,
-    type: c.communityType?.name ?? c.communityTypeId ?? "—",
+    type: c.communityType?.name ?? "—",
     countriesServed: c.countriesServed ?? [],
     embassyCountry: c.embassyCountry ?? null,
     locationCountry: c.locationCountry ?? null,

@@ -119,7 +119,7 @@ export default function CircleManagement() {
       // Only the live row is meaningful here; a circle always has exactly one
       // ACTIVE subscription, and historical rows would overwrite it.
       if (sub.status === "ACTIVE" && sub.ownerId) {
-        map.set(sub.ownerId, sub.planCode || sub.planId);
+        map.set(sub.ownerId, sub.planCode ?? "");
       }
     }
     return map;
@@ -279,7 +279,7 @@ export default function CircleManagement() {
                                   {circle.name}
                                 </Link>
                                 <div className="truncate text-xs text-muted-foreground">
-                                  {circle.handle ? `@${circle.handle}` : circle.circleNumber ?? circle.id}
+                                  {circle.handle ? `@${circle.handle}` : circle.circleNumber ?? ""}
                                 </div>
                               </div>
                             </div>
@@ -291,8 +291,8 @@ export default function CircleManagement() {
                             </span>
                           </TableCell>
                           <TableCell>
-                            {plan ? (
-                              <Badge variant="outline">{plan}</Badge>
+                            {plan !== undefined ? (
+                              <Badge variant="outline">{plan || t("circles.unknown")}</Badge>
                             ) : (
                               <span
                                 className="text-xs text-muted-foreground"

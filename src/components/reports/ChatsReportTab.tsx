@@ -30,7 +30,6 @@ import {
   ResponsiveContainer,
   Legend,
 } from "recharts";
-import { truncateId } from "./shared";
 
 interface ChatTypeDatum {
   name: string;
@@ -233,7 +232,6 @@ export function ChatsReportTab({
         <Table>
           <TableHeader>
             <TableRow className="border-border/50 hover:bg-transparent">
-              <TableHead>Chat ID</TableHead>
               <TableHead>Name</TableHead>
               <TableHead>Type</TableHead>
               <TableHead>Members</TableHead>
@@ -245,16 +243,15 @@ export function ChatsReportTab({
           <TableBody>
             {chatAnalyticsLoading ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center text-muted-foreground py-6">Loading…</TableCell>
+                <TableCell colSpan={6} className="text-center text-muted-foreground py-6">Loading…</TableCell>
               </TableRow>
             ) : topActiveChats.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={7} className="text-center text-muted-foreground py-6">No active chats found</TableCell>
+                <TableCell colSpan={6} className="text-center text-muted-foreground py-6">No active chats found</TableCell>
               </TableRow>
             ) : (
               topActiveChats.map((chat) => (
                 <TableRow key={chat.chatId} className="border-border/50">
-                  <TableCell className="font-mono text-sm">{truncateId(chat.chatId)}</TableCell>
                   <TableCell className="max-w-[180px] truncate font-medium">{chat.chatName}</TableCell>
                   <TableCell>
                     <Badge

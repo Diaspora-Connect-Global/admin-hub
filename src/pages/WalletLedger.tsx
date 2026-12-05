@@ -212,9 +212,7 @@ export default function WalletLedger() {
                 <Table>
                   <TableHeader>
                     <TableRow className="border-border hover:bg-transparent">
-                      <TableHead>{t("walletLedger.entryId")}</TableHead>
                       <TableHead>{t("walletLedger.entryType")}</TableHead>
-                      <TableHead>{t("walletLedger.batchId")}</TableHead>
                       <TableHead>{t("common.amount")}</TableHead>
                       <TableHead>{t("walletLedger.createdAt")}</TableHead>
                     </TableRow>
@@ -222,21 +220,21 @@ export default function WalletLedger() {
                   <TableBody>
                     {historyError && (
                       <TableRow>
-                        <TableCell colSpan={5} className="text-center py-10 text-destructive">
+                        <TableCell colSpan={3} className="text-center py-10 text-destructive">
                           {t("walletLedger.historyError")}
                         </TableCell>
                       </TableRow>
                     )}
                     {!historyError && historyLoading && entries.length === 0 && (
                       <TableRow>
-                        <TableCell colSpan={5} className="text-center py-10 text-muted-foreground">
+                        <TableCell colSpan={3} className="text-center py-10 text-muted-foreground">
                           {t("common.loading")}
                         </TableCell>
                       </TableRow>
                     )}
                     {!historyError && !historyLoading && entries.length === 0 && (
                       <TableRow>
-                        <TableCell colSpan={5} className="text-center py-10 text-muted-foreground">
+                        <TableCell colSpan={3} className="text-center py-10 text-muted-foreground">
                           {t("walletLedger.noEntries")}
                         </TableCell>
                       </TableRow>
@@ -244,14 +242,8 @@ export default function WalletLedger() {
                     {!historyError &&
                       entries.map((entry: LedgerEntry) => (
                         <TableRow key={entry.id} className="border-border">
-                          <TableCell className="font-mono text-xs text-foreground">
-                            {entry.id}
-                          </TableCell>
                           <TableCell className="text-foreground">
                             {entry.entryType ?? "—"}
-                          </TableCell>
-                          <TableCell className="font-mono text-xs text-muted-foreground">
-                            {entry.batchId ?? "—"}
                           </TableCell>
                           <TableCell className="font-semibold text-foreground">
                             {/* Ledger amount is decimal currency (Float) — no /100. */}

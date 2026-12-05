@@ -44,9 +44,9 @@ describe("resourceLabel", () => {
     expect(resourceLabel({ resourceType: "ADMIN_ACCOUNT", resourceId: UUID }, FALLBACK)).toBe(FALLBACK);
   });
 
-  it("prefers a resolved label and shortens non-person record ids", () => {
+  it("prefers a resolved label and never shows a non-person record id", () => {
     expect(resourceLabel({ resourceType: "USER", resourceLabel: "ama@x.com", resourceId: UUID }, FALLBACK)).toBe("ama@x.com");
-    expect(resourceLabel({ resourceType: "ESCROW", resourceId: UUID }, FALLBACK)).toBe("3f2b8c1e…");
+    expect(resourceLabel({ resourceType: "ESCROW", resourceId: UUID }, FALLBACK)).toBe("—");
     expect(resourceLabel({ resourceType: "ESCROW" }, FALLBACK)).toBe("—");
   });
 });

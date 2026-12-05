@@ -55,9 +55,9 @@ const logger_ = logger.child("AuditLogs");
 
 /**
  * The row this page renders. `actorLabel` / `resourceLabel` are what the table
- * SHOWS; `actorId` / `resourceId` are the durable references. A user id is
- * never rendered, exported or searched (product rule); a non-person resource id
- * may be shown in the detail panel.
+ * SHOWS; `actorId` / `resourceId` are the durable references. No id is ever
+ * rendered or exported (product rule); a non-person resource id can still be
+ * pasted into the search box to find its rows.
  *
  * Both labels are non-null from the gateway, but the fallbacks below still
  * treat them as possibly-missing: a stale Apollo cache entry written before
@@ -91,7 +91,7 @@ const resourceOf = (e: AuditLogEntry, unknown: string) => {
   if (named) return named;
   return isPersonResourceType(e.resourceType) ? unknown : e.resourceType || "—";
 };
-/** Record id safe to show/export: blank for person-typed resources. */
+/** Record id that search may match: blank for person-typed resources. Never displayed. */
 const resourceIdOf = (e: AuditLogEntry) => (isPersonResourceType(e.resourceType) ? "" : e.resourceId);
 
 const getActionBadge = (action: string) => {
@@ -179,8 +179,7 @@ export default function AuditLogs() {
     const entries = filteredLogs;
     logger_.info("Exporting CSV", { count: entries.length });
 
-    // Names lead. User ids are never exported (product rule); a non-person
-    // resource keeps its record id so the sheet stays joinable.
+    // Names lead. No id is exported (product rule).
     const headers = [
       "timestamp",
       "actor",
@@ -189,7 +188,6 @@ export default function AuditLogs() {
       "resourceType",
       "resource",
       "ipAddress",
-      "resourceId",
     ];
     const escape = (val: string | null | undefined) => {
       const s = val ?? "";
@@ -206,7 +204,6 @@ export default function AuditLogs() {
         escape(e.resourceType),
         escape(resourceOf(e, unknownUser)),
         escape(e.ipAddress ?? ""),
-        escape(resourceIdOf(e)),
       ].join(",")
     );
     const csv = [headers.join(","), ...rows].join("\n");
@@ -427,12 +424,6 @@ export default function AuditLogs() {
                               <span className="text-muted-foreground block text-xs mb-1">Resource Type</span>
                               <span className="text-xs">{entry.resourceType || "—"}</span>
                             </div>
-                            {resourceIdOf(entry) && (
-                              <div>
-                                <span className="text-muted-foreground block text-xs mb-1">Full Resource ID</span>
-                                <span className="font-mono text-xs break-all">{resourceIdOf(entry)}</span>
-                              </div>
-                            )}
                             <div>
                               <span className="text-muted-foreground block text-xs mb-1">{t('audit.ipAddress')}</span>
                               <span className="font-mono">{entry.ipAddress ?? "—"}</span>
@@ -496,7 +487,6 @@ export default function AuditLogs() {
                     <span className="text-sm break-all">{resourceOf(selectedLog, unknownUser)}</span>
                     <span className="font-mono text-[11px] text-muted-foreground block break-all mt-0.5">
                       {selectedLog.resourceType}
-                      {resourceIdOf(selectedLog) ? ` · ${resourceIdOf(selectedLog)}` : ""}
                     </span>
                   </div>
                   <div>

@@ -364,7 +364,6 @@
       "transactions": {
         "title": "Transactions",
         "description": "Escrow and platform transactions this user took part in.",
-        "id": "ID",
         "currency": "Currency",
         "empty": "No transactions for this user"
       },
@@ -1395,9 +1394,7 @@
     "totalBalance": "Total Balance",
     "balanceError": "Failed to load wallet balance.",
     "transactionHistory": "Transaction History",
-    "entryId": "Entry ID",
     "entryType": "Type",
-    "batchId": "Batch ID",
     "createdAt": "Created At",
     "noEntries": "No ledger entries found for this owner.",
     "historyError": "Failed to load transaction history.",

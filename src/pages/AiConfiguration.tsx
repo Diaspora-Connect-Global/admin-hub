@@ -180,7 +180,7 @@ export default function AiConfiguration() {
         setActiveJobId(newJob.id);
         toast({
           title: "Backfill started",
-          description: `${backfillForm.dryRun ? "Dry-run" : "Live"} job ${newJob.id.slice(0, 8)}… is now running.`,
+          description: `${backfillForm.dryRun ? "Dry-run" : "Live"} backfill is now running.`,
         });
       }
     } catch (err) {
@@ -520,7 +520,7 @@ export default function AiConfiguration() {
               <div className="rounded-md border border-border bg-secondary/50 p-4 space-y-3">
                 <div className="flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-sm font-medium">Job {activeJobId.slice(0, 8)}…</p>
+                    <p className="text-sm font-medium">Backfill job</p>
                     <p className="text-xs text-muted-foreground">
                       Started {formatDate(job?.startedAt)}
                       {job?.dryRun ? " • dry-run" : ""}
