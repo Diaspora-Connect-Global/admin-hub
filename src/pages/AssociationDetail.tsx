@@ -396,8 +396,6 @@ export default function AssociationDetail() {
               )}
             </div>
             <div className="flex items-center gap-4 mt-1 text-sm text-muted-foreground">
-              <span className="font-mono">{association?.id ?? "—"}</span>
-              <span>•</span>
               <span>{countriesLabel}</span>
             </div>
           </div>
@@ -445,10 +443,6 @@ export default function AssociationDetail() {
                     <div>
                       <p className="text-muted-foreground text-xs">Name</p>
                       <p className="font-medium">{association?.name ?? "—"}</p>
-                    </div>
-                    <div>
-                      <p className="text-muted-foreground text-xs">Association ID</p>
-                      <p className="font-mono">{association?.id ?? "—"}</p>
                     </div>
                     <div>
                       <p className="text-muted-foreground text-xs">Type</p>

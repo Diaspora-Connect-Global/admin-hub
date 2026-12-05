@@ -19,8 +19,8 @@ export function useCreateCommunityType() {
   >(CREATE_COMMUNITY_TYPE);
 }
 
-export function useListCommunityTypes() {
-  return useQuery<{ listCommunityTypes: CommunityType[] }>(LIST_COMMUNITY_TYPES);
+export function useListCommunityTypes(options?: { skip?: boolean }) {
+  return useQuery<{ listCommunityTypes: CommunityType[] }>(LIST_COMMUNITY_TYPES, { skip: options?.skip });
 }
 
 export function useDeleteCommunityType() {

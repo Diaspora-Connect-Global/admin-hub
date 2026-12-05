@@ -26,9 +26,10 @@ import {
   type OrgAction,
   type OrgApplicationAdminView,
   type OrgCreatedEntity,
+  countryDisplayName,
+  formatOrgDateTime,
 } from "@/lib/orgApplications";
 
-const fmtDateTime = (iso?: string | null) => (iso ? new Date(iso).toLocaleString() : "—");
 const fmtSize = (bytes: number) => (bytes >= 1_048_576 ? `${(bytes / 1_048_576).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`);
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
@@ -244,7 +245,7 @@ export default function CommunityApplicationDetail() {
 }
 
 function ApplicationFields({ app, link }: { app: OrgApplicationAdminView; link: string | null }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <Card className="glass">
       <CardHeader>
@@ -253,10 +254,10 @@ function ApplicationFields({ app, link }: { app: OrgApplicationAdminView; link: 
       <CardContent>
         <dl className="grid gap-4 sm:grid-cols-2">
           <Field label={t("orgApplications.columns.country")}>
-            {app.country}
+            {countryDisplayName(app.country, i18n.language)}
             {app.city ? `, ${app.city}` : ""}
           </Field>
-          <Field label={t("orgApplications.columns.submitted")}>{fmtDateTime(app.submittedAt)}</Field>
+          <Field label={t("orgApplications.columns.submitted")}>{formatOrgDateTime(app.submittedAt, i18n.language)}</Field>
           <div className="sm:col-span-2">
             <Field label={t("orgApplications.detail.description")}>
               <span className="whitespace-pre-wrap">{app.description}</span>
@@ -343,7 +344,7 @@ function DocumentsCard({ app, onRefresh }: { app: OrgApplicationAdminView; onRef
 }
 
 function HistoryCard({ app }: { app: OrgApplicationAdminView }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <Card className="glass">
       <CardHeader>
@@ -359,7 +360,7 @@ function HistoryCard({ app }: { app: OrgApplicationAdminView }) {
                   <span className="font-normal text-muted-foreground"> · {entry.actorLabel}</span>
                 </span>
                 <time className="text-xs text-muted-foreground" dateTime={entry.at}>
-                  {fmtDateTime(entry.at)}
+                  {formatOrgDateTime(entry.at, i18n.language)}
                 </time>
               </div>
               {entry.note && <p className="mt-1 whitespace-pre-wrap text-sm text-muted-foreground">{entry.note}</p>}
@@ -413,7 +414,7 @@ function ChecksCard({ app }: { app: OrgApplicationAdminView }) {
 }
 
 function NotesCard({ app }: { app: OrgApplicationAdminView }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   if (!app.decisionNote && !app.internalNote && !app.decidedByLabel) return null;
   return (
     <Card className="glass">
@@ -424,7 +425,7 @@ function NotesCard({ app }: { app: OrgApplicationAdminView }) {
         <dl className="space-y-4">
           {app.decidedByLabel && (
             <Field label={t("orgApplications.detail.decidedBy")}>
-              {app.decidedByLabel} · {fmtDateTime(app.decidedAt)}
+              {app.decidedByLabel} · {formatOrgDateTime(app.decidedAt, i18n.language)}
             </Field>
           )}
           {app.verifiedBadgeGranted && (

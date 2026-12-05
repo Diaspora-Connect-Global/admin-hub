@@ -1,6 +1,9 @@
 import { describe, it, expect } from "vitest";
 import type { TFunction } from "i18next";
 import {
+  countryDisplayName,
+  formatOrgDate,
+  formatOrgDateTime,
   ORG_STATUSES,
   availableActions,
   canGrantVerifiedBadge,
@@ -84,5 +87,27 @@ describe("helpers", () => {
     expect(safeExternalUrl("javascript:alert(1)")).toBeNull();
     expect(safeExternalUrl("http://example.org")).toBeNull();
     expect(safeExternalUrl(null)).toBeNull();
+  });
+});
+
+describe("country and date display", () => {
+  it("names a stored alpha-2 country in the admin's language", () => {
+    expect(countryDisplayName("BE", "en")).toBe("Belgium");
+    expect(countryDisplayName("be", "fr")).toBe("Belgique");
+    expect(countryDisplayName("GH", "de")).toBe("Ghana");
+  });
+
+  it("falls back to what was stored when it is not an alpha-2 code", () => {
+    expect(countryDisplayName("XYZ", "en")).toBe("XYZ");
+    expect(countryDisplayName(null, "en")).toBe("—");
+  });
+
+  it("formats dates in the admin's language, not the browser's", () => {
+    const iso = "2026-12-15T12:00:00Z";
+    expect(formatOrgDate(iso, "en")).toBe("Dec 15, 2026");
+    expect(formatOrgDate(iso, "de")).toBe("15.12.2026");
+    expect(formatOrgDateTime(iso, "fr")).toMatch(/déc/);
+    expect(formatOrgDate("not a date", "en")).toBe("—");
+    expect(formatOrgDateTime(undefined, "en")).toBe("—");
   });
 });

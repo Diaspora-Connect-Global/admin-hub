@@ -20,13 +20,14 @@ import {
   statusVariant,
   type OrgApplicationStatus,
   type OrgKind,
+  countryDisplayName,
+  formatOrgDate,
 } from "@/lib/orgApplications";
 
 const SEARCH_DEBOUNCE_MS = 400;
-const fmtDate = (iso?: string | null) => (iso ? new Date(iso).toLocaleDateString() : "—");
 
 export default function CommunityApplications() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [statuses, setStatuses] = useState<string[]>(QUEUE_DEFAULT_STATUSES);
   const [kind, setKind] = useState<"ALL" | OrgKind>("ALL");
   const [searchInput, setSearchInput] = useState("");
@@ -77,6 +78,7 @@ export default function CommunityApplications() {
               {t("orgApplications.queue.statusFilter")}
             </span>
             <MultiSelect
+              aria-labelledby="org-app-status-label"
               options={statusOptions}
               selected={statuses}
               onChange={setStatuses}
@@ -160,9 +162,9 @@ export default function CommunityApplications() {
                             </div>
                           )}
                         </TableCell>
-                        <TableCell className="text-muted-foreground">{row.country}</TableCell>
+                        <TableCell className="text-muted-foreground">{countryDisplayName(row.country, i18n.language)}</TableCell>
                         <TableCell className="text-muted-foreground">{row.contactName}</TableCell>
-                        <TableCell className="whitespace-nowrap text-muted-foreground">{fmtDate(row.submittedAt)}</TableCell>
+                        <TableCell className="whitespace-nowrap text-muted-foreground">{formatOrgDate(row.submittedAt, i18n.language)}</TableCell>
                         <TableCell>
                           <StatusBadge variant={statusVariant(row.status)}>
                             {t(`orgApplications.status.${row.status}`)}

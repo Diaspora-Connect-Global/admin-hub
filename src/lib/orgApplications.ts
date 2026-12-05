@@ -171,3 +171,28 @@ export function safeExternalUrl(url?: string | null): string | null {
     return null;
   }
 }
+
+/** Country name in the admin's language for a stored ISO 3166-1 alpha-2 code; the code itself if it can't be named. */
+export function countryDisplayName(code: string | null | undefined, locale: string): string {
+  if (!code) return "—";
+  const upper = code.trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(upper)) return code;
+  try {
+    return new Intl.DisplayNames([locale], { type: "region" }).of(upper) ?? upper;
+  } catch {
+    return upper;
+  }
+}
+
+/** Dates follow the admin's chosen language, not the browser's. */
+export function formatOrgDate(iso: string | null | undefined, locale: string): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "—" : d.toLocaleDateString(locale, { dateStyle: "medium" });
+}
+
+export function formatOrgDateTime(iso: string | null | undefined, locale: string): string {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? "—" : d.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" });
+}

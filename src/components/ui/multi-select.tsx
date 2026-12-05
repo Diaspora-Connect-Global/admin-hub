@@ -22,6 +22,9 @@ interface MultiSelectProps {
   searchPlaceholder?: string;
   className?: string;
   maxDisplay?: number;
+  id?: string;
+  /** Id of the visible label, so screen readers announce the control by name. */
+  "aria-labelledby"?: string;
 }
 
 export function MultiSelect({
@@ -32,6 +35,8 @@ export function MultiSelect({
   searchPlaceholder = "Search...",
   className,
   maxDisplay = 3,
+  id,
+  "aria-labelledby": ariaLabelledBy,
 }: MultiSelectProps) {
   const [open, setOpen] = React.useState(false);
   const [searchQuery, setSearchQuery] = React.useState("");
@@ -62,8 +67,10 @@ export function MultiSelect({
       <PopoverTrigger asChild>
         <Button
           variant="outline"
+          id={id}
           role="combobox"
           aria-expanded={open}
+          aria-labelledby={ariaLabelledBy}
           className={cn(
             "w-full justify-between min-h-10 h-auto py-2",
             selected.length > 0 ? "px-2" : "px-3",

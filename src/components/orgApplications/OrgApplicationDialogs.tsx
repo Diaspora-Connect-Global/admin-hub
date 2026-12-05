@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Loader2 } from "lucide-react";
 import {
@@ -41,6 +41,14 @@ export function RequiredNoteDialog({
   const { t } = useTranslation();
   const [text, setText] = useState("");
   const [touched, setTouched] = useState(false);
+  // Start empty on every open. Closing through Cancel or after a successful submit does not go through
+  // the Dialog's onOpenChange, so clearing only there left the last text in place for the next application.
+  useEffect(() => {
+    if (open) {
+      setText("");
+      setTouched(false);
+    }
+  }, [open]);
   const invalid = touched && !isRequiredTextValid(text);
   const prefix = mode === "changes" ? "orgApplications.requestChangesDialog" : "orgApplications.rejectDialog";
   const fieldId = `org-app-${mode}-text`;
@@ -114,12 +122,21 @@ export function ApproveDialog({
   onSubmit,
 }: BaseProps & { kind: OrgKind; documentCount: number; onSubmit: (values: ApproveValues) => void }) {
   const { t } = useTranslation();
-  const { data, loading: typesLoading } = useListCommunityTypes();
+  // Only a community approval picks a type, and only while the dialog is open.
+  const { data, loading: typesLoading } = useListCommunityTypes({ skip: !open || kind !== "COMMUNITY" });
   const types = data?.listCommunityTypes ?? [];
   const [typeId, setTypeId] = useState("");
   const [badge, setBadge] = useState(false);
   const [note, setNote] = useState("");
   const [touched, setTouched] = useState(false);
+  useEffect(() => {
+    if (open) {
+      setTypeId("");
+      setBadge(false);
+      setNote("");
+      setTouched(false);
+    }
+  }, [open]);
   const badgeAllowed = canGrantVerifiedBadge(documentCount);
   const typeInvalid = touched && !isApproveValid(kind, typeId);
 
@@ -229,6 +246,9 @@ export function SpamDialog({
 }: BaseProps & { onSubmit: (internalNote?: string) => void }) {
   const { t } = useTranslation();
   const [note, setNote] = useState("");
+  useEffect(() => {
+    if (open) setNote("");
+  }, [open]);
   return (
     <Dialog
       open={open}

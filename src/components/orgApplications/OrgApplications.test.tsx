@@ -70,6 +70,51 @@ describe("ApproveDialog", () => {
   });
 });
 
+describe("dialogs start empty on every open", () => {
+  it("clears the text after a close that bypasses the dialog (Cancel or a successful submit)", async () => {
+    const props = { busy: false, mode: "reject" as const, onOpenChange: vi.fn(), onSubmit: vi.fn() };
+    const { rerender } = render(<RequiredNoteDialog open {...props} />);
+    await userEvent.type(screen.getByRole("textbox"), "left over");
+    rerender(<RequiredNoteDialog open={false} {...props} />);
+    rerender(<RequiredNoteDialog open {...props} />);
+    expect(screen.getByRole("textbox")).toHaveValue("");
+  });
+});
+
+describe("community types are fetched only when needed", () => {
+  const counted = () => {
+    const result = vi.fn(() => typesMock.result);
+    return { mock: { request: typesMock.request, result }, result };
+  };
+  const renderApprove = (kind: "COMMUNITY" | "ASSOCIATION", open: boolean, mock: ReturnType<typeof counted>["mock"]) =>
+    render(
+      <MockedProvider mocks={[mock]}>
+        <ApproveDialog open={open} busy={false} kind={kind} documentCount={0} onOpenChange={vi.fn()} onSubmit={vi.fn()} />
+      </MockedProvider>,
+    );
+
+  it("does not fetch them for an association", async () => {
+    const { mock, result } = counted();
+    renderApprove("ASSOCIATION", true, mock);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(result).not.toHaveBeenCalled();
+  });
+
+  it("does not fetch them while the dialog is closed", async () => {
+    const { mock, result } = counted();
+    renderApprove("COMMUNITY", false, mock);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(result).not.toHaveBeenCalled();
+  });
+
+  it("fetches them for an open community approval", async () => {
+    const { mock, result } = counted();
+    renderApprove("COMMUNITY", true, mock);
+    await new Promise((r) => setTimeout(r, 20));
+    expect(result).toHaveBeenCalled();
+  });
+});
+
 describe("OrgApplicationsNavBadge", () => {
   const counts = (submitted: number, underReview: number, changesRequested: number) => ({
     request: { query: ORG_APPLICATION_COUNTS },
