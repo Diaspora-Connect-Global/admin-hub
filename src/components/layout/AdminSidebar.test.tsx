@@ -5,7 +5,7 @@ import { render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import "@/i18n";
 
-const viewer = vi.hoisted(() => ({ isSystemAdmin: true, scopedRole: null as null | "COMMUNITY_ADMIN" }));
+const viewer = vi.hoisted(() => ({ isSystemAdmin: true, scopedRole: null as null | "COMMUNITY_ADMIN", canReviewOrgApplications: true }));
 vi.mock("@/hooks/auth/useAdminAuth", () => ({
   useAdminAuth: () => ({
     ...viewer,
@@ -34,6 +34,7 @@ const hrefs = () => within(menu()).getAllByRole("link").map((l) => l.getAttribut
 describe("AdminSidebar", () => {
   it("groups a system admin's menu into 19 entries under headings", () => {
     viewer.isSystemAdmin = true;
+    viewer.canReviewOrgApplications = true;
     viewer.scopedRole = null;
     renderAt("/");
     // Headings are the <p> elements; "Communities" is both a heading and an entry.
@@ -69,6 +70,7 @@ describe("AdminSidebar", () => {
     ["/settings/ai", "/settings"],
   ])("on %s it highlights only the %s entry", (path, entry) => {
     viewer.isSystemAdmin = true;
+    viewer.canReviewOrgApplications = true;
     viewer.scopedRole = null;
     renderAt(path);
     const active = within(menu())
@@ -79,6 +81,7 @@ describe("AdminSidebar", () => {
 
   it("shows a community admin only the pages its role can use, as before", () => {
     viewer.isSystemAdmin = false;
+    viewer.canReviewOrgApplications = false;
     viewer.scopedRole = "COMMUNITY_ADMIN";
     renderAt("/communities");
     expect(hrefs()).toEqual(["/communities", "/events", "/opportunities"]);
@@ -86,13 +89,18 @@ describe("AdminSidebar", () => {
 
   it("hides the applications queue from scoped admins and lights it up on a detail route", () => {
     viewer.isSystemAdmin = false;
+    viewer.canReviewOrgApplications = false;
     viewer.scopedRole = "COMMUNITY_ADMIN";
     renderAt("/communities");
     expect(hrefs()).not.toContain("/community-applications");
     viewer.isSystemAdmin = true;
+    viewer.canReviewOrgApplications = true;
     viewer.scopedRole = null;
-    const groups = resolveNavGroups({ isSystemAdmin: true, scopedRole: null });
+    const groups = resolveNavGroups({ isSystemAdmin: true, scopedRole: null, canReviewOrgApplications: true });
     expect(activeNavItemId(groups, "/community-applications/ORG-7K3D9QXM")).toBe("community_applications");
+    // A wildcard / GLOBAL custom role counts as system admin here, but the gateway refuses it the queue.
+    const customGlobal = resolveNavGroups({ isSystemAdmin: true, scopedRole: null, canReviewOrgApplications: false });
+    expect(customGlobal.flatMap((g) => g.items).map((i) => i.id)).not.toContain("community_applications");
   });
 
   it("styles the active entry without a coloured left border", () => {

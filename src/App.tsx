@@ -10,6 +10,7 @@ import { ThemeProvider } from "next-themes";
 import { adminClient } from "@/services/networks/graphql/admin";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { RequireSystemAdmin } from "@/components/auth/RequireSystemAdmin";
+import { RequireOrgApplicationReviewer } from "@/components/auth/RequireOrgApplicationReviewer";
 import { TokenExpiryMonitor } from "@/components/auth/TokenExpiryMonitor";
 import "@/i18n";
 // Eager: small, needed immediately
@@ -93,14 +94,17 @@ const App = () => (
                 <Route path="/opportunities" element={<Opportunities />} />
                 <Route path="/associations" element={<Associations />} />
                 <Route path="/associations/:id" element={<AssociationDetail />} />
+                {/* Organisation applications — same reviewer rule as the gateway */}
+                <Route element={<RequireOrgApplicationReviewer />}>
+                  <Route path="/community-applications" element={<CommunityApplications />} />
+                  <Route path="/community-applications/:reference" element={<CommunityApplicationDetail />} />
+                </Route>
                 {/* System-admin-only pages — their APIs reject scoped roles */}
                 <Route element={<RequireSystemAdmin />}>
                   <Route path="/users" element={<UserManagement />} />
                   <Route path="/users/:id" element={<UserDetail />} />
                   <Route path="/deletion-requests" element={<DeletionRequests />} />
                   <Route path="/kyc" element={<KycVerifications />} />
-                  <Route path="/community-applications" element={<CommunityApplications />} />
-                  <Route path="/community-applications/:reference" element={<CommunityApplicationDetail />} />
                   <Route path="/chats" element={<ChatManagement />} />
                   <Route path="/escrow" element={<EscrowManagement />} />
                   {/* Escrow Wallet / Ledger / Payout (escrow-service) */}

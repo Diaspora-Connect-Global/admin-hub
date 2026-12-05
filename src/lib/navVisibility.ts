@@ -10,15 +10,19 @@ export interface NavVisibilityRules {
    * `@Roles('SUPER_ADMIN','SYSTEM_ADMIN')` and only error for scoped roles.
    */
   scopedRoles?: readonly ScopedPortalRole[];
+  /** Shown only to admins who may work the organisation-application queue (the gateway's own rule). */
+  orgApplicationReviewerOnly?: boolean;
 }
 
 export interface NavViewer {
   isSystemAdmin: boolean;
   scopedRole: ScopedPortalRole | null;
+  canReviewOrgApplications?: boolean;
 }
 
 /** Whether the current admin should see a nav item / reach its route. */
 export function isNavItemVisible(item: NavVisibilityRules, viewer: NavViewer): boolean {
+  if (item.orgApplicationReviewerOnly) return viewer.canReviewOrgApplications === true;
   if (viewer.isSystemAdmin) return true;
   if (viewer.scopedRole) return item.scopedRoles?.includes(viewer.scopedRole) ?? false;
   // Unrecognized role (e.g. session predates profile storage): keep the

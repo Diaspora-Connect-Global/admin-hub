@@ -24,10 +24,10 @@ interface SidebarContentProps {
 function SidebarContent({ collapsed = false, onToggleCollapse, onNavigate }: SidebarContentProps) {
   const location = useLocation();
   const { t } = useTranslation();
-  const { userEmail, adminProfile, isSystemAdmin, scopedRole, logout } = useAdminAuth();
+  const { userEmail, adminProfile, isSystemAdmin, scopedRole, canReviewOrgApplications, logout } = useAdminAuth();
   const roleTitleKey = getPortalRoleTranslationKey(adminProfile?.role?.name);
 
-  const visibleNavGroups = resolveNavGroups({ isSystemAdmin, scopedRole });
+  const visibleNavGroups = resolveNavGroups({ isSystemAdmin, scopedRole, canReviewOrgApplications });
   const activeId = activeNavItemId(visibleNavGroups, location.pathname);
 
   return (

@@ -11,6 +11,27 @@ const SCOPED_PORTAL_ROLES = new Set(["COMMUNITY_ADMIN", "ASSOCIATION_ADMIN", "MO
 
 export type ScopedPortalRole = "COMMUNITY_ADMIN" | "ASSOCIATION_ADMIN" | "MODERATOR";
 
+/** The permission a GLOBAL custom role needs to work the organisation-application queue. */
+export const ORG_APPLICATION_REVIEW_PERMISSION = "community_applications.review";
+
+type AuthProfile = {
+  scopeType?: string | null;
+  role?: { name?: string | null; scopeType?: string | null; permissions?: string[] | null } | null;
+} | null | undefined;
+
+/**
+ * Mirrors the gateway's reviewer guard: SYSTEM_ADMIN / SUPER_ADMIN, or a GLOBAL role that is not a
+ * community/association console role and holds exactly `community_applications.review` (the wildcard
+ * `*` does not count there, so it does not count here either).
+ */
+export function canReviewOrgApplicationsFor(profile: AuthProfile): boolean {
+  const roleName = profile?.role?.name?.toUpperCase() ?? "";
+  if (roleName === "SYSTEM_ADMIN" || roleName === "SUPER_ADMIN") return true;
+  if (!roleName || SCOPED_PORTAL_ROLES.has(roleName)) return false;
+  const globalScope = profile?.scopeType === "GLOBAL" || profile?.role?.scopeType === "GLOBAL";
+  return globalScope && (profile?.role?.permissions ?? []).some((p) => p?.trim() === ORG_APPLICATION_REVIEW_PERMISSION);
+}
+
 export function useAdminAuth() {
   const sessionId = useSessionStore((s) => s.sessionId);
   const userEmail = useSessionStore((s) => s.userEmail);
@@ -35,6 +56,10 @@ export function useAdminAuth() {
     userEmail,
     adminProfile,
     isSystemAdmin: hasSystemRole || hasWildcardPermission || hasGlobalScope,
+    /** SYSTEM_ADMIN / SUPER_ADMIN only: for actions the gateway limits to exactly those roles. */
+    hasPlatformRole: hasSystemRole,
+    /** Can work the organisation-application queue (same rule as the gateway). */
+    canReviewOrgApplications: canReviewOrgApplicationsFor(adminProfile),
     /** Community, association, or moderator admin (non–system-wide). */
     isCommunityAdmin,
     isAssociationAdmin,

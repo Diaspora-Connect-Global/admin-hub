@@ -19,9 +19,9 @@ interface VerifiedToggleProps {
 export function VerifiedToggle({ kind, id, isVerified, onChanged }: VerifiedToggleProps) {
   const { t } = useTranslation();
   const { toast } = useToast();
-  const { isSystemAdmin } = useAdminAuth();
+  const { hasPlatformRole } = useAdminAuth(); // setOrganisationVerified is SYSTEM_ADMIN / SUPER_ADMIN only
   const [setVerified, { loading }] = useSetOrganisationVerified();
-  if (!isSystemAdmin) return null;
+  if (!hasPlatformRole) return null;
 
   const change = async (verified: boolean) => {
     try {

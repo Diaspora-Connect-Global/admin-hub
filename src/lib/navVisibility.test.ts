@@ -7,6 +7,15 @@ const communityPage: NavVisibilityRules = { scopedRoles: ["COMMUNITY_ADMIN", "MO
 const associationPage: NavVisibilityRules = { scopedRoles: ["ASSOCIATION_ADMIN"] };
 
 describe("isNavItemVisible", () => {
+  it("shows the organisation-application queue only to reviewers, whatever else the admin may see", () => {
+    const reviewerOnly: NavVisibilityRules = { orgApplicationReviewerOnly: true };
+    expect(isNavItemVisible(reviewerOnly, { isSystemAdmin: true, scopedRole: null, canReviewOrgApplications: true })).toBe(true);
+    // a wildcard / GLOBAL custom role counts as "system admin" in this app but is refused by the gateway
+    expect(isNavItemVisible(reviewerOnly, { isSystemAdmin: true, scopedRole: null, canReviewOrgApplications: false })).toBe(false);
+    expect(isNavItemVisible(reviewerOnly, { isSystemAdmin: true, scopedRole: null })).toBe(false);
+    expect(isNavItemVisible(reviewerOnly, { isSystemAdmin: false, scopedRole: null, canReviewOrgApplications: true })).toBe(true);
+  });
+
   it("shows everything to system admins", () => {
     const viewer: NavViewer = { isSystemAdmin: true, scopedRole: null };
     expect(isNavItemVisible(systemOnly, viewer)).toBe(true);

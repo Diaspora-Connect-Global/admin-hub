@@ -56,7 +56,7 @@ const navGroups: NavGroup[] = [
       { id: "communities", titleKey: "nav.communities", icon: Users, path: "/communities", scopedRoles: ["COMMUNITY_ADMIN", "MODERATOR"] },
       { id: "associations", titleKey: "nav.associations", icon: Landmark, path: "/associations", scopedRoles: ["ASSOCIATION_ADMIN"] },
       // Applications from new communities / associations; the routes sit behind RequireSystemAdmin.
-      { id: "community_applications", titleKey: "nav.communityApplications", icon: ClipboardCheck, path: "/community-applications", systemAdminOnly: true },
+      { id: "community_applications", titleKey: "nav.communityApplications", icon: ClipboardCheck, path: "/community-applications", orgApplicationReviewerOnly: true },
       // Circles · Plans
       { id: "circles", titleKey: "nav.circles", icon: CircleDot, path: "/circles", section: "circles" },
     ],
