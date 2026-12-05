@@ -11,7 +11,6 @@ import {
   useListGroupConversations,
   useGetChatVolumeAnalytics,
   useGetConversationMembers,
-  useDeleteMessage,
   useBanUserFromConversation,
   type ConversationMemberItem,
 } from "@/hooks/admin";
@@ -41,16 +40,6 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog";
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
@@ -74,7 +63,6 @@ import {
   Mail,
   Lock,
   Loader2,
-  Trash2,
   UserX,
 } from "lucide-react";
 
@@ -99,12 +87,6 @@ type BanDialogState = {
   displayName: string;
 } | null;
 
-// State for delete message dialog
-type DeleteMessageDialogState = {
-  messageId: string;
-  conversationId: string;
-} | null;
-
 export default function ChatManagement() {
   const { t } = useTranslation();
   const { toast } = useToast();
@@ -118,8 +100,6 @@ export default function ChatManagement() {
   // Ban dialog state
   const [banDialog, setBanDialog] = useState<BanDialogState>(null);
   const [banReason, setBanReason] = useState("");
-  // Delete message dialog state
-  const [deleteMessageDialog, setDeleteMessageDialog] = useState<DeleteMessageDialogState>(null);
 
   // --- Flagged Chats live data ---
   const {
@@ -187,25 +167,6 @@ export default function ChatManagement() {
   } = useGetConversationMembers(membersModal?.conversationId ?? null);
   const conversationMembers: ConversationMemberItem[] =
     membersData?.getConversationMembers ?? [];
-
-  // --- Delete Message ---
-  const [deleteMessage, { loading: deleteMessageLoading }] = useDeleteMessage();
-
-  const handleDeleteMessage = async () => {
-    if (!deleteMessageDialog) return;
-    try {
-      await deleteMessage({
-        variables: {
-          messageId: deleteMessageDialog.messageId,
-          conversationId: deleteMessageDialog.conversationId,
-        },
-      });
-      toast({ title: "Message deleted", description: "The message has been removed." });
-      setDeleteMessageDialog(null);
-    } catch {
-      toast({ title: "Error", description: "Failed to delete message.", variant: "destructive" });
-    }
-  };
 
   // --- Ban User From Conversation ---
   const [banUserFromConversation, { loading: banLoading }] = useBanUserFromConversation();
@@ -457,15 +418,6 @@ export default function ChatManagement() {
                                   >
                                     <UserSearch className="mr-2 h-4 w-4" /> View Participants
                                   </DropdownMenuItem>
-                                  <DropdownMenuItem
-                                    className="text-destructive"
-                                    onClick={() => {
-                                      const msgId = window.prompt("Enter the Message ID to delete:");
-                                      if (msgId?.trim()) setDeleteMessageDialog({ messageId: msgId.trim(), conversationId: dm.id });
-                                    }}
-                                  >
-                                    <Trash2 className="mr-2 h-4 w-4" /> Delete Message
-                                  </DropdownMenuItem>
                                   <DropdownMenuItem className="text-destructive">
                                     <Archive className="mr-2 h-4 w-4" /> Archive Conversation
                                   </DropdownMenuItem>
@@ -584,15 +536,6 @@ export default function ChatManagement() {
                                   }
                                 >
                                   <UserSearch className="mr-2 h-4 w-4" /> View Members
-                                </DropdownMenuItem>
-                                <DropdownMenuItem
-                                  className="text-destructive"
-                                  onClick={() => {
-                                    const msgId = window.prompt("Enter the Message ID to delete:");
-                                    if (msgId?.trim()) setDeleteMessageDialog({ messageId: msgId.trim(), conversationId: grp.id });
-                                  }}
-                                >
-                                  <Trash2 className="mr-2 h-4 w-4" /> Delete Message
                                 </DropdownMenuItem>
                                 <DropdownMenuItem className="text-destructive">
                                   <Archive className="mr-2 h-4 w-4" /> Archive Group
@@ -1106,39 +1049,6 @@ export default function ChatManagement() {
           </DialogContent>
         </Dialog>
 
-        {/* Delete Message AlertDialog */}
-        <AlertDialog
-          open={!!deleteMessageDialog}
-          onOpenChange={(open) => {
-            if (!open) setDeleteMessageDialog(null);
-          }}
-        >
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>Delete Message</AlertDialogTitle>
-              <AlertDialogDescription>
-                This will permanently remove the message from the conversation. This action cannot
-                be undone.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel disabled={deleteMessageLoading}>Cancel</AlertDialogCancel>
-              <AlertDialogAction
-                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                disabled={deleteMessageLoading}
-                onClick={handleDeleteMessage}
-              >
-                {deleteMessageLoading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Deleting…
-                  </>
-                ) : (
-                  "Delete Message"
-                )}
-              </AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
       </div>
     </AdminLayout>
   );

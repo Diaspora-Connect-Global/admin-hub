@@ -1,10 +1,11 @@
 import { useState } from "react";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useTranslation } from "react-i18next";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { SectionTabs } from "@/components/layout/SectionTabs";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { SearchPicker, type SearchPickerOption } from "@/components/admin/SearchPicker";
 import {
   Select,
   SelectContent,
@@ -20,11 +21,14 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Search, ChevronLeft, ChevronRight, Wallet, Lock, Coins } from "lucide-react";
+import { ChevronLeft, ChevronRight, Wallet, Lock, Coins } from "lucide-react";
 import {
   useGetWalletBalance,
   useGetTransactionHistory,
+  useGetUsers,
 } from "@/hooks/admin";
+import { useListVendors } from "@/hooks/admin/useVendor";
+import { userLabel } from "@/lib/userLabel";
 import type { LedgerEntry } from "@/services/networks/graphql/admin";
 
 // Confirmed valid wallet ownerType values from escrow-service
@@ -32,17 +36,47 @@ import type { LedgerEntry } from "@/services/networks/graphql/admin";
 // lowercase strings 'user' | 'vendor' | 'platform'. The read path matches the
 // raw string against stored wallets, so these are the only values that resolve.
 const OWNER_TYPES = ["user", "vendor", "platform"] as const;
+type OwnerType = (typeof OWNER_TYPES)[number];
+
+// payment-service `PLATFORM_WALLET_OWNER_ID` (domain/constants/system-accounts.ts):
+// the one platform wallet. Admins pick "Platform" instead of typing this.
+const PLATFORM_WALLET_OWNER_ID = "00000000-0000-4000-8000-0000000000f0";
 
 export default function WalletLedger() {
   const { t } = useTranslation();
 
-  // Pending form state (what the admin is typing).
-  const [ownerIdInput, setOwnerIdInput] = useState("");
-  const [ownerTypeInput, setOwnerTypeInput] = useState<string>("user");
+  // The owner is found by name (users, vendors) — ids are never shown, so
+  // nobody could type one. Picking a result is the lookup.
+  const [ownerTypeInput, setOwnerTypeInput] = useState<OwnerType>("user");
+  const [ownerSearch, setOwnerSearch] = useState("");
+  const searchTerm = useDebouncedValue(ownerSearch.trim());
 
-  // Active lookup (what we actually query for) — only set on submit.
+  // Active lookup (what we actually query for).
   const [ownerId, setOwnerId] = useState<string | null>(null);
   const [ownerType, setOwnerType] = useState<string | null>(null);
+  const [ownerLabel, setOwnerLabel] = useState<string | null>(null);
+
+  const { data: usersData, loading: usersLoading } = useGetUsers({
+    limit: 10,
+    search: searchTerm,
+    skip: ownerTypeInput !== "user" || !searchTerm,
+  });
+  const { vendors, loading: vendorsLoading } = useListVendors(
+    { search: searchTerm, limit: 10 },
+    ownerTypeInput !== "vendor" || !searchTerm,
+  );
+  const ownerOptions: SearchPickerOption[] =
+    ownerTypeInput === "user"
+      ? (usersData?.getUsers?.items ?? []).map((u) => ({
+          id: u.id,
+          label: userLabel({ name: u.displayName, email: u.email }, t("common.unknownUser")),
+          detail: u.displayName ? u.email : null,
+        }))
+      : ownerTypeInput === "vendor"
+        ? vendors.map((v): SearchPickerOption => ({ id: v.id, label: v.displayName || "—", detail: null }))
+        : [];
+  const searchPending =
+    ownerSearch.trim() !== searchTerm || (ownerTypeInput === "user" ? usersLoading : vendorsLoading);
 
   const [page, setPage] = useState(1);
   const LIMIT = 20;
@@ -86,10 +120,27 @@ export default function WalletLedger() {
         })
       : "—";
 
-  const handleLookup = () => {
-    setOwnerId(ownerIdInput.trim() || null);
+  const selectOwner = (option: SearchPickerOption) => {
+    setOwnerId(option.id);
     setOwnerType(ownerTypeInput);
+    setOwnerLabel(option.label);
     setPage(1);
+  };
+
+  const changeOwnerType = (value: string) => {
+    const next = value as OwnerType;
+    setOwnerTypeInput(next);
+    setOwnerSearch("");
+    setPage(1);
+    if (next === "platform") {
+      setOwnerId(PLATFORM_WALLET_OWNER_ID);
+      setOwnerType("platform");
+      setOwnerLabel(t("walletLedger.platformWallet"));
+    } else {
+      setOwnerId(null);
+      setOwnerType(null);
+      setOwnerLabel(null);
+    }
   };
 
   return (
@@ -103,28 +154,12 @@ export default function WalletLedger() {
 
         <SectionTabs section="payments" labelKey="nav.payments" />
 
-        {/* Owner lookup form */}
-        <div className="glass rounded-xl border border-border p-4">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-end">
-            <div className="flex-1 space-y-1.5 min-w-[240px]">
-              <Label htmlFor="ownerId">{t("walletLedger.ownerId")}</Label>
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="ownerId"
-                  placeholder={t("walletLedger.ownerIdPlaceholder")}
-                  className="pl-10 bg-card border-border"
-                  value={ownerIdInput}
-                  onChange={(e) => setOwnerIdInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") handleLookup();
-                  }}
-                />
-              </div>
-            </div>
+        {/* Owner lookup */}
+        <div className="glass rounded-xl border border-border p-4 space-y-3">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-start">
             <div className="space-y-1.5">
               <Label htmlFor="ownerType">{t("walletLedger.ownerType")}</Label>
-              <Select value={ownerTypeInput} onValueChange={setOwnerTypeInput}>
+              <Select value={ownerTypeInput} onValueChange={changeOwnerType}>
                 <SelectTrigger id="ownerType" className="w-[180px] bg-card border-border">
                   <SelectValue />
                 </SelectTrigger>
@@ -137,15 +172,31 @@ export default function WalletLedger() {
                 </SelectContent>
               </Select>
             </div>
-            <Button
-              onClick={handleLookup}
-              disabled={!ownerIdInput.trim()}
-              className="bg-primary hover:bg-primary/90"
-            >
-              <Search className="h-4 w-4 mr-2" />
-              {t("walletLedger.lookup")}
-            </Button>
+            {ownerTypeInput !== "platform" && (
+              <div className="flex-1 min-w-[240px]">
+                <SearchPicker
+                  inputId="ownerSearch"
+                  label={t("walletLedger.owner")}
+                  placeholder={
+                    ownerTypeInput === "user"
+                      ? t("walletLedger.searchUserPlaceholder")
+                      : t("walletLedger.searchVendorPlaceholder")
+                  }
+                  value={ownerSearch}
+                  onValueChange={setOwnerSearch}
+                  options={ownerOptions}
+                  loading={searchPending}
+                  selectedId={ownerId}
+                  onSelect={selectOwner}
+                />
+              </div>
+            )}
           </div>
+          {ownerLabel && (
+            <p className="text-sm text-muted-foreground" role="status">
+              {t("walletLedger.showingWalletOf", { name: ownerLabel })}
+            </p>
+          )}
         </div>
 
         {/* Empty (no lookup yet) */}

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { SearchPicker, type SearchPickerOption } from "@/components/admin/SearchPicker";
 import { useTranslation } from "react-i18next";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { SectionTabs } from "@/components/layout/SectionTabs";
@@ -39,7 +41,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import {
-  Search,
   CheckCircle,
   Star,
   Trash2,
@@ -54,15 +55,32 @@ import {
   useAdminSetPrimaryPayoutAccount,
   useAdminDeletePayoutAccount,
   useRequestPayout,
+  useGetUsers,
 } from "@/hooks/admin";
+import { useListVendors } from "@/hooks/admin/useVendor";
+import { userLabel } from "@/lib/userLabel";
 import type { PayoutAccount, Payout } from "@/services/networks/graphql/admin";
 
 export default function Payouts() {
   const { t } = useTranslation();
   const { toast } = useToast();
 
-  const [userIdInput, setUserIdInput] = useState("");
+  // The person is found by name or email — ids are never shown, so nobody
+  // could type one. Picking a result is the lookup.
+  const [userSearch, setUserSearch] = useState("");
+  const userSearchTerm = useDebouncedValue(userSearch.trim());
   const [userId, setUserId] = useState<string | null>(null);
+  const [userName, setUserName] = useState<string | null>(null);
+  const { data: usersData, loading: usersLoading } = useGetUsers({
+    limit: 10,
+    search: userSearchTerm,
+    skip: !userSearchTerm,
+  });
+  const userOptions: SearchPickerOption[] = (usersData?.getUsers?.items ?? []).map((u) => ({
+    id: u.id,
+    label: userLabel({ name: u.displayName, email: u.email }, t("common.unknownUser")),
+    detail: u.displayName ? u.email : null,
+  }));
 
   const { data, loading, error } = useListPayoutAccounts(userId);
   const accounts: PayoutAccount[] = data?.adminListPayoutAccounts?.payoutAccounts ?? [];
@@ -84,7 +102,19 @@ export default function Payouts() {
 
   // --- Request Payout dialog state ---
   const [payoutDialogOpen, setPayoutDialogOpen] = useState(false);
+  // escrow-service matches a payout's `vendorId` against payout accounts BY USER
+  // (`findByUserId`, at request and at processing), so this holds the vendor's
+  // owning user id. The admin picks the vendor by name.
   const [payoutVendorId, setPayoutVendorId] = useState("");
+  const [payoutVendorSearch, setPayoutVendorSearch] = useState("");
+  const payoutVendorTerm = useDebouncedValue(payoutVendorSearch.trim());
+  const { vendors: payoutVendors, loading: payoutVendorsLoading } = useListVendors(
+    { search: payoutVendorTerm, limit: 10 },
+    !payoutDialogOpen || !payoutVendorTerm,
+  );
+  const payoutVendorOptions: SearchPickerOption[] = payoutVendors
+    .filter((v) => !!v.userId)
+    .map((v): SearchPickerOption => ({ id: v.userId as string, label: v.displayName || "—", detail: null }));
   const [payoutAmount, setPayoutAmount] = useState(""); // major units, as typed
   const [payoutCurrency, setPayoutCurrency] = useState("USD");
   const [lastPayout, setLastPayout] = useState<Payout | null>(null);
@@ -111,8 +141,9 @@ export default function Payouts() {
         })
       : "—";
 
-  const handleLookup = () => {
-    setUserId(userIdInput.trim() || null);
+  const selectUser = (option: SearchPickerOption) => {
+    setUserId(option.id);
+    setUserName(option.label);
   };
 
   const handleVerify = async () => {
@@ -204,6 +235,7 @@ export default function Payouts() {
         description: t("payouts.requestSuccessDesc"),
       });
       setPayoutVendorId("");
+      setPayoutVendorSearch("");
       setPayoutAmount("");
       // Confirmed success → rotate the key so the next payout is a distinct request.
       setPayoutIdemKey(crypto.randomUUID());
@@ -240,33 +272,25 @@ export default function Payouts() {
         <SectionTabs section="payments" labelKey="nav.payments" />
 
         {/* User lookup */}
-        <div className="glass rounded-xl border border-border p-4">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-            <div className="flex-1 space-y-1.5 min-w-[240px]">
-              <Label htmlFor="userId">{t("payouts.userId")}</Label>
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="userId"
-                  placeholder={t("payouts.userIdPlaceholder")}
-                  className="pl-10 bg-card border-border"
-                  value={userIdInput}
-                  onChange={(e) => setUserIdInput(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") handleLookup();
-                  }}
-                />
-              </div>
-            </div>
-            <Button
-              onClick={handleLookup}
-              disabled={!userIdInput.trim()}
-              className="bg-primary hover:bg-primary/90"
-            >
-              <Search className="h-4 w-4 mr-2" />
-              {t("payouts.lookup")}
-            </Button>
+        <div className="glass rounded-xl border border-border p-4 space-y-3">
+          <div className="max-w-xl">
+            <SearchPicker
+              inputId="payoutUserSearch"
+              label={t("payouts.user")}
+              placeholder={t("payouts.searchUserPlaceholder")}
+              value={userSearch}
+              onValueChange={setUserSearch}
+              options={userOptions}
+              loading={usersLoading || userSearch.trim() !== userSearchTerm}
+              selectedId={userId}
+              onSelect={selectUser}
+            />
           </div>
+          {userName && (
+            <p className="text-sm text-muted-foreground" role="status">
+              {t("payouts.showingAccountsOf", { name: userName })}
+            </p>
+          )}
         </div>
 
         {/* Empty (no lookup) */}
@@ -488,15 +512,17 @@ export default function Payouts() {
               <DialogDescription>{t("payouts.requestDesc")}</DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
-              <div className="space-y-2">
-                <Label htmlFor="payoutVendorId">{t("payouts.vendorId")} *</Label>
-                <Input
-                  id="payoutVendorId"
-                  value={payoutVendorId}
-                  onChange={(e) => setPayoutVendorId(e.target.value)}
-                  placeholder={t("payouts.vendorIdPlaceholder")}
-                />
-              </div>
+              <SearchPicker
+                inputId="payoutVendor"
+                label={`${t("payouts.vendor")} *`}
+                placeholder={t("payouts.searchVendorPlaceholder")}
+                value={payoutVendorSearch}
+                onValueChange={setPayoutVendorSearch}
+                options={payoutVendorOptions}
+                loading={payoutVendorsLoading || payoutVendorSearch.trim() !== payoutVendorTerm}
+                selectedId={payoutVendorId || null}
+                onSelect={(option) => setPayoutVendorId(option.id)}
+              />
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <Label htmlFor="payoutAmount">{t("payouts.amountMajor")} *</Label>

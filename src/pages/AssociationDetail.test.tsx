@@ -11,6 +11,20 @@ const ASSOCIATION_TYPE_ID = "7e6f5a4b-3c2d-4e1f-9a8b-7c6d5e4f3a2b";
 const COMMUNITY_ID = "c0ffee00-1234-4abc-9def-0123456789ab";
 
 const mocks = vi.hoisted(() => ({
+  association: {
+    data: {
+      getAssociation: {
+        id: "9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d",
+        name: "Ghana Nurses Abroad",
+        // The type's name did not resolve: the page must not fall back to its id.
+        associationTypeId: "7e6f5a4b-3c2d-4e1f-9a8b-7c6d5e4f3a2b",
+        associationType: null as unknown,
+        countriesServed: [] as string[],
+      },
+    },
+    loading: false,
+    refetch: (): void => undefined,
+  },
   link: vi.fn(),
   communityCalls: [] as Array<{ searchTerm?: string; skip?: boolean }>,
   mutation: () => [vi.fn(), { loading: false }],
@@ -26,20 +40,9 @@ vi.mock("@/components/association/AssociationServicesTab", () => ({ AssociationS
 vi.mock("@/hooks/useUserLabels", () => ({ useUserLabels: () => new Map() }));
 
 vi.mock("@/hooks/admin/useAssociation", () => ({
-  useGetAssociation: () => ({
-    data: {
-      getAssociation: {
-        id: ASSOCIATION_ID,
-        name: "Ghana Nurses Abroad",
-        // The type's name did not resolve: the page must not fall back to its id.
-        associationTypeId: ASSOCIATION_TYPE_ID,
-        associationType: null as unknown,
-        countriesServed: [] as string[],
-      },
-    },
-    loading: false,
-    refetch: vi.fn(),
-  }),
+  // Same object on every render: the page syncs its edit form from `association`
+  // in an effect, so a fresh object per call would re-render forever.
+  useGetAssociation: () => mocks.association,
   useGetAssociationMembers: () => ({ data: undefined as unknown, loading: false, refetch: vi.fn() }),
   useGetPendingMembershipRequests: () => ({ data: undefined as unknown, refetch: vi.fn() }),
   useApproveMembership: mocks.mutation,

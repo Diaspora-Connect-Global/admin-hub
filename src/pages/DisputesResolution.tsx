@@ -548,21 +548,19 @@ export default function DisputesResolution() {
                             <TableHead>Timestamp</TableHead>
                             <TableHead>Action</TableHead>
                             <TableHead>Performed By</TableHead>
-                            <TableHead>Notes</TableHead>
                           </TableRow>
                         </TableHeader>
                         <TableBody>
-                          {((disputeAuditData as { getAuditLogs?: { items?: { id: string; actorId?: string; actorEmail?: string; actorLabel?: string; action: string; createdAt: string; ipAddress?: string }[] } } | undefined)?.getAuditLogs?.items ?? []).length === 0 ? (
-                            <TableRow><TableCell colSpan={4} className="text-center text-muted-foreground py-6">No audit events found for this dispute</TableCell></TableRow>
+                          {((disputeAuditData as { getAuditLogs?: { items?: { id: string; actorId?: string; actorEmail?: string; actorLabel?: string; action: string; createdAt: string }[] } } | undefined)?.getAuditLogs?.items ?? []).length === 0 ? (
+                            <TableRow><TableCell colSpan={3} className="text-center text-muted-foreground py-6">No audit events found for this dispute</TableCell></TableRow>
                           ) : (
-                            ((disputeAuditData as { getAuditLogs?: { items?: { id: string; actorId?: string; actorEmail?: string; actorLabel?: string; action: string; createdAt: string; ipAddress?: string }[] } } | undefined)?.getAuditLogs?.items ?? []).map((log) => (
+                            ((disputeAuditData as { getAuditLogs?: { items?: { id: string; actorId?: string; actorEmail?: string; actorLabel?: string; action: string; createdAt: string }[] } } | undefined)?.getAuditLogs?.items ?? []).map((log) => (
                               <TableRow key={log.id}>
                                 <TableCell className="text-sm">{new Date(log.createdAt).toLocaleString()}</TableCell>
                                 <TableCell>{log.action}</TableCell>
                                 <TableCell className="text-xs">
                                   {userLabel({ name: log.actorLabel, email: log.actorEmail }, log.actorId ? t("common.unknownUser") : t("common.system"))}
                                 </TableCell>
-                                <TableCell className="max-w-xs truncate text-muted-foreground">{log.ipAddress ?? "—"}</TableCell>
                               </TableRow>
                             ))
                           )}

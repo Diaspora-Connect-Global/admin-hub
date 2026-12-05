@@ -67,9 +67,12 @@ import {
   useAiStartBackfill,
   useAiGetBackfillJob,
   useAiClassifyPost,
+  useAdminListPosts,
   type AiProviderType,
 } from "@/hooks/admin";
 import { AiClassifierConfigModal } from "@/components/admin/AiClassifierConfigModal";
+import { SearchPicker, type SearchPickerOption } from "@/components/admin/SearchPicker";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { friendlyErrorMessage } from "@/lib/graphqlErrors";
 
@@ -193,17 +196,32 @@ export default function AiConfiguration() {
   };
 
   // ── Manual re-classify ───────────────────────────────────────────────────
+  // The post is found by its text — ids are never shown, so nobody could type one.
   const [reclassifyPostId, setReclassifyPostId] = useState("");
+  const [reclassifySearch, setReclassifySearch] = useState("");
+  const reclassifyTerm = useDebouncedValue(reclassifySearch.trim());
+  const { data: reclassifyPostsData, loading: reclassifyPostsLoading } = useAdminListPosts(
+    { searchTerm: reclassifyTerm, limit: 10 },
+    { skip: !reclassifyTerm },
+  );
+  const reclassifyOptions: SearchPickerOption[] = (reclassifyPostsData?.adminListPosts?.items ?? []).map((post) => {
+    const text = (post.text ?? "").trim();
+    return {
+      id: post.id,
+      label: text ? (text.length > 90 ? `${text.slice(0, 90)}…` : text) : "(no text)",
+      detail: [post.authorName, post.createdAt ? formatDate(post.createdAt) : null].filter(Boolean).join(" · ") || null,
+    };
+  });
   const [classifyPost, { loading: classifying, data: classifyData, reset: resetClassify }] =
     useAiClassifyPost();
 
   const handleReclassify = async () => {
-    if (!reclassifyPostId.trim()) {
-      toast({ title: "Post ID required", variant: "destructive" });
+    if (!reclassifyPostId) {
+      toast({ title: "Pick a post first", variant: "destructive" });
       return;
     }
     try {
-      await classifyPost({ variables: { postId: reclassifyPostId.trim() } });
+      await classifyPost({ variables: { postId: reclassifyPostId } });
       toast({ title: "Classified", description: "Post re-classified successfully." });
     } catch (err) {
       toast({
@@ -606,22 +624,25 @@ export default function AiConfiguration() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex flex-col md:flex-row gap-2 items-stretch md:items-end">
-              <div className="flex-1 space-y-2">
-                <Label htmlFor="reclassify-id">Post ID</Label>
-                <Input
-                  id="reclassify-id"
-                  placeholder="UUID of the post"
-                  value={reclassifyPostId}
-                  onChange={(e) => {
-                    setReclassifyPostId(e.target.value);
+              <div className="flex-1">
+                <SearchPicker
+                  inputId="reclassify-search"
+                  label="Post"
+                  placeholder="Search posts by their text"
+                  value={reclassifySearch}
+                  onValueChange={setReclassifySearch}
+                  options={reclassifyOptions}
+                  loading={reclassifyPostsLoading || reclassifySearch.trim() !== reclassifyTerm}
+                  selectedId={reclassifyPostId || null}
+                  onSelect={(option) => {
+                    setReclassifyPostId(option.id);
                     if (resetClassify) resetClassify();
                   }}
-                  className="bg-secondary border-border font-mono"
                 />
               </div>
               <Button
                 onClick={handleReclassify}
-                disabled={classifying || !reclassifyPostId.trim()}
+                disabled={classifying || !reclassifyPostId}
                 className="gap-2"
               >
                 {classifying ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}

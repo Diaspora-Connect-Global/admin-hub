@@ -43,13 +43,14 @@ export const POST_AUTHOR_TYPES = ["USER", "COMMUNITY", "ASSOCIATION", "SYSTEM_AD
  * different facts, and a moderation queue that renders a backend outage as
  * "no content to review" is worse than one that shows an error.
  */
-export function useAdminListPosts(filter: AdminPostFilterInput) {
+export function useAdminListPosts(filter: AdminPostFilterInput, options: { skip?: boolean } = {}) {
   const cleaned: AdminPostFilterInput = Object.fromEntries(
     Object.entries(filter).filter(([, v]) => v !== undefined && v !== null && v !== ""),
   );
   return useQuery<{ adminListPosts: AdminPostListResponse }>(ADMIN_LIST_POSTS, {
     variables: { filter: cleaned },
     fetchPolicy: "cache-and-network",
+    skip: options.skip,
   });
 }
 

@@ -9,6 +9,7 @@ import ChatManagement from "./ChatManagement";
 const GROUP_CONV_ID = "5c4b3a29-1807-4f6e-9d5c-4b3a29180765";
 const ORPHAN_CONV_ID = "6d5c4b3a-2918-4a7f-8e6d-5c4b3a291876";
 const FLAGGER_ID = "8f7e6d5c-4b3a-4291-8f7e-6d5c4b3a2918";
+const DM_CONV_ID = "7e6d5c4b-3a29-4180-9f7e-6d5c4b3a2918";
 
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }), toast: vi.fn() }));
 vi.mock("@/components/layout/AdminLayout", () => ({
@@ -30,7 +31,15 @@ vi.mock("@/hooks/admin", () => ({
     loading: false,
     refetch: vi.fn(),
   }),
-  useListDMConversations: () => ({ data: { listDMConversations: { items: [] as unknown[], total: 0 } }, loading: false }),
+  useListDMConversations: () => ({
+    data: {
+      listDMConversations: {
+        items: [{ id: DM_CONV_ID, participant1Name: "Ama Mensah", participant2Name: "Yaw Owusu", messageCount: 9, flagged: false }],
+        total: 1,
+      },
+    },
+    loading: false,
+  }),
   useListGroupConversations: () => ({
     data: {
       listGroupConversations: {
@@ -42,7 +51,6 @@ vi.mock("@/hooks/admin", () => ({
   }),
   useGetConversationMembers: () => ({ data: undefined as unknown, loading: false }),
   useReviewConversation: () => [vi.fn(), { loading: false }],
-  useDeleteMessage: () => [vi.fn(), { loading: false }],
   useBanUserFromConversation: () => [vi.fn(), { loading: false }],
   useGetChatVolumeAnalytics: () => ({ data: undefined as unknown, loading: false }),
   useGetChatSettings: () => ({ data: undefined as unknown, loading: false }),
@@ -83,5 +91,26 @@ describe("ChatManagement never shows internal ids", () => {
     expect(table.textContent).not.toContain(GROUP_CONV_ID);
     expect(table.textContent).not.toContain(ORPHAN_CONV_ID);
     expect(within(table).queryByText(/conversation id/i)).not.toBeInTheDocument();
+  });
+
+  // Flags carry no message reference, so the only way to delete one was to type a
+  // message id nobody can see. Picking one would mean reading private chats.
+  it("offers no way to delete a message by id", async () => {
+    const prompt = vi.spyOn(window, "prompt");
+    render(
+      <MemoryRouter>
+        <ChatManagement />
+      </MemoryRouter>,
+    );
+
+    for (const name of [/conversation actions/i, /group actions/i]) {
+      await userEvent.click(screen.getAllByRole("button", { name })[0]);
+      const menu = await screen.findByRole("menu");
+      expect(within(menu).queryByRole("menuitem", { name: /delete message/i })).not.toBeInTheDocument();
+      await userEvent.keyboard("{Escape}");
+    }
+    expect(screen.queryByText(/delete message/i)).not.toBeInTheDocument();
+    expect(prompt).not.toHaveBeenCalled();
+    prompt.mockRestore();
   });
 });
