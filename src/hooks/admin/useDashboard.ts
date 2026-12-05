@@ -63,6 +63,7 @@ export function useAdminListDisputes(options: {
   status?: string;
   page?: number;
   limit?: number;
+  skip?: boolean;
 } = {}) {
   return useQuery<{ adminListDisputes: { disputes: AdminDispute[]; total: number } }>(
     ADMIN_LIST_DISPUTES,
@@ -72,6 +73,7 @@ export function useAdminListDisputes(options: {
         page: options.page ?? 1,
         limit: options.limit ?? 20,
       },
+      skip: options.skip,
     }
   );
 }

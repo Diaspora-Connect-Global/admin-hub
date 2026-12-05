@@ -62,6 +62,7 @@ import {
   type AdminDispute,
   type AdminEscrow,
 } from "@/hooks/admin";
+import { codeLabel } from "@/lib/codeLabel";
 
 interface MetricCardProps {
   title: string;
@@ -445,7 +446,7 @@ export default function Dashboard() {
               <Table>
                 <TableHeader>
                   <TableRow className="border-border hover:bg-transparent">
-                    <TableHead>Escrow ID</TableHead>
+                    <TableHead>Created</TableHead>
                     <TableHead>Amount</TableHead>
                     <TableHead>Currency</TableHead>
                     <TableHead>Status</TableHead>
@@ -459,7 +460,9 @@ export default function Dashboard() {
                     </TableRow>
                   ) : recentEscrows.map((escrow) => (
                     <TableRow key={escrow.id} className="border-border">
-                      <TableCell className="font-medium text-foreground font-mono text-xs">{escrow.id.slice(0, 12)}…</TableCell>
+                      <TableCell className="text-muted-foreground text-xs">
+                        {new Date(escrow.createdAt).toLocaleDateString()}
+                      </TableCell>
                       <TableCell className="font-semibold text-foreground">
                         {formatCurrency(escrow.totalAmount, escrow.currency ?? "USD")}
                       </TableCell>
@@ -492,7 +495,7 @@ export default function Dashboard() {
               <Table>
                 <TableHeader>
                   <TableRow className="border-border hover:bg-transparent">
-                    <TableHead>Dispute ID</TableHead>
+                    <TableHead>Reason</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Raised By</TableHead>
                     <TableHead>Created</TableHead>
@@ -506,7 +509,7 @@ export default function Dashboard() {
                     </TableRow>
                   ) : recentDisputes.map((dispute) => (
                     <TableRow key={dispute.id} className="border-border">
-                      <TableCell className="font-medium text-foreground font-mono text-xs">{dispute.id.slice(0, 12)}…</TableCell>
+                      <TableCell className="font-medium text-foreground">{codeLabel(dispute.reason)}</TableCell>
                       <TableCell>{getDisputeStatusBadge(dispute.status)}</TableCell>
                       <TableCell className="text-muted-foreground">{dispute.raisedBy ? raisedByLabels.get(dispute.raisedBy) ?? t("common.unknownUser") : "—"}</TableCell>
                       <TableCell className="text-muted-foreground text-xs">

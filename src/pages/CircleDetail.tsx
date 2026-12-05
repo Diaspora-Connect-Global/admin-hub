@@ -137,8 +137,12 @@ export default function CircleDetail() {
   ]);
   const personLabel = (userId?: string | null) =>
     (userId && userLabels.get(userId)) || t("common.unknownUser");
+  // A person subject is named; any other subject (a motion, a project…) is
+  // described by its type alone, because its id is never shown.
   const subjectLabel = (e: { subjectType?: string | null; subjectId?: string | null }) =>
-    isPersonResourceType(e.subjectType) ? personLabel(e.subjectId) : (e.subjectId ?? "—");
+    isPersonResourceType(e.subjectType)
+      ? `${e.subjectType}: ${personLabel(e.subjectId)}`
+      : (e.subjectType ?? "—");
 
   // Only ACTIVE plans are grantable — putting a circle onto a plan that has
   // been retired from the catalogue is how a tier nobody maintains ends up live.
@@ -206,14 +210,14 @@ export default function CircleDetail() {
   const exportAudit = () => {
     if (!auditPage?.events.length) return;
     downloadCsv(
-      `circle-${circle?.circleNumber ?? id}-audit.csv`,
+      `circle-${circle?.circleNumber ?? "audit"}-audit.csv`,
       auditPage.events.map((e) => ({
         seq: e.seq,
         occurredAt: e.occurredAt ?? "",
         eventType: e.eventType,
         actor: e.actorUserId ? personLabel(e.actorUserId) : t("circles.auditActorErased"),
         subjectType: e.subjectType ?? "",
-        subject: e.subjectType ? subjectLabel(e) : "",
+        subject: isPersonResourceType(e.subjectType) ? personLabel(e.subjectId) : "",
         payloadJson: e.payloadJson ?? "",
       })),
     );
@@ -270,7 +274,7 @@ export default function CircleDetail() {
                 </StatusBadge>
               </div>
               <p className="text-sm text-muted-foreground">
-                {circle.handle ? `@${circle.handle}` : circle.circleNumber ?? circle.id}
+                {circle.handle ? `@${circle.handle}` : circle.circleNumber ?? ""}
                 {circle.tagline ? ` · ${circle.tagline}` : ""}
               </p>
             </div>
@@ -329,9 +333,6 @@ export default function CircleDetail() {
             <Detail label={t("circles.created")}>{formatDateTime(circle.createdAt)}</Detail>
             <Detail label={t("circles.updated")}>{formatDateTime(circle.updatedAt)}</Detail>
             <Detail label={t("circles.archivedAt")}>{formatDateTime(circle.archivedAt)}</Detail>
-            <Detail label={t("circles.circleId")}>
-              <span className="break-all font-mono text-xs">{circle.id}</span>
-            </Detail>
             {circle.description && (
               <div className="sm:col-span-2 lg:col-span-3">
                 <Detail label={t("circles.description")}>{circle.description}</Detail>
@@ -372,7 +373,9 @@ export default function CircleDetail() {
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {/* planCode is display only — nothing branches on a tier name. */}
                   <Detail label={t("circles.plan")}>
-                    <Badge variant="outline">{subscription.planCode ?? subscription.planId}</Badge>
+                    <Badge variant="outline">
+                      {subscription.planCode ?? plans.find((p) => p.id === subscription.planId)?.name ?? "—"}
+                    </Badge>
                   </Detail>
                   <Detail label={t("circles.subscriptionStatus")}>
                     <StatusBadge variant={subscriptionStatusVariant(subscription.status)}>
@@ -525,7 +528,7 @@ export default function CircleDetail() {
                               {e.actorUserId ? personLabel(e.actorUserId) : t("circles.auditActorErased")}
                             </TableCell>
                             <TableCell className="max-w-[14rem] truncate text-xs text-muted-foreground">
-                              {e.subjectType ? `${e.subjectType}: ${subjectLabel(e)}` : "—"}
+                              {e.subjectType ? subjectLabel(e) : "—"}
                             </TableCell>
                             <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
                               {formatDateTime(e.occurredAt)}

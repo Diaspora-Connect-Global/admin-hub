@@ -152,6 +152,17 @@ export default function ChatManagement() {
   const creatorOf = (createdBy?: string | null) =>
     createdBy ? creatorLabels.get(createdBy) ?? t("common.unknownUser") : "—";
   const participantOf = (name?: string | null) => userLabel({ name }, t("common.unknownUser"));
+  // A flagged chat arrives as a bare conversation id. Name it from the DM and
+  // group lists already loaded on this page; the id itself is never shown.
+  const conversationLabels = new Map<string, string>([
+    ...dmConversations.map((dm): [string, string] => [
+      dm.id,
+      `${participantOf(dm.participant1Name)} & ${participantOf(dm.participant2Name)}`,
+    ]),
+    ...groupConversations.map((grp): [string, string] => [grp.id, grp.name || "Group chat"]),
+  ]);
+  const conversationOf = (conversationId?: string | null) =>
+    (conversationId && conversationLabels.get(conversationId)) || "Conversation";
   const groupTotal = groupData?.listGroupConversations?.total ?? 0;
 
   // Combined flagged count from DM + Group lists
@@ -629,7 +640,7 @@ export default function ChatManagement() {
                       {flaggedConversations.slice(0, 5).map((flag) => (
                         <TableRow key={flag.id}>
                           <TableCell>{flag.flagReason || "—"}</TableCell>
-                          <TableCell className="text-muted-foreground text-sm">{flag.flaggedBy || "System"}</TableCell>
+                          <TableCell className="text-muted-foreground text-sm">{flag.flaggedBy ? creatorOf(flag.flaggedBy) : "System"}</TableCell>
                           <TableCell>
                             <Badge
                               variant={
@@ -692,7 +703,7 @@ export default function ChatManagement() {
                   <Table>
                     <TableHeader>
                       <TableRow>
-                        <TableHead>Conversation ID</TableHead>
+                        <TableHead>Conversation</TableHead>
                         <TableHead>Status</TableHead>
                         <TableHead>Flag Reason</TableHead>
                         <TableHead>Flagged By</TableHead>
@@ -703,7 +714,7 @@ export default function ChatManagement() {
                     <TableBody>
                       {flaggedConversations.map((chat) => (
                         <TableRow key={chat.id}>
-                          <TableCell className="font-mono text-sm">{chat.conversationId}</TableCell>
+                          <TableCell className="text-sm">{conversationOf(chat.conversationId)}</TableCell>
                           <TableCell>
                             <Badge
                               variant={
@@ -863,10 +874,6 @@ export default function ChatManagement() {
               <div className="space-y-4">
                 <div className="grid gap-3 text-sm">
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">DM ID</span>
-                    <span className="font-mono">{dmMetadataModal.dmId}</span>
-                  </div>
-                  <div className="flex justify-between">
                     <span className="text-muted-foreground">Participants</span>
                     <span>{dmMetadataModal.userA}, {dmMetadataModal.userB}</span>
                   </div>
@@ -912,10 +919,6 @@ export default function ChatManagement() {
               <div className="space-y-6">
                 {/* Summary */}
                 <div className="grid gap-3 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Group ID</span>
-                    <span className="font-mono">{groupDetailModal.groupId}</span>
-                  </div>
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Group Name</span>
                     <span className="font-medium">{groupDetailModal.name}</span>

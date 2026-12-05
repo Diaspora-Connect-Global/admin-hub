@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { SectionTabs } from "@/components/layout/SectionTabs";
@@ -61,15 +61,18 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import {
   useAdminListEscrows,
+  useAdminListDisputes,
   useAdminForceReleaseEscrow,
   useAdminFreezeEscrow,
   useAdminUnfreezeEscrow,
   useGetAuditLogs,
   useGetEscrowAttachments,
+  type AdminDispute,
   type AdminEscrow,
   type EscrowAttachment,
 } from "@/hooks/admin";
 import { userLabel } from "@/lib/userLabel";
+import { codeLabel } from "@/lib/codeLabel";
 
 
 // Map API uppercase statuses to display labels
@@ -81,6 +84,29 @@ const STATUS_DISPLAY: Record<AdminEscrow["status"], string> = {
   REFUNDED: "Refunded",
   DISPUTED: "Disputed",
 };
+
+const formatCurrency = (amount: number, currency?: string) =>
+  new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: currency ?? "USD",
+  }).format(amount);
+
+const formatDate = (dateString: string) =>
+  new Date(dateString).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+/** How a dispute is offered in the freeze dialog: reason, status, date (never its id). */
+const disputeOptionLabel = (dispute: AdminDispute) =>
+  `${codeLabel(dispute.reason, "Dispute")} · ${codeLabel(dispute.status)} · ${formatDate(dispute.createdAt)}`;
+
+/** How the console names an escrow: there is no human reference, so amount + date. */
+const escrowSummary = (escrow: AdminEscrow) =>
+  `${formatCurrency(escrow.totalAmount, escrow.currency)} · ${formatDate(escrow.createdAt)}`;
 
 export default function EscrowManagement() {
   const { toast } = useToast();
@@ -120,18 +146,45 @@ export default function EscrowManagement() {
   const { data: attachmentsData, loading: attachmentsLoading } =
     useGetEscrowAttachments(selectedEscrow?.id ?? null, 50);
 
+  // The freeze dialog picks the escrow's dispute from a list instead of asking
+  // for a typed id. Fetched only while the dialog is open; disputes carry the
+  // escrow id (or its payment intent), which is how they are matched.
+  const { data: disputesData, loading: disputesLoading } = useAdminListDisputes({
+    limit: 100,
+    skip: !freezeModalOpen,
+  });
+  const freezeCandidates = useMemo(() => {
+    if (!selectedEscrow) return [];
+    return (disputesData?.adminListDisputes?.disputes ?? []).filter(
+      (d) =>
+        d.escrowId === selectedEscrow.id ||
+        (!!selectedEscrow.paymentIntentId && d.paymentIntentId === selectedEscrow.paymentIntentId),
+    );
+  }, [disputesData, selectedEscrow]);
+  useEffect(() => {
+    if (!freezeModalOpen || freezeCandidates.length === 0) return;
+    if (!freezeCandidates.some((d) => d.id === freezeDisputeId)) {
+      setFreezeDisputeId(freezeCandidates.length === 1 ? freezeCandidates[0].id : "");
+    }
+  }, [freezeModalOpen, freezeCandidates, freezeDisputeId]);
+
   const escrows: AdminEscrow[] = data?.adminListEscrows?.escrows ?? [];
   const total: number = data?.adminListEscrows?.total ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / LIMIT));
 
-  // Client-side search filter (id / paymentIntentId)
+  // Client-side search over what the table shows (amount, currency, status).
+  // A pasted reference (e.g. from an alert email) still matches, but no id is
+  // ever displayed.
   const filteredEscrows = escrows.filter((e) => {
     if (!searchQuery) return true;
-    const q = searchQuery.toLowerCase();
+    const q = searchQuery.trim().toLowerCase();
     return (
-      e.id.toLowerCase().includes(q) ||
-      (e.paymentIntentId ?? "").toLowerCase().includes(q) ||
-      (e.disputeId ?? "").toLowerCase().includes(q)
+      formatCurrency(e.totalAmount, e.currency).toLowerCase().includes(q) ||
+      String(e.totalAmount).includes(q) ||
+      (e.currency ?? "").toLowerCase().includes(q) ||
+      STATUS_DISPLAY[e.status]?.toLowerCase().includes(q) ||
+      e.id.toLowerCase() === q ||
+      (e.paymentIntentId ?? "").toLowerCase() === q
     );
   });
 
@@ -151,22 +204,6 @@ export default function EscrowManagement() {
     );
   };
 
-  const formatCurrency = (amount: number, currency?: string) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: currency ?? "USD",
-    }).format(amount);
-  };
-
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  };
 
   const handleSelectAll = (checked: boolean) => {
     setSelectedTransactions(checked ? filteredEscrows.map((e) => e.id) : []);
@@ -207,7 +244,7 @@ export default function EscrowManagement() {
       });
       toast({
         title: "Funds Force-Released",
-        description: `Escrow ${selectedEscrow.id} has been force-released.`,
+        description: `Escrow of ${escrowSummary(selectedEscrow)} has been force-released.`,
       });
       setReleaseModalOpen(false);
       setReleaseNotes("");
@@ -233,7 +270,7 @@ export default function EscrowManagement() {
       });
       toast({
         title: "Escrow Frozen",
-        description: `Escrow ${selectedEscrow.id} has been frozen.`,
+        description: `Escrow of ${escrowSummary(selectedEscrow)} has been frozen.`,
       });
       setFreezeModalOpen(false);
       setFreezeReason("");
@@ -259,7 +296,7 @@ export default function EscrowManagement() {
       });
       toast({
         title: "Escrow Unfrozen",
-        description: `Escrow ${selectedEscrow.id} has been unfrozen.`,
+        description: `Escrow of ${escrowSummary(selectedEscrow)} has been unfrozen.`,
       });
       setUnfreezeModalOpen(false);
       refetch();
@@ -296,7 +333,7 @@ export default function EscrowManagement() {
             <div className="relative flex-1 min-w-[240px] max-w-md">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
-                placeholder="Escrow ID, payment intent, dispute ID..."
+                placeholder="Search by amount, currency or status..."
                 className="pl-10 bg-card border-border"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -341,8 +378,6 @@ export default function EscrowManagement() {
                     onCheckedChange={handleSelectAll}
                   />
                 </TableHead>
-                <TableHead>Escrow ID</TableHead>
-                <TableHead>Payment Intent</TableHead>
                 <TableHead>Total Amount</TableHead>
                 <TableHead>Released</TableHead>
                 <TableHead>Remaining</TableHead>
@@ -355,14 +390,14 @@ export default function EscrowManagement() {
             <TableBody>
               {loading && (
                 <TableRow>
-                  <TableCell colSpan={10} className="text-center py-10 text-muted-foreground">
+                  <TableCell colSpan={8} className="text-center py-10 text-muted-foreground">
                     Loading escrows...
                   </TableCell>
                 </TableRow>
               )}
               {!loading && filteredEscrows.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={10} className="text-center py-10 text-muted-foreground">
+                  <TableCell colSpan={8} className="text-center py-10 text-muted-foreground">
                     No escrow transactions found.
                   </TableCell>
                 </TableRow>
@@ -376,12 +411,6 @@ export default function EscrowManagement() {
                         handleSelectTransaction(escrow.id, checked as boolean)
                       }
                     />
-                  </TableCell>
-                  <TableCell className="font-medium text-foreground font-mono text-xs">
-                    {escrow.id}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground font-mono text-xs">
-                    {escrow.paymentIntentId ?? "—"}
                   </TableCell>
                   <TableCell className="font-semibold text-foreground">
                     {formatCurrency(escrow.totalAmount, escrow.currency)}
@@ -481,8 +510,8 @@ export default function EscrowManagement() {
         <Sheet open={detailOpen} onOpenChange={setDetailOpen}>
           <SheetContent className="w-full sm:max-w-2xl bg-card border-border overflow-y-auto">
             <SheetHeader>
-              <SheetTitle className="text-foreground font-mono text-sm">
-                {selectedEscrow?.id}
+              <SheetTitle className="text-foreground">
+                {selectedEscrow ? `Escrow · ${escrowSummary(selectedEscrow)}` : "Escrow"}
               </SheetTitle>
               <div className="flex flex-wrap gap-2 pt-2">
                 {selectedEscrow && getStatusBadge(selectedEscrow.status)}
@@ -498,18 +527,6 @@ export default function EscrowManagement() {
 
               <TabsContent value="overview" className="space-y-4 mt-4">
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-1">
-                    <Label className="text-muted-foreground text-xs">Escrow ID</Label>
-                    <p className="text-foreground font-medium font-mono text-xs break-all">
-                      {selectedEscrow?.id}
-                    </p>
-                  </div>
-                  <div className="space-y-1">
-                    <Label className="text-muted-foreground text-xs">Payment Intent ID</Label>
-                    <p className="text-foreground font-mono text-xs break-all">
-                      {selectedEscrow?.paymentIntentId ?? "—"}
-                    </p>
-                  </div>
                   <div className="space-y-1">
                     <Label className="text-muted-foreground text-xs">Total Amount</Label>
                     <p className="text-foreground font-semibold">
@@ -544,9 +561,9 @@ export default function EscrowManagement() {
                     <p className="text-foreground">{selectedEscrow?.releaseMode ?? "—"}</p>
                   </div>
                   <div className="space-y-1">
-                    <Label className="text-muted-foreground text-xs">Dispute ID</Label>
-                    <p className="text-foreground font-mono text-xs">
-                      {selectedEscrow?.disputeId ?? "—"}
+                    <Label className="text-muted-foreground text-xs">Dispute</Label>
+                    <p className="text-foreground">
+                      {selectedEscrow?.disputeId ? "Linked to a dispute" : "None"}
                     </p>
                   </div>
                   <div className="space-y-1">
@@ -703,7 +720,7 @@ export default function EscrowManagement() {
                                     : `${attachment.fileSize} B`}
                                 </TableCell>
                                 <TableCell className="text-muted-foreground text-sm">
-                                  {attachment.uploadedByName}
+                                  {userLabel({ name: attachment.uploadedByName }, t("common.unknownUser"))}
                                 </TableCell>
                                 <TableCell className="text-muted-foreground text-sm">
                                   {formatDate(attachment.createdAt)}
@@ -727,11 +744,8 @@ export default function EscrowManagement() {
             <DialogHeader>
               <DialogTitle>Force Release Escrow</DialogTitle>
               <DialogDescription>
-                Force-release funds for escrow{" "}
-                <span className="font-mono text-xs">{selectedEscrow?.id}</span>.
-                Total:{" "}
-                {selectedEscrow &&
-                  formatCurrency(selectedEscrow.totalAmount, selectedEscrow.currency)}
+                Force-release the funds held in this escrow
+                {selectedEscrow && <> ({escrowSummary(selectedEscrow)})</>}.
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
@@ -768,20 +782,33 @@ export default function EscrowManagement() {
             <DialogHeader>
               <DialogTitle>Freeze Escrow</DialogTitle>
               <DialogDescription>
-                Freeze escrow{" "}
-                <span className="font-mono text-xs">{selectedEscrow?.id}</span>.
+                Freeze this escrow
+                {selectedEscrow && <> ({escrowSummary(selectedEscrow)})</>}.
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="freezeDisputeId">Dispute ID *</Label>
-                <Input
-                  id="freezeDisputeId"
-                  value={freezeDisputeId}
-                  onChange={(e) => setFreezeDisputeId(e.target.value)}
-                  placeholder="Enter the associated dispute ID"
-                  required
-                />
+                <Label htmlFor="freezeDispute">Dispute *</Label>
+                {disputesLoading ? (
+                  <p className="text-sm text-muted-foreground">Loading disputes…</p>
+                ) : freezeCandidates.length === 0 ? (
+                  <p className="text-sm text-muted-foreground" role="status">
+                    No dispute was found for this escrow. A dispute has to be opened before it can be frozen.
+                  </p>
+                ) : (
+                  <Select value={freezeDisputeId} onValueChange={setFreezeDisputeId}>
+                    <SelectTrigger id="freezeDispute" className="bg-card border-border">
+                      <SelectValue placeholder="Choose the dispute" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {freezeCandidates.map((d) => (
+                        <SelectItem key={d.id} value={d.id}>
+                          {disputeOptionLabel(d)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="freezeReason">Reason *</Label>
@@ -816,14 +843,9 @@ export default function EscrowManagement() {
             <DialogHeader>
               <DialogTitle>Unfreeze Escrow</DialogTitle>
               <DialogDescription>
-                Are you sure you want to unfreeze escrow{" "}
-                <span className="font-mono text-xs">{selectedEscrow?.id}</span>?{" "}
-                {selectedEscrow?.disputeId && (
-                  <>
-                    Linked dispute:{" "}
-                    <span className="font-mono text-xs">{selectedEscrow.disputeId}</span>
-                  </>
-                )}
+                Are you sure you want to unfreeze this escrow
+                {selectedEscrow && <> ({escrowSummary(selectedEscrow)})</>}?
+                {selectedEscrow?.disputeId && " It is linked to a dispute."}
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>

@@ -163,7 +163,9 @@ export default function ContentModeration() {
     if (!searchQuery) return raw;
     const q = searchQuery.toLowerCase();
     return raw.filter((r: ReportItem) =>
-      (!isPersonResourceType(r.targetType) && r.targetId.toLowerCase().includes(q)) ||
+      // An id pasted from elsewhere still finds its report, but ids are never shown.
+      r.id.toLowerCase() === q ||
+      r.targetId.toLowerCase() === q ||
       r.reason.toLowerCase().includes(q) ||
       (r.description ?? "").toLowerCase().includes(q)
     );
@@ -178,7 +180,10 @@ export default function ContentModeration() {
   ]);
   const personOf = (userId?: string | null) =>
     (userId && peopleLabels.get(userId)) || t("common.unknownUser");
-  const targetOf = (r: ReportItem) => (isPersonResourceType(r.targetType) ? personOf(r.targetId) : r.targetId);
+  // A reported person is named; reported content is described by its kind
+  // (there is no title on a report, and the content id is never shown).
+  const targetOf = (r: ReportItem) =>
+    isPersonResourceType(r.targetType) ? personOf(r.targetId) : targetTypeToLabel(r.targetType);
 
   const getStatusBadge = (status: string) => {
     const variants: Record<string, "active" | "warning" | "inactive" | "error" | "pending" | "info"> = {
@@ -289,7 +294,7 @@ export default function ContentModeration() {
             <div className="relative flex-1 max-w-sm">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Post ID, user, association, community, keyword"
+                placeholder="Search by reason or description..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-10"
@@ -374,7 +379,6 @@ export default function ContentModeration() {
                     onCheckedChange={handleSelectAll}
                   />
                 </TableHead>
-                <TableHead>Report ID</TableHead>
                 <TableHead>Type</TableHead>
                 <TableHead>Reason</TableHead>
                 <TableHead>Reporter</TableHead>
@@ -387,14 +391,14 @@ export default function ContentModeration() {
             <TableBody>
               {reportsLoading && (
                 <TableRow>
-                  <TableCell colSpan={9} className="text-center py-8 text-muted-foreground">
+                  <TableCell colSpan={8} className="text-center py-8 text-muted-foreground">
                     Loading reports...
                   </TableCell>
                 </TableRow>
               )}
               {!reportsLoading && reports.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={9} className="text-center py-8 text-muted-foreground">
+                  <TableCell colSpan={8} className="text-center py-8 text-muted-foreground">
                     No reports found.
                   </TableCell>
                 </TableRow>
@@ -410,7 +414,6 @@ export default function ContentModeration() {
                       onCheckedChange={(checked) => handleSelectContent(item.id, checked as boolean)}
                     />
                   </TableCell>
-                  <TableCell className="font-medium font-mono text-xs">{item.id.slice(0, 8)}…</TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
                       {getTypeIcon(displayType)}
@@ -419,7 +422,7 @@ export default function ContentModeration() {
                   </TableCell>
                   <TableCell className="max-w-[200px] truncate">{item.reason}</TableCell>
                   <TableCell className="text-sm max-w-[160px] truncate">{personOf(item.reporterId)}</TableCell>
-                  <TableCell className={isPersonResourceType(item.targetType) ? "text-sm max-w-[160px] truncate" : "font-mono text-xs max-w-[100px] truncate"}>
+                  <TableCell className="text-sm max-w-[160px] truncate">
                     {targetOf(item)}
                   </TableCell>
                   <TableCell>{getStatusBadge(displayStatus)}</TableCell>
@@ -462,7 +465,6 @@ export default function ContentModeration() {
                     {targetTypeToLabel(selectedItem.targetType)} Report
                   </SheetTitle>
                   <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <Badge variant="outline" className="font-mono text-xs">{selectedItem.id.slice(0, 8)}…</Badge>
                     {getStatusBadge(reportStatusToDisplay(selectedItem.status))}
                   </div>
                   <p className="text-sm text-muted-foreground">
@@ -496,11 +498,10 @@ export default function ContentModeration() {
                     <div className="p-4 rounded-lg border bg-card space-y-3">
                       <h4 className="font-semibold">Report Details</h4>
                       <div className="grid grid-cols-2 gap-4 text-sm">
-                        <div><span className="text-muted-foreground">Report ID:</span> <span className="ml-2 font-mono text-xs">{selectedItem.id}</span></div>
                         <div><span className="text-muted-foreground">Content Type:</span> <span className="ml-2">{targetTypeToLabel(selectedItem.targetType)}</span></div>
                         <div><span className="text-muted-foreground">Status:</span> <span className="ml-2">{reportStatusToDisplay(selectedItem.status)}</span></div>
                         <div><span className="text-muted-foreground">Reported:</span> <span className="ml-2">{new Date(selectedItem.createdAt).toLocaleString()}</span></div>
-                        <div className="col-span-2"><span className="text-muted-foreground">Target:</span> <span className={isPersonResourceType(selectedItem.targetType) ? "ml-2" : "ml-2 font-mono text-xs"}>{targetOf(selectedItem)}</span></div>
+                        <div className="col-span-2"><span className="text-muted-foreground">Target:</span> <span className="ml-2">{targetOf(selectedItem)}</span></div>
                         <div className="col-span-2"><span className="text-muted-foreground">Reporter:</span> <span className="ml-2">{personOf(selectedItem.reporterId)}</span></div>
                       </div>
                     </div>
