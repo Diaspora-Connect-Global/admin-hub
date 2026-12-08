@@ -2155,7 +2155,9 @@
       "TAXONOMY_NAMES_INVALID": "The names are not valid. Areas, sectors and interest chips need a name in all five languages; skills need English. Each name can have at most 120 characters.",
       "TAXONOMY_INPUT_INVALID": "Some of the information does not apply to this kind of item or is not valid. Please check it and try again.",
       "TAXONOMY_UNAVAILABLE": "The category list is not available right now. Please try again in a moment.",
-      "GENERIC": "Could not complete this action. Please try again."
+      "GENERIC": "Could not complete this action. Please try again.",
+      "TAXONOMY_SKILL_SECTOR_INVALID": "This skill cannot be listed in that sector. Choose another sector.",
+      "TAXONOMY_SECTOR_UNKNOWN": "That sector no longer exists. Reload the list and pick another sector."
     },
     "lang": {
       "en": "English",
@@ -2173,6 +2175,33 @@
     "positionInvalid": "Position must be a whole number, 0 or more.",
     "translationsRequired": "Translations (required)",
     "translationsOptional": "Translations (optional)",
-    "chipStartsDisabledHint": "A new chip starts switched off, with a reason. A super admin can switch it on later."
+    "chipStartsDisabledHint": "A new chip starts switched off, with a reason. A super admin can switch it on later.",
+    "showingRows": "Showing {{shown}} of {{total}} rows. Narrow the search or show more.",
+    "showMore": "Show more",
+    "escoCredit": "This service uses the ESCO classification of the European Commission.",
+    "escoVersion": "Occupation names are adapted from ESCO v1.2.1.",
+    "sectors": {
+      "title": "Also listed under",
+      "hint": "People find this skill in its home sector and in each sector listed here. Removing a sector never changes anyone's profile: people who picked the skill there keep it.",
+      "home": "Home sector",
+      "none": "Not listed in any other sector.",
+      "add": "Add a sector",
+      "filter": "Search sectors",
+      "choose": "Choose a sector",
+      "noMatch": "No sector matches",
+      "addButton": "Add sector",
+      "superOnly": "Super admin only",
+      "sensitiveNote": "This skill is sensitive, so listing it in another sector needs a super admin.",
+      "removeFrom": "Remove from {{sector}}",
+      "removeTitle": "Remove {{skill}} from {{sector}}?",
+      "removeBody": "People who already picked this skill in that sector keep it on their profile. Only new picks in that sector are no longer possible.",
+      "removeConfirm": "Remove from sector",
+      "cancel": "Cancel",
+      "added": "Sector added",
+      "removed": "Sector removed",
+      "alsoInTitle": "Also listed under: {{sectors}}",
+      "alsoInBadge_one": "+{{count}} sector",
+      "alsoInBadge_other": "+{{count}} sectors"
+    }
   }
 }

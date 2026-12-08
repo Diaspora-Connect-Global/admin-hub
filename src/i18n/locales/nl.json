@@ -2155,7 +2155,9 @@
       "TAXONOMY_NAMES_INVALID": "De namen zijn niet geldig. Gebieden, sectoren en interessechips hebben een naam in alle vijf de talen nodig; vaardigheden alleen in het Engels. Elke naam mag maximaal 120 tekens lang zijn.",
       "TAXONOMY_INPUT_INVALID": "Sommige gegevens gelden niet voor dit soort item of zijn ongeldig. Controleer ze en probeer het opnieuw.",
       "TAXONOMY_UNAVAILABLE": "De categorielijst is nu niet beschikbaar. Probeer het zo meteen opnieuw.",
-      "GENERIC": "De actie kon niet worden voltooid. Probeer het opnieuw."
+      "GENERIC": "De actie kon niet worden voltooid. Probeer het opnieuw.",
+      "TAXONOMY_SKILL_SECTOR_INVALID": "Deze vaardigheid kan niet in die sector worden vermeld. Kies een andere sector.",
+      "TAXONOMY_SECTOR_UNKNOWN": "Die sector bestaat niet meer. Laad de lijst opnieuw en kies een andere sector."
     },
     "lang": {
       "en": "Engels",
@@ -2173,6 +2175,33 @@
     "positionInvalid": "De positie moet een geheel getal zijn, 0 of hoger.",
     "translationsRequired": "Vertalingen (verplicht)",
     "translationsOptional": "Vertalingen (optioneel)",
-    "chipStartsDisabledHint": "Een nieuwe chip start uitgeschakeld, met een reden. Een superbeheerder kan hem later inschakelen."
+    "chipStartsDisabledHint": "Een nieuwe chip start uitgeschakeld, met een reden. Een superbeheerder kan hem later inschakelen.",
+    "showingRows": "{{shown}} van {{total}} rijen getoond. Verfijn de zoekopdracht of toon meer.",
+    "showMore": "Meer tonen",
+    "escoCredit": "Deze dienst gebruikt de ESCO-classificatie van de Europese Commissie.",
+    "escoVersion": "Beroepsnamen zijn overgenomen en aangepast uit ESCO v1.2.1.",
+    "sectors": {
+      "title": "Ook vermeld onder",
+      "hint": "Mensen vinden deze vaardigheid in de hoofdsector en in elke sector die hier staat. Een sector verwijderen wijzigt nooit een profiel: wie de vaardigheid daar koos, behoudt haar.",
+      "home": "Hoofdsector",
+      "none": "Niet in andere sectoren vermeld.",
+      "add": "Een sector toevoegen",
+      "filter": "Sectoren zoeken",
+      "choose": "Kies een sector",
+      "noMatch": "Geen sector gevonden",
+      "addButton": "Sector toevoegen",
+      "superOnly": "Alleen supergebruiker",
+      "sensitiveNote": "Deze vaardigheid is gevoelig; in een andere sector vermelden vereist een supergebruiker.",
+      "removeFrom": "Verwijderen uit {{sector}}",
+      "removeTitle": "{{skill}} uit {{sector}} verwijderen?",
+      "removeBody": "Mensen die deze vaardigheid al in die sector kozen, behouden haar op hun profiel. Alleen nieuwe keuzes in die sector zijn niet meer mogelijk.",
+      "removeConfirm": "Uit sector verwijderen",
+      "cancel": "Annuleren",
+      "added": "Sector toegevoegd",
+      "removed": "Sector verwijderd",
+      "alsoInTitle": "Ook vermeld onder: {{sectors}}",
+      "alsoInBadge_one": "+{{count}} sector",
+      "alsoInBadge_other": "+{{count}} sectoren"
+    }
   }
 }

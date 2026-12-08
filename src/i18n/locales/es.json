@@ -2155,7 +2155,9 @@
       "TAXONOMY_NAMES_INVALID": "Los nombres no son válidos. Las áreas, los sectores y los chips de interés necesitan un nombre en los cinco idiomas; las habilidades, solo en inglés. Cada nombre puede tener como máximo 120 caracteres.",
       "TAXONOMY_INPUT_INVALID": "Algunos datos no corresponden a este tipo de elemento o no son válidos. Revísalos e inténtalo de nuevo.",
       "TAXONOMY_UNAVAILABLE": "La lista de categorías no está disponible en este momento. Inténtalo de nuevo en unos instantes.",
-      "GENERIC": "No se pudo completar la acción. Inténtalo de nuevo."
+      "GENERIC": "No se pudo completar la acción. Inténtalo de nuevo.",
+      "TAXONOMY_SKILL_SECTOR_INVALID": "Esta habilidad no puede aparecer en ese sector. Elija otro sector.",
+      "TAXONOMY_SECTOR_UNKNOWN": "Ese sector ya no existe. Recargue la lista y elija otro sector."
     },
     "lang": {
       "en": "inglés",
@@ -2173,6 +2175,33 @@
     "positionInvalid": "La posición debe ser un número entero, 0 o más.",
     "translationsRequired": "Traducciones (obligatorias)",
     "translationsOptional": "Traducciones (opcionales)",
-    "chipStartsDisabledHint": "Un chip nuevo empieza desactivado, con un motivo. Un superadministrador podrá activarlo después."
+    "chipStartsDisabledHint": "Un chip nuevo empieza desactivado, con un motivo. Un superadministrador podrá activarlo después.",
+    "showingRows": "Mostrando {{shown}} de {{total}} filas. Acote la búsqueda o muestre más.",
+    "showMore": "Mostrar más",
+    "escoCredit": "Este servicio utiliza la clasificación ESCO de la Comisión Europea.",
+    "escoVersion": "Los nombres de las ocupaciones están adaptados de ESCO v1.2.1.",
+    "sectors": {
+      "title": "También aparece en",
+      "hint": "Las personas encuentran esta habilidad en su sector principal y en cada sector indicado aquí. Quitar un sector nunca cambia ningún perfil: quien eligió la habilidad allí la conserva.",
+      "home": "Sector principal",
+      "none": "No aparece en ningún otro sector.",
+      "add": "Añadir un sector",
+      "filter": "Buscar sectores",
+      "choose": "Elegir un sector",
+      "noMatch": "Ningún sector coincide",
+      "addButton": "Añadir sector",
+      "superOnly": "Solo superadministrador",
+      "sensitiveNote": "Esta habilidad es sensible, así que incluirla en otro sector requiere un superadministrador.",
+      "removeFrom": "Quitar de {{sector}}",
+      "removeTitle": "¿Quitar {{skill}} de {{sector}}?",
+      "removeBody": "Quienes ya eligieron esta habilidad en ese sector la conservan en su perfil. Solo deja de ser posible elegirla de nuevo en ese sector.",
+      "removeConfirm": "Quitar del sector",
+      "cancel": "Cancelar",
+      "added": "Sector añadido",
+      "removed": "Sector quitado",
+      "alsoInTitle": "También aparece en: {{sectors}}",
+      "alsoInBadge_one": "+{{count}} sector",
+      "alsoInBadge_other": "+{{count}} sectores"
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Navigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ListTree, Loader2, Plus, RefreshCw, Search } from "lucide-react";
@@ -24,6 +24,8 @@ import { formatDate } from "@/lib/adminTasks";
 import { buildIndex, itemKey, parentLevel, visibleRows } from "@/lib/taxonomy";
 import type { CreateTaxonomyItemInput, TaxonomyLevel } from "@/services/networks/graphql/admin/taxonomy";
 
+const ROW_PAGE = 300;
+
 /**
  * "Categories": the platform's category list (area > sector > skill, plus interest chips) and the
  * "suggest a skill" review queue. System-admin only (the route sits behind RequireSystemAdmin, and
@@ -32,7 +34,7 @@ import type { CreateTaxonomyItemInput, TaxonomyLevel } from "@/services/networks
  */
 export default function Categories() {
   const { isSystemAdmin, isAuthenticated, adminProfile } = useAdminAuth();
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { toast } = useToast();
   const isSuperAdmin = adminProfile?.role?.name?.toUpperCase() === "SUPER_ADMIN";
 
@@ -53,6 +55,12 @@ export default function Categories() {
     () => visibleRows(index, { expanded, query, showRetired }),
     [index, expanded, query, showRetired],
   );
+
+  // With ~3,200 skills a broad search (or several open sectors) can match thousands of rows; only
+  // the first page is rendered and "Show more" adds the next one, so the tree DOM stays small.
+  const [rowLimit, setRowLimit] = useState(ROW_PAGE);
+  useEffect(() => setRowLimit(ROW_PAGE), [query, showRetired]);
+  const shownRows = useMemo(() => (rows.length > rowLimit ? rows.slice(0, rowLimit) : rows), [rows, rowLimit]);
 
   const onToggle = useCallback((key: string, open?: boolean) => {
     setExpanded((prev) => {
@@ -181,13 +189,23 @@ export default function Categories() {
                     </p>
                   ) : (
                     <TaxonomyTree
-                      rows={rows}
+                      rows={shownRows}
                       selectedKey={selectedKey}
                       focusKey={focusKey}
                       onFocusKey={setFocusKey}
                       onSelect={onSelect}
                       onToggle={onToggle}
                     />
+                  )}
+                  {rows.length > shownRows.length && (
+                    <div className="flex flex-col items-center gap-1 py-3">
+                      <p className="text-xs text-muted-foreground" role="status">
+                        {t("taxonomy.showingRows", { shown: shownRows.length, total: rows.length })}
+                      </p>
+                      <Button variant="outline" size="sm" onClick={() => setRowLimit((n) => n + ROW_PAGE)}>
+                        {t("taxonomy.showMore")}
+                      </Button>
+                    </div>
                   )}
                 </div>
                 {/* On wide screens the details stay beside the list while it scrolls (64px sticky header above). */}
@@ -228,6 +246,18 @@ export default function Categories() {
             <TaxonomySuggestions index={index} isSuperAdmin={isSuperAdmin} actions={actions} formatDate={formatD} />
           </TabsContent>
         </Tabs>
+
+        <p className="border-t pt-4 text-xs text-muted-foreground">
+          <a
+            href="https://ec.europa.eu/esco"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-foreground"
+          >
+            {t("taxonomy.escoCredit")}
+          </a>{" "}
+          {t("taxonomy.escoVersion")}
+        </p>
       </div>
 
       <TaxonomyItemDialog

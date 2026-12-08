@@ -2155,7 +2155,9 @@
       "TAXONOMY_NAMES_INVALID": "Les noms ne sont pas valides. Les domaines, secteurs et puces d'intérêt exigent un nom dans les cinq langues ; les compétences, l'anglais seulement. Chaque nom compte au maximum 120 caractères.",
       "TAXONOMY_INPUT_INVALID": "Certaines informations ne s'appliquent pas à ce type d'élément ou ne sont pas valides. Vérifiez-les, puis réessayez.",
       "TAXONOMY_UNAVAILABLE": "La liste des catégories n'est pas disponible pour le moment. Veuillez réessayer dans un instant.",
-      "GENERIC": "L'action n'a pas pu être menée à bien. Veuillez réessayer."
+      "GENERIC": "L'action n'a pas pu être menée à bien. Veuillez réessayer.",
+      "TAXONOMY_SKILL_SECTOR_INVALID": "Cette compétence ne peut pas être listée dans ce secteur. Choisissez un autre secteur.",
+      "TAXONOMY_SECTOR_UNKNOWN": "Ce secteur n'existe plus. Rechargez la liste et choisissez un autre secteur."
     },
     "lang": {
       "en": "anglais",
@@ -2173,6 +2175,33 @@
     "positionInvalid": "La position doit être un nombre entier, 0 ou plus.",
     "translationsRequired": "Traductions (obligatoires)",
     "translationsOptional": "Traductions (facultatives)",
-    "chipStartsDisabledHint": "Une nouvelle puce démarre désactivée, avec un motif. Un super administrateur pourra l'activer ensuite."
+    "chipStartsDisabledHint": "Une nouvelle puce démarre désactivée, avec un motif. Un super administrateur pourra l'activer ensuite.",
+    "showingRows": "{{shown}} lignes sur {{total}} affichées. Affinez la recherche ou affichez-en plus.",
+    "showMore": "Afficher plus",
+    "escoCredit": "Ce service utilise la classification ESCO de la Commission européenne.",
+    "escoVersion": "Les noms de métiers sont adaptés d'ESCO v1.2.1.",
+    "sectors": {
+      "title": "Également listée dans",
+      "hint": "Les personnes trouvent cette compétence dans son secteur principal et dans chaque secteur indiqué ici. Retirer un secteur ne modifie aucun profil : ceux qui ont choisi la compétence dans ce secteur la conservent.",
+      "home": "Secteur principal",
+      "none": "Non listée dans un autre secteur.",
+      "add": "Ajouter un secteur",
+      "filter": "Rechercher des secteurs",
+      "choose": "Choisir un secteur",
+      "noMatch": "Aucun secteur ne correspond",
+      "addButton": "Ajouter le secteur",
+      "superOnly": "Super-administrateur uniquement",
+      "sensitiveNote": "Cette compétence est sensible : la lister dans un autre secteur nécessite un super-administrateur.",
+      "removeFrom": "Retirer de {{sector}}",
+      "removeTitle": "Retirer {{skill}} de {{sector}} ?",
+      "removeBody": "Les personnes qui ont déjà choisi cette compétence dans ce secteur la conservent sur leur profil. Seuls les nouveaux choix dans ce secteur ne sont plus possibles.",
+      "removeConfirm": "Retirer du secteur",
+      "cancel": "Annuler",
+      "added": "Secteur ajouté",
+      "removed": "Secteur retiré",
+      "alsoInTitle": "Également listée dans : {{sectors}}",
+      "alsoInBadge_one": "+{{count}} secteur",
+      "alsoInBadge_other": "+{{count}} secteurs"
+    }
   }
 }

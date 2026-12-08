@@ -2155,7 +2155,9 @@
       "TAXONOMY_NAMES_INVALID": "Die Namen sind ungültig. Bereiche, Sektoren und Interessen-Chips brauchen einen Namen in allen fünf Sprachen, Fähigkeiten nur Englisch. Jeder Name darf höchstens 120 Zeichen lang sein.",
       "TAXONOMY_INPUT_INVALID": "Einige Angaben passen nicht zu dieser Art von Eintrag oder sind ungültig. Bitte prüfe sie und versuche es erneut.",
       "TAXONOMY_UNAVAILABLE": "Die Kategorieliste ist gerade nicht verfügbar. Bitte versuche es gleich noch einmal.",
-      "GENERIC": "Die Aktion konnte nicht abgeschlossen werden. Bitte versuche es erneut."
+      "GENERIC": "Die Aktion konnte nicht abgeschlossen werden. Bitte versuche es erneut.",
+      "TAXONOMY_SKILL_SECTOR_INVALID": "Diese Fähigkeit kann nicht in diesem Bereich aufgeführt werden. Wählen Sie einen anderen Bereich.",
+      "TAXONOMY_SECTOR_UNKNOWN": "Dieser Bereich existiert nicht mehr. Laden Sie die Liste neu und wählen Sie einen anderen Bereich."
     },
     "lang": {
       "en": "Englisch",
@@ -2173,6 +2175,33 @@
     "positionInvalid": "Die Position muss eine ganze Zahl sein, 0 oder größer.",
     "translationsRequired": "Übersetzungen (erforderlich)",
     "translationsOptional": "Übersetzungen (optional)",
-    "chipStartsDisabledHint": "Ein neuer Chip startet ausgeschaltet und mit einer Begründung. Ein Super-Admin kann ihn später einschalten."
+    "chipStartsDisabledHint": "Ein neuer Chip startet ausgeschaltet und mit einer Begründung. Ein Super-Admin kann ihn später einschalten.",
+    "showingRows": "{{shown}} von {{total}} Zeilen angezeigt. Verfeinern Sie die Suche oder zeigen Sie mehr an.",
+    "showMore": "Mehr anzeigen",
+    "escoCredit": "Dieser Dienst verwendet die ESCO-Klassifikation der Europäischen Kommission.",
+    "escoVersion": "Berufsbezeichnungen sind an ESCO v1.2.1 angelehnt.",
+    "sectors": {
+      "title": "Auch aufgeführt unter",
+      "hint": "Nutzer finden diese Fähigkeit in ihrem Hauptbereich und in jedem hier genannten Bereich. Das Entfernen eines Bereichs ändert kein Profil: Wer die Fähigkeit dort gewählt hat, behält sie.",
+      "home": "Hauptbereich",
+      "none": "In keinem weiteren Bereich aufgeführt.",
+      "add": "Bereich hinzufügen",
+      "filter": "Bereiche suchen",
+      "choose": "Bereich wählen",
+      "noMatch": "Kein Bereich gefunden",
+      "addButton": "Bereich hinzufügen",
+      "superOnly": "Nur Super-Admin",
+      "sensitiveNote": "Diese Fähigkeit ist sensibel; sie in einem weiteren Bereich aufzuführen erfordert einen Super-Admin.",
+      "removeFrom": "Aus {{sector}} entfernen",
+      "removeTitle": "{{skill}} aus {{sector}} entfernen?",
+      "removeBody": "Wer diese Fähigkeit bereits in diesem Bereich gewählt hat, behält sie im Profil. Nur neue Auswahlen in diesem Bereich sind nicht mehr möglich.",
+      "removeConfirm": "Aus Bereich entfernen",
+      "cancel": "Abbrechen",
+      "added": "Bereich hinzugefügt",
+      "removed": "Bereich entfernt",
+      "alsoInTitle": "Auch aufgeführt unter: {{sectors}}",
+      "alsoInBadge_one": "+{{count}} Bereich",
+      "alsoInBadge_other": "+{{count}} Bereiche"
+    }
   }
 }

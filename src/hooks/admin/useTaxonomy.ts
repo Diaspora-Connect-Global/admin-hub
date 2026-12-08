@@ -9,6 +9,8 @@ import {
   ADMIN_RETIRE_TAXONOMY_ITEM,
   ADMIN_RESTORE_TAXONOMY_ITEM,
   ADMIN_RESOLVE_TAXONOMY_SUGGESTION,
+  ADMIN_ADD_TAXONOMY_SKILL_SECTOR,
+  ADMIN_REMOVE_TAXONOMY_SKILL_SECTOR,
   type TaxonomyAdminTree,
   type TaxonomyLevel,
   type TaxonomySuggestion,
@@ -71,6 +73,14 @@ export function useTaxonomyActions() {
     { adminRestoreTaxonomyItem: TaxonomyAdminTree },
     { level: TaxonomyLevel; code: string; expectedVersion?: number }
   >(ADMIN_RESTORE_TAXONOMY_ITEM);
+  const [addSkillSector] = useMutation<
+    { adminAddTaxonomySkillSector: TaxonomyAdminTree },
+    { skillCode: string; sectorCode: string; expectedVersion?: number }
+  >(ADMIN_ADD_TAXONOMY_SKILL_SECTOR);
+  const [removeSkillSector] = useMutation<
+    { adminRemoveTaxonomySkillSector: TaxonomyAdminTree },
+    { skillCode: string; sectorCode: string; expectedVersion?: number }
+  >(ADMIN_REMOVE_TAXONOMY_SKILL_SECTOR);
   const [resolveSuggestion] = useMutation<
     { adminResolveTaxonomySuggestion: TaxonomySuggestion },
     { input: ResolveTaxonomySuggestionInput }
@@ -163,6 +173,25 @@ export function useTaxonomyActions() {
             update: (cache, { data }) => writeTree(cache, data?.adminRestoreTaxonomyItem),
           }),
         "adminRestoreTaxonomyItem",
+      ),
+    // "Also listed under": both answer with the whole new tree, written straight into the cache.
+    addSector: (skillCode: string, sectorCode: string) =>
+      settle(
+        () =>
+          addSkillSector({
+            variables: { skillCode, sectorCode, ...(version != null && { expectedVersion: version }) },
+            update: (cache, { data }) => writeTree(cache, data?.adminAddTaxonomySkillSector),
+          }),
+        "adminAddTaxonomySkillSector",
+      ),
+    removeSector: (skillCode: string, sectorCode: string) =>
+      settle(
+        () =>
+          removeSkillSector({
+            variables: { skillCode, sectorCode, ...(version != null && { expectedVersion: version }) },
+            update: (cache, { data }) => writeTree(cache, data?.adminRemoveTaxonomySkillSector),
+          }),
+        "adminRemoveTaxonomySkillSector",
       ),
     resolve: (input: ResolveTaxonomySuggestionInput) =>
       settle(

@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { TaxonomySkillSectors } from "@/components/taxonomy/TaxonomySkillSectors";
 import { useToast } from "@/hooks/use-toast";
 import type { useTaxonomyActions } from "@/hooks/admin/useTaxonomy";
 import type { TaxonomyNamesInput, UpdateTaxonomyItemInput } from "@/services/networks/graphql/admin/taxonomy";
@@ -72,7 +73,7 @@ export interface PanelProps {
   rec: ItemRecord;
   index: TaxonomyIndex;
   isSuperAdmin: boolean;
-  actions: Pick<Actions, "update" | "retire" | "restore">;
+  actions: Pick<Actions, "update" | "retire" | "restore" | "addSector" | "removeSector">;
   onAdd: (level: TaxonomyLevel, parentCode: string) => void;
   formatDate: (iso: string) => string;
 }
@@ -367,6 +368,10 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
               are not changed.
             </p>
           </div>
+        )}
+
+        {rec.level === "SKILL" && (
+          <TaxonomySkillSectors rec={rec} index={index} isSuperAdmin={isSuperAdmin} actions={actions} />
         )}
 
         <div className="space-y-1.5">

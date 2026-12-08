@@ -30,6 +30,8 @@ export interface TaxonomyAdminSkill {
   sensitive: boolean;
   sensitiveReason: string | null;
   existing: boolean;
+  /** Codes of the sectors the skill is ALSO listed in (its home sector is not repeated). */
+  alsoIn: string[];
   position: number;
   retiredAt: string | null;
 }
@@ -144,6 +146,7 @@ export const TAXONOMY_ADMIN_TREE_FIELDS = gql`
           sensitive
           sensitiveReason
           existing
+          alsoIn
           position
           retiredAt
         }
@@ -218,6 +221,24 @@ export const ADMIN_RETIRE_TAXONOMY_ITEM = gql`
 export const ADMIN_RESTORE_TAXONOMY_ITEM = gql`
   mutation AdminRestoreTaxonomyItem($level: TaxonomyLevel!, $code: String!, $expectedVersion: Int) {
     adminRestoreTaxonomyItem(level: $level, code: $code, expectedVersion: $expectedVersion) {
+      ...TaxonomyAdminTreeFields
+    }
+  }
+  ${TAXONOMY_ADMIN_TREE_FIELDS}
+`;
+
+export const ADMIN_ADD_TAXONOMY_SKILL_SECTOR = gql`
+  mutation AdminAddTaxonomySkillSector($skillCode: String!, $sectorCode: String!, $expectedVersion: Int) {
+    adminAddTaxonomySkillSector(skillCode: $skillCode, sectorCode: $sectorCode, expectedVersion: $expectedVersion) {
+      ...TaxonomyAdminTreeFields
+    }
+  }
+  ${TAXONOMY_ADMIN_TREE_FIELDS}
+`;
+
+export const ADMIN_REMOVE_TAXONOMY_SKILL_SECTOR = gql`
+  mutation AdminRemoveTaxonomySkillSector($skillCode: String!, $sectorCode: String!, $expectedVersion: Int) {
+    adminRemoveTaxonomySkillSector(skillCode: $skillCode, sectorCode: $sectorCode, expectedVersion: $expectedVersion) {
       ...TaxonomyAdminTreeFields
     }
   }

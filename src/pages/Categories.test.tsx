@@ -15,6 +15,8 @@ import {
   ADMIN_TAXONOMY,
   ADMIN_UPDATE_TAXONOMY_ITEM,
   ADMIN_TAXONOMY_SUGGESTIONS,
+  ADMIN_ADD_TAXONOMY_SKILL_SECTOR,
+  ADMIN_REMOVE_TAXONOMY_SKILL_SECTOR,
 } from "@/services/networks/graphql/admin/taxonomy";
 
 const toastMock = vi.hoisted(() => vi.fn());
@@ -58,12 +60,13 @@ const skill = (code: string, en: string, over: Record<string, unknown> = {}) => 
   sensitive: false,
   sensitiveReason: nul,
   existing: false,
+  alsoIn: [] as string[],
   position: 0,
   retiredAt: nul,
   ...over,
 });
 
-function mkTree(over: { retireTutor?: boolean } = {}) {
+function mkTree(over: { retireTutor?: boolean; tutorAlsoIn?: string[] } = {}) {
   return {
     __typename: "TaxonomyAdminTree",
     version: 4,
@@ -93,6 +96,7 @@ function mkTree(over: { retireTutor?: boolean } = {}) {
               }),
               skill("TUTOR_ADULT", "Adult tutor", {
                 position: 2,
+                alsoIn: over.tutorAlsoIn ?? ["WORSHIP"],
                 retiredAt: over.retireTutor ? "2026-12-07T10:00:00.000Z" : null,
               }),
             ],
@@ -116,7 +120,38 @@ function mkTree(over: { retireTutor?: boolean } = {}) {
         interest: false,
         position: 2,
         retiredAt: null,
-        sectors: [],
+        sectors: [
+          {
+            __typename: "TaxonomyAdminSector",
+            code: "WORSHIP",
+            areaCode: "RELIGION_FAITH",
+            names: names("Worship and ministry"),
+            interest: false,
+            position: 1,
+            retiredAt: nul,
+            skills: [],
+          },
+        ],
+      },
+      {
+        __typename: "TaxonomyAdminArea",
+        code: "COMMUNITY_LIFE",
+        names: names("Community life"),
+        interest: false,
+        position: 3,
+        retiredAt: null,
+        sectors: [
+          {
+            __typename: "TaxonomyAdminSector",
+            code: "YOUTH_CLUBS",
+            areaCode: "COMMUNITY_LIFE",
+            names: names("Youth clubs"),
+            interest: false,
+            position: 1,
+            retiredAt: nul,
+            skills: [],
+          },
+        ],
       },
     ],
     interestChips: [
@@ -238,7 +273,11 @@ describe("Categories: retire, never delete", () => {
     await userEvent.click(await screen.findByRole("treeitem", { name: /adult tutor/i }));
 
     expect(await screen.findByRole("button", { name: /^retire$/i })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /delete|remove|erase/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /delete|erase/i })).not.toBeInTheDocument();
+    // The only "remove" is unlinking the skill from an extra sector ("Also listed under"), never the item itself.
+    const removes = screen.queryAllByRole("button", { name: /remove/i });
+    expect(removes.length).toBeGreaterThan(0); // the fixture lists this skill under WORSHIP too
+    for (const b of removes) expect(b).toHaveAccessibleName(/^remove from /i);
 
     await userEvent.click(screen.getByRole("button", { name: /^retire$/i }));
     const dialog = await screen.findByRole("alertdialog");
@@ -545,5 +584,93 @@ describe("Categories: creating chips and names", () => {
     await userEvent.type(en, "Education and training");
     expect(await screen.findByText(/enter the german name/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /save changes/i })).toBeDisabled();
+  });
+});
+
+describe("Categories: also listed under", () => {
+  const openTutor = async () => {
+    await search("adult tutor");
+    await userEvent.click(await screen.findByRole("treeitem", { name: /adult tutor/i }));
+    return screen.findByRole("region", { name: /also listed under/i });
+  };
+  const sectorMutation = (query: typeof ADMIN_ADD_TAXONOMY_SKILL_SECTOR, field: string, sectorCode: string, alsoIn: string[], called: () => void) => ({
+    request: { query, variables: { skillCode: "TUTOR_ADULT", sectorCode, expectedVersion: 4 } },
+    result: () => {
+      called();
+      return { data: { [field]: mkTree({ tutorAlsoIn: alsoIn }) } };
+    },
+  });
+
+  it("shows the home sector and each extra sector by name, marks super-admin-only ones, and badges the tree row", async () => {
+    renderPage();
+    const panel = await openTutor();
+    expect(within(panel).getByText("Nurseries and schools")).toBeInTheDocument();
+    expect(within(panel).getByText("Home sector")).toBeInTheDocument();
+    expect(within(panel).getAllByText("Worship and ministry").length).toBeGreaterThan(0);
+    expect(within(panel).getAllByText(/super admin only/i).length).toBeGreaterThan(0);
+    const row = screen.getByRole("treeitem", { name: /adult tutor/i });
+    const badge = within(row).getByText("+1 sector");
+    expect(badge).toHaveAttribute("title", expect.stringContaining("Worship and ministry"));
+  });
+
+  it("adds a sector with the current tree version as expectedVersion", async () => {
+    const called = vi.fn();
+    renderPage([treeMock(), sectorMutation(ADMIN_ADD_TAXONOMY_SKILL_SECTOR, "adminAddTaxonomySkillSector", "YOUTH_CLUBS", ["WORSHIP", "YOUTH_CLUBS"], called)]);
+    const panel = await openTutor();
+    // Sectors already listed and the home sector are not offered.
+    const picker = within(panel).getByRole("combobox");
+    expect(within(picker).queryByRole("option", { name: /nurseries/i })).not.toBeInTheDocument();
+    expect(within(picker).queryByRole("option", { name: /worship/i })).not.toBeInTheDocument();
+    await userEvent.selectOptions(picker, "YOUTH_CLUBS");
+    await userEvent.click(within(panel).getByRole("button", { name: /^add sector$/i }));
+    await waitFor(() => expect(called).toHaveBeenCalled());
+    await waitFor(() => expect(toastMock).toHaveBeenCalledWith(expect.objectContaining({ title: "Sector added" })));
+    // The returned tree replaces the cached one: no extra fetch is needed to show the new sector.
+    expect(await within(await screen.findByRole("region", { name: /also listed under/i })).findByText("Youth clubs")).toBeInTheDocument();
+  });
+
+  it("asks before removing, says people keep the skill, and only then calls the mutation", async () => {
+    const called = vi.fn();
+    renderPage([treeMock(), sectorMutation(ADMIN_REMOVE_TAXONOMY_SKILL_SECTOR, "adminRemoveTaxonomySkillSector", "WORSHIP", [], called)]);
+    const panel = await openTutor();
+    await userEvent.click(within(panel).getByRole("button", { name: /remove from worship and ministry/i }));
+    const dialog = await screen.findByRole("alertdialog");
+    expect(within(dialog).getByText(/keep it on their profile/i)).toBeInTheDocument();
+    expect(called).not.toHaveBeenCalled();
+    await userEvent.click(within(dialog).getByRole("button", { name: /^cancel$/i }));
+    expect(called).not.toHaveBeenCalled();
+
+    await userEvent.click(within(panel).getByRole("button", { name: /remove from worship and ministry/i }));
+    await userEvent.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: /remove from sector/i }));
+    await waitFor(() => expect(called).toHaveBeenCalled());
+    await waitFor(() => expect(toastMock).toHaveBeenCalledWith(expect.objectContaining({ title: "Sector removed" })));
+  });
+
+  it("on TAXONOMY_VERSION_CONFLICT reloads the tree and says someone else changed the list", async () => {
+    const onTree = vi.fn();
+    const conflict = new GraphQLError("changed", { extensions: { code: "TAXONOMY_VERSION_CONFLICT" } });
+    renderPage([
+      treeMock(mkTree(), onTree),
+      { request: { query: ADMIN_ADD_TAXONOMY_SKILL_SECTOR, variables: { skillCode: "TUTOR_ADULT", sectorCode: "YOUTH_CLUBS", expectedVersion: 4 } }, result: { errors: [conflict] } },
+    ]);
+    const panel = await openTutor();
+    await waitFor(() => expect(onTree).toHaveBeenCalled());
+    const before = onTree.mock.calls.length;
+    await userEvent.selectOptions(within(panel).getByRole("combobox"), "YOUTH_CLUBS");
+    await userEvent.click(within(panel).getByRole("button", { name: /^add sector$/i }));
+    await waitFor(() => expect(onTree.mock.calls.length).toBeGreaterThan(before));
+    expect(toastMock).toHaveBeenCalledWith(
+      expect.objectContaining({ description: expect.stringMatching(/someone else changed/i), variant: "destructive" }),
+    );
+    expect(toastMock).not.toHaveBeenCalledWith(expect.objectContaining({ title: "Sector added" }));
+  });
+
+  it("shows the ESCO credit with a safe external link", async () => {
+    renderPage();
+    const link = await screen.findByRole("link", { name: /esco classification of the european commission/i });
+    expect(link).toHaveAttribute("href", "https://ec.europa.eu/esco");
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    expect(screen.getByText(/adapted from ESCO v1\.2\.1/)).toBeInTheDocument();
   });
 });

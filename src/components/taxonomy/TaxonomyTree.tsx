@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useRef } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { LEVEL_LABEL, type TreeRow } from "@/lib/taxonomy";
@@ -39,6 +40,8 @@ interface RowProps {
 
 const TreeRowItem = memo(function TreeRowItem({ row, selected, tabbable, onFocusKey, onSelect, onToggle }: RowProps) {
   const counts = countText(row);
+  const { t } = useTranslation();
+  const extra = row.alsoInNames ?? [];
   return (
     <li
       role="treeitem"
@@ -92,6 +95,11 @@ const TreeRowItem = memo(function TreeRowItem({ row, selected, tabbable, onFocus
           {row.level === "INTEREST_CHIP" && row.enabled === false && <Badge variant="destructive">Disabled chip</Badge>}
           {row.sensitive && <Badge variant="destructive">Sensitive</Badge>}
           {row.existing && <Badge variant="outline">Existing</Badge>}
+          {extra.length > 0 && (
+            <Badge variant="outline" title={t("taxonomy.sectors.alsoInTitle", { sectors: extra.join(", ") })}>
+              {t("taxonomy.sectors.alsoInBadge", { count: extra.length })}
+            </Badge>
+          )}
         </span>
       </span>
     </li>

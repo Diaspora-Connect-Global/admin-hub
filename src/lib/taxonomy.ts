@@ -65,6 +65,8 @@ export const TAXONOMY_ERROR_CODES = [
   "TAXONOMY_NAMES_INVALID",
   "TAXONOMY_INPUT_INVALID",
   "TAXONOMY_UNAVAILABLE",
+  "TAXONOMY_SKILL_SECTOR_INVALID",
+  "TAXONOMY_SECTOR_UNKNOWN",
 ] as const;
 
 interface MaybeGraphQLError {
@@ -142,6 +144,8 @@ export interface ItemRecord {
   sensitive?: boolean;
   sensitiveReason?: string | null;
   existing?: boolean;
+  /** Skills: codes of the other sectors it is listed in. */
+  alsoIn?: string[];
   enabled?: boolean;
   disabledReason?: string | null;
   /** Keys of children, in display order (sectors then chips for an area). */
@@ -191,6 +195,7 @@ export function buildIndex(tree: TaxonomyAdminTree | null | undefined): Taxonomy
           sensitive: skill.sensitive,
           sensitiveReason: skill.sensitiveReason,
           existing: skill.existing,
+          alsoIn: skill.alsoIn ?? [],
           children: [],
         });
       }
@@ -264,6 +269,8 @@ export interface TreeRow {
   sensitive?: boolean;
   existing?: boolean;
   enabled?: boolean;
+  /** Skills listed in other sectors: those sectors' English names (for the "+N sectors" badge). */
+  alsoInNames?: string[];
 }
 
 export interface RowOptions {
@@ -338,6 +345,9 @@ export function visibleRows(index: TaxonomyIndex, opts: RowOptions): TreeRow[] {
         sensitive: rec.sensitive,
         existing: rec.existing,
         enabled: rec.enabled,
+        alsoInNames: rec.alsoIn?.length
+          ? rec.alsoIn.map((c) => index.items.get(itemKey("SECTOR", c))?.names.en).filter((n): n is string => !!n)
+          : undefined,
       });
       if (expanded) walk(rec.children, depth + 1, key);
     });
@@ -364,6 +374,30 @@ export function parentOptions(index: TaxonomyIndex, level: TaxonomyLevel): Paren
       out.push({ code: rec.code, label: `${area?.names.en ?? ""} › ${rec.names.en}` });
     } else if ((level === "SECTOR" || level === "INTEREST_CHIP") && rec.level === "AREA") {
       out.push({ code: rec.code, label: rec.names.en });
+    }
+  }
+  return out.sort((a, b) => a.label.localeCompare(b.label));
+}
+
+/** Whether this sector sits in the Religion & faith area (adding a skill there needs a super admin). */
+export const FAITH_AREA_CODE = "RELIGION_FAITH";
+
+export interface SectorOption {
+  code: string;
+  label: string;
+  superOnly: boolean;
+}
+
+/** Non-retired sectors a skill could additionally be listed in, with the super-admin rule marked. */
+export function sectorOptions(index: TaxonomyIndex, exclude: ReadonlySet<string>): SectorOption[] {
+  const out: SectorOption[] = [];
+  for (const areaKey of index.roots) {
+    const area = index.items.get(areaKey);
+    if (!area || area.retired) continue;
+    for (const sKey of area.children) {
+      const sec = index.items.get(sKey);
+      if (!sec || sec.level !== "SECTOR" || sec.retired || exclude.has(sec.code)) continue;
+      out.push({ code: sec.code, label: `${area.names.en} › ${sec.names.en}`, superOnly: area.code === FAITH_AREA_CODE });
     }
   }
   return out.sort((a, b) => a.label.localeCompare(b.label));
