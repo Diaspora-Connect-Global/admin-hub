@@ -74,6 +74,7 @@
     "settings": "Paramètres système",
     "aiConfig": "Configuration IA",
     "otpSettings": "Envoi des OTP",
+    "categories": "Catégories",
     "openMenu": "Ouvrir le menu",
     "collapseSidebar": "Réduire la barre latérale",
     "expandSidebar": "Développer la barre latérale",
@@ -2140,5 +2141,38 @@
       "RATE_LIMITED": "Trop de requêtes. Veuillez patienter un instant.",
       "NOT_ENABLED": "Les candidatures d'organisations ne sont pas encore activées."
     }
+  },
+  "taxonomy": {
+    "conflictTitle": "La liste des catégories a changé",
+    "errors": {
+      "TAXONOMY_CODE_TAKEN": "Ce code est déjà utilisé par un autre élément. Choisissez un autre code.",
+      "TAXONOMY_CODE_INVALID": "Le code doit commencer par une majuscule et ne contenir que des majuscules, des chiffres et des tirets bas (2 à 64 caractères). Les puces d'intérêt doivent commencer par INTEREST_.",
+      "TAXONOMY_PARENT_UNKNOWN": "Le parent choisi n'existe plus. Rechargez la liste et choisissez-en un autre.",
+      "TAXONOMY_NOT_FOUND": "Cet élément n'existe plus. Rechargez la liste.",
+      "TAXONOMY_REASON_REQUIRED": "Un motif est requis pour cette modification.",
+      "TAXONOMY_SUPER_ADMIN_REQUIRED": "Seul un super administrateur peut effectuer cette modification.",
+      "TAXONOMY_VERSION_CONFLICT": "Quelqu'un d'autre a modifié la liste des catégories pendant votre édition. La dernière version a été chargée. Vérifiez-la, puis réessayez.",
+      "TAXONOMY_NAMES_INVALID": "Les noms ne sont pas valides. Les domaines, secteurs et puces d'intérêt exigent un nom dans les cinq langues ; les compétences, l'anglais seulement. Chaque nom compte au maximum 120 caractères.",
+      "TAXONOMY_INPUT_INVALID": "Certaines informations ne s'appliquent pas à ce type d'élément ou ne sont pas valides. Vérifiez-les, puis réessayez.",
+      "TAXONOMY_UNAVAILABLE": "La liste des catégories n'est pas disponible pour le moment. Veuillez réessayer dans un instant.",
+      "GENERIC": "L'action n'a pas pu être menée à bien. Veuillez réessayer."
+    },
+    "lang": {
+      "en": "anglais",
+      "de": "allemand",
+      "fr": "français",
+      "it": "italien",
+      "nl": "néerlandais"
+    },
+    "namesEnRequired": "Saisissez le nom en anglais.",
+    "namesAllRequired": "Saisissez le nom en {{language}}. Les domaines, secteurs et puces d'intérêt exigent un nom dans les cinq langues.",
+    "nameTooLong": "Le nom en {{language}} dépasse {{max}} caractères.",
+    "reasonTooLong": "Un motif compte au maximum {{max}} caractères.",
+    "sensitiveReasonRequired": "Indiquez pourquoi cette compétence est sensible.",
+    "disabledReasonRequired": "Indiquez pourquoi cette puce est désactivée.",
+    "positionInvalid": "La position doit être un nombre entier, 0 ou plus.",
+    "translationsRequired": "Traductions (obligatoires)",
+    "translationsOptional": "Traductions (facultatives)",
+    "chipStartsDisabledHint": "Une nouvelle puce démarre désactivée, avec un motif. Un super administrateur pourra l'activer ensuite."
   }
 }

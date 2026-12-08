@@ -48,6 +48,7 @@ const Reports = lazyRoute(() => import("./pages/Reports"));
 const ChatManagement = lazyRoute(() => import("./pages/ChatManagement"));
 const AiConfiguration = lazyRoute(() => import("./pages/AiConfiguration"));
 const OtpDeliverySettings = lazyRoute(() => import("./pages/OtpDeliverySettings"));
+const Categories = lazyRoute(() => import("./pages/Categories"));
 // Circles oversight + plan catalogue (circle-service). System-admin-only:
 // `adminCircles` is the only read that returns suspended and non-discoverable
 // circles, and the whole CircleAdminService tier is
@@ -115,6 +116,7 @@ const App = () => (
                   <Route path="/settings" element={<SystemSettings />} />
                   <Route path="/settings/ai" element={<AiConfiguration />} />
                   <Route path="/settings/otp" element={<OtpDeliverySettings />} />
+                  <Route path="/settings/categories" element={<Categories />} />
                   <Route path="/notifications" element={<NotificationsBroadcasts />} />
                   <Route path="/audit" element={<AuditLogs />} />
                   <Route path="/support" element={<SupportTicketing />} />

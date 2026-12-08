@@ -74,6 +74,7 @@
     "settings": "Systemeinstellungen",
     "aiConfig": "KI-Konfiguration",
     "otpSettings": "OTP-Zustellung",
+    "categories": "Kategorien",
     "openMenu": "Menü öffnen",
     "collapseSidebar": "Seitenleiste einklappen",
     "expandSidebar": "Seitenleiste ausklappen",
@@ -2140,5 +2141,38 @@
       "RATE_LIMITED": "Zu viele Anfragen. Bitte warten Sie einen Moment.",
       "NOT_ENABLED": "Organisationsanträge sind noch nicht aktiviert."
     }
+  },
+  "taxonomy": {
+    "conflictTitle": "Die Kategorieliste wurde geändert",
+    "errors": {
+      "TAXONOMY_CODE_TAKEN": "Dieser Code wird bereits von einem anderen Eintrag verwendet. Wähle einen anderen Code.",
+      "TAXONOMY_CODE_INVALID": "Der Code muss mit einem Großbuchstaben beginnen und darf nur Großbuchstaben, Ziffern und Unterstriche enthalten (2 bis 64 Zeichen). Interessen-Chips müssen mit INTEREST_ beginnen.",
+      "TAXONOMY_PARENT_UNKNOWN": "Der gewählte übergeordnete Eintrag existiert nicht mehr. Lade die Liste neu und wähle einen anderen.",
+      "TAXONOMY_NOT_FOUND": "Dieser Eintrag existiert nicht mehr. Lade die Liste neu.",
+      "TAXONOMY_REASON_REQUIRED": "Für diese Änderung ist eine Begründung erforderlich.",
+      "TAXONOMY_SUPER_ADMIN_REQUIRED": "Nur ein Super-Admin kann diese Änderung vornehmen.",
+      "TAXONOMY_VERSION_CONFLICT": "Jemand anderes hat die Kategorieliste geändert, während du sie bearbeitet hast. Die neueste Version wurde geladen. Bitte prüfe sie und versuche es erneut.",
+      "TAXONOMY_NAMES_INVALID": "Die Namen sind ungültig. Bereiche, Sektoren und Interessen-Chips brauchen einen Namen in allen fünf Sprachen, Fähigkeiten nur Englisch. Jeder Name darf höchstens 120 Zeichen lang sein.",
+      "TAXONOMY_INPUT_INVALID": "Einige Angaben passen nicht zu dieser Art von Eintrag oder sind ungültig. Bitte prüfe sie und versuche es erneut.",
+      "TAXONOMY_UNAVAILABLE": "Die Kategorieliste ist gerade nicht verfügbar. Bitte versuche es gleich noch einmal.",
+      "GENERIC": "Die Aktion konnte nicht abgeschlossen werden. Bitte versuche es erneut."
+    },
+    "lang": {
+      "en": "Englisch",
+      "de": "Deutsch",
+      "fr": "Französisch",
+      "it": "Italienisch",
+      "nl": "Niederländisch"
+    },
+    "namesEnRequired": "Gib den englischen Namen ein.",
+    "namesAllRequired": "Gib den Namen auf {{language}} ein. Bereiche, Sektoren und Interessen-Chips brauchen einen Namen in allen fünf Sprachen.",
+    "nameTooLong": "Der Name auf {{language}} ist länger als {{max}} Zeichen.",
+    "reasonTooLong": "Eine Begründung darf höchstens {{max}} Zeichen lang sein.",
+    "sensitiveReasonRequired": "Gib eine Begründung an, warum diese Fähigkeit als sensibel gilt.",
+    "disabledReasonRequired": "Gib eine Begründung an, warum dieser Chip ausgeschaltet ist.",
+    "positionInvalid": "Die Position muss eine ganze Zahl sein, 0 oder größer.",
+    "translationsRequired": "Übersetzungen (erforderlich)",
+    "translationsOptional": "Übersetzungen (optional)",
+    "chipStartsDisabledHint": "Ein neuer Chip startet ausgeschaltet und mit einer Begründung. Ein Super-Admin kann ihn später einschalten."
   }
 }

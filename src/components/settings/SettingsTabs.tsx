@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Settings, Brain, Send } from "lucide-react";
+import { Settings, Brain, Send, ListTree } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAdminAuth } from "@/hooks/auth/useAdminAuth";
 
@@ -15,6 +15,7 @@ const SETTINGS_TABS = [
   { titleKey: "nav.settings", icon: Settings, path: "/settings", exact: true },
   { titleKey: "nav.aiConfig", icon: Brain, path: "/settings/ai", systemAdminOnly: true },
   { titleKey: "nav.otpSettings", icon: Send, path: "/settings/otp", systemAdminOnly: true },
+  { titleKey: "nav.categories", icon: ListTree, path: "/settings/categories", systemAdminOnly: true },
 ];
 
 export function SettingsTabs() {

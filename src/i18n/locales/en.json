@@ -74,6 +74,7 @@
     "settings": "System Settings",
     "aiConfig": "AI Configuration",
     "otpSettings": "OTP Delivery",
+    "categories": "Categories",
     "openMenu": "Open menu",
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar",
@@ -2140,5 +2141,38 @@
       "RATE_LIMITED": "Too many requests. Please wait a moment.",
       "NOT_ENABLED": "Organisation applications are not enabled yet."
     }
+  },
+  "taxonomy": {
+    "conflictTitle": "The category list changed",
+    "errors": {
+      "TAXONOMY_CODE_TAKEN": "That code is already used by another item. Choose a different code.",
+      "TAXONOMY_CODE_INVALID": "The code must start with a capital letter and use only capital letters, digits and underscores (2 to 64 characters). Interest chips must start with INTEREST_.",
+      "TAXONOMY_PARENT_UNKNOWN": "The chosen parent no longer exists. Reload the list and pick another parent.",
+      "TAXONOMY_NOT_FOUND": "This item no longer exists. Reload the list.",
+      "TAXONOMY_REASON_REQUIRED": "A reason is required for this change.",
+      "TAXONOMY_SUPER_ADMIN_REQUIRED": "Only a super admin can make this change.",
+      "TAXONOMY_VERSION_CONFLICT": "Someone else changed the category list while you were editing. The latest version has been loaded. Please check it and try again.",
+      "TAXONOMY_NAMES_INVALID": "The names are not valid. Areas, sectors and interest chips need a name in all five languages; skills need English. Each name can have at most 120 characters.",
+      "TAXONOMY_INPUT_INVALID": "Some of the information does not apply to this kind of item or is not valid. Please check it and try again.",
+      "TAXONOMY_UNAVAILABLE": "The category list is not available right now. Please try again in a moment.",
+      "GENERIC": "Could not complete this action. Please try again."
+    },
+    "lang": {
+      "en": "English",
+      "de": "German",
+      "fr": "French",
+      "it": "Italian",
+      "nl": "Dutch"
+    },
+    "namesEnRequired": "Enter the English name.",
+    "namesAllRequired": "Enter the {{language}} name. Areas, sectors and interest chips need a name in all five languages.",
+    "nameTooLong": "The {{language}} name is longer than {{max}} characters.",
+    "reasonTooLong": "A reason can have at most {{max}} characters.",
+    "sensitiveReasonRequired": "Give a reason for marking this skill sensitive.",
+    "disabledReasonRequired": "Give a reason for switching this chip off.",
+    "positionInvalid": "Position must be a whole number, 0 or more.",
+    "translationsRequired": "Translations (required)",
+    "translationsOptional": "Translations (optional)",
+    "chipStartsDisabledHint": "A new chip starts switched off, with a reason. A super admin can switch it on later."
   }
 }

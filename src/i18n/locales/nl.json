@@ -74,6 +74,7 @@
     "settings": "Systeeminstellingen",
     "aiConfig": "AI-configuratie",
     "otpSettings": "OTP-bezorging",
+    "categories": "Categorieën",
     "openMenu": "Menu openen",
     "collapseSidebar": "Zijbalk inklappen",
     "expandSidebar": "Zijbalk uitklappen",
@@ -2140,5 +2141,38 @@
       "RATE_LIMITED": "Te veel verzoeken. Wacht even.",
       "NOT_ENABLED": "Organisatieaanvragen zijn nog niet ingeschakeld."
     }
+  },
+  "taxonomy": {
+    "conflictTitle": "De categorielijst is gewijzigd",
+    "errors": {
+      "TAXONOMY_CODE_TAKEN": "Deze code wordt al door een ander item gebruikt. Kies een andere code.",
+      "TAXONOMY_CODE_INVALID": "De code moet met een hoofdletter beginnen en mag alleen hoofdletters, cijfers en underscores bevatten (2 tot 64 tekens). Interessechips moeten met INTEREST_ beginnen.",
+      "TAXONOMY_PARENT_UNKNOWN": "Het gekozen bovenliggende item bestaat niet meer. Laad de lijst opnieuw en kies een ander.",
+      "TAXONOMY_NOT_FOUND": "Dit item bestaat niet meer. Laad de lijst opnieuw.",
+      "TAXONOMY_REASON_REQUIRED": "Voor deze wijziging is een reden nodig.",
+      "TAXONOMY_SUPER_ADMIN_REQUIRED": "Alleen een superbeheerder kan deze wijziging doorvoeren.",
+      "TAXONOMY_VERSION_CONFLICT": "Iemand anders heeft de categorielijst gewijzigd terwijl je bezig was. De nieuwste versie is geladen. Controleer die en probeer het opnieuw.",
+      "TAXONOMY_NAMES_INVALID": "De namen zijn niet geldig. Gebieden, sectoren en interessechips hebben een naam in alle vijf de talen nodig; vaardigheden alleen in het Engels. Elke naam mag maximaal 120 tekens lang zijn.",
+      "TAXONOMY_INPUT_INVALID": "Sommige gegevens gelden niet voor dit soort item of zijn ongeldig. Controleer ze en probeer het opnieuw.",
+      "TAXONOMY_UNAVAILABLE": "De categorielijst is nu niet beschikbaar. Probeer het zo meteen opnieuw.",
+      "GENERIC": "De actie kon niet worden voltooid. Probeer het opnieuw."
+    },
+    "lang": {
+      "en": "Engels",
+      "de": "Duits",
+      "fr": "Frans",
+      "it": "Italiaans",
+      "nl": "Nederlands"
+    },
+    "namesEnRequired": "Vul de Engelse naam in.",
+    "namesAllRequired": "Vul de naam in het {{language}} in. Gebieden, sectoren en interessechips hebben een naam in alle vijf de talen nodig.",
+    "nameTooLong": "De naam in het {{language}} is langer dan {{max}} tekens.",
+    "reasonTooLong": "Een reden mag maximaal {{max}} tekens lang zijn.",
+    "sensitiveReasonRequired": "Geef een reden waarom deze vaardigheid gevoelig is.",
+    "disabledReasonRequired": "Geef een reden waarom deze chip is uitgeschakeld.",
+    "positionInvalid": "De positie moet een geheel getal zijn, 0 of hoger.",
+    "translationsRequired": "Vertalingen (verplicht)",
+    "translationsOptional": "Vertalingen (optioneel)",
+    "chipStartsDisabledHint": "Een nieuwe chip start uitgeschakeld, met een reden. Een superbeheerder kan hem later inschakelen."
   }
 }

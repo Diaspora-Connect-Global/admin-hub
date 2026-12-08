@@ -74,6 +74,7 @@
     "settings": "Configuración del sistema",
     "aiConfig": "Configuración IA",
     "otpSettings": "Entrega de OTP",
+    "categories": "Categorías",
     "openMenu": "Abrir menú",
     "collapseSidebar": "Contraer barra lateral",
     "expandSidebar": "Expandir barra lateral",
@@ -2140,5 +2141,38 @@
       "RATE_LIMITED": "Demasiadas solicitudes. Espera un momento.",
       "NOT_ENABLED": "Las solicitudes de organizaciones aún no están habilitadas."
     }
+  },
+  "taxonomy": {
+    "conflictTitle": "La lista de categorías ha cambiado",
+    "errors": {
+      "TAXONOMY_CODE_TAKEN": "Ese código ya lo usa otro elemento. Elige un código distinto.",
+      "TAXONOMY_CODE_INVALID": "El código debe empezar por una letra mayúscula y usar solo mayúsculas, dígitos y guiones bajos (de 2 a 64 caracteres). Los chips de interés deben empezar por INTEREST_.",
+      "TAXONOMY_PARENT_UNKNOWN": "El elemento superior elegido ya no existe. Recarga la lista y elige otro.",
+      "TAXONOMY_NOT_FOUND": "Este elemento ya no existe. Recarga la lista.",
+      "TAXONOMY_REASON_REQUIRED": "Este cambio requiere un motivo.",
+      "TAXONOMY_SUPER_ADMIN_REQUIRED": "Solo un superadministrador puede hacer este cambio.",
+      "TAXONOMY_VERSION_CONFLICT": "Otra persona cambió la lista de categorías mientras la editabas. Se ha cargado la versión más reciente. Revísala e inténtalo de nuevo.",
+      "TAXONOMY_NAMES_INVALID": "Los nombres no son válidos. Las áreas, los sectores y los chips de interés necesitan un nombre en los cinco idiomas; las habilidades, solo en inglés. Cada nombre puede tener como máximo 120 caracteres.",
+      "TAXONOMY_INPUT_INVALID": "Algunos datos no corresponden a este tipo de elemento o no son válidos. Revísalos e inténtalo de nuevo.",
+      "TAXONOMY_UNAVAILABLE": "La lista de categorías no está disponible en este momento. Inténtalo de nuevo en unos instantes.",
+      "GENERIC": "No se pudo completar la acción. Inténtalo de nuevo."
+    },
+    "lang": {
+      "en": "inglés",
+      "de": "alemán",
+      "fr": "francés",
+      "it": "italiano",
+      "nl": "neerlandés"
+    },
+    "namesEnRequired": "Escribe el nombre en inglés.",
+    "namesAllRequired": "Escribe el nombre en {{language}}. Las áreas, los sectores y los chips de interés necesitan un nombre en los cinco idiomas.",
+    "nameTooLong": "El nombre en {{language}} supera los {{max}} caracteres.",
+    "reasonTooLong": "Un motivo puede tener como máximo {{max}} caracteres.",
+    "sensitiveReasonRequired": "Indica por qué esta habilidad es sensible.",
+    "disabledReasonRequired": "Indica por qué este chip está desactivado.",
+    "positionInvalid": "La posición debe ser un número entero, 0 o más.",
+    "translationsRequired": "Traducciones (obligatorias)",
+    "translationsOptional": "Traducciones (opcionales)",
+    "chipStartsDisabledHint": "Un chip nuevo empieza desactivado, con un motivo. Un superadministrador podrá activarlo después."
   }
 }
