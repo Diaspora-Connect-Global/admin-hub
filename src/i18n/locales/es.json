@@ -1169,7 +1169,51 @@
       "dismissReasonPlaceholder": "Escribe el motivo...",
       "resolved": "Reporte resuelto.",
       "dismissed": "Reporte descartado.",
-      "updateFailed": "No se pudo actualizar el reporte."
+      "updateFailed": "No se pudo actualizar el reporte.",
+      "bulk": {
+        "menu": "Acciones masivas",
+        "menuResolve": "Resolver seleccionados",
+        "menuDismiss": "Descartar seleccionados",
+        "menuRemove": "Eliminar contenido denunciado",
+        "menuExport": "Exportar seleccionados (CSV)",
+        "resolveTitle": "Resolver las denuncias seleccionadas",
+        "resolveDescription": "Confirma que se tomaron medidas sobre las denuncias seleccionadas.",
+        "resolveEligible": "{{count}} de {{total}} seleccionadas se pueden resolver.",
+        "resolveConfirm": "Resolver",
+        "dismissTitle": "Descartar las denuncias seleccionadas",
+        "dismissDescription": "Cierra las denuncias seleccionadas sin tomar medidas.",
+        "dismissEligible": "{{count}} de {{total}} seleccionadas se pueden descartar.",
+        "dismissConfirm": "Descartar",
+        "removeTitle": "Eliminar contenido denunciado",
+        "removeDescription": "Elimina de la plataforma las publicaciones y comentarios denunciados y cierra sus denuncias como resueltas. Esta acción no se puede deshacer.",
+        "removeEligible": "{{count}} de {{total}} seleccionadas se pueden eliminar (denuncias abiertas sobre una publicación o un comentario).",
+        "removeConfirm": "Eliminar contenido",
+        "reasonLabel": "Motivo *",
+        "working": "Procesando...",
+        "errorTitle": "Error",
+        "allDone": "{{count}} denuncias actualizadas.",
+        "partial": "{{done}} completadas, {{failed}} no se pudieron cambiar. {{message}}",
+        "noneDone": "No se pudo cambiar ninguna denuncia. {{message}}",
+        "failedGeneric": "No se pudo completar la acción."
+      },
+      "remove": {
+        "title": "Eliminar contenido",
+        "description": "Elimina de la plataforma el contenido denunciado. Esta acción no se puede deshacer.",
+        "reasonLabel": "Motivo de la eliminación *",
+        "reasonPlaceholder": "Escribe el motivo...",
+        "confirm": "Eliminar",
+        "done": "Contenido eliminado.",
+        "failed": "No se pudo eliminar el contenido."
+      },
+      "export": {
+        "type": "Tipo",
+        "status": "Estado",
+        "reason": "Motivo",
+        "description": "Descripción",
+        "reportedBy": "Denunciado por",
+        "target": "Destino",
+        "reportedAt": "Fecha de denuncia"
+      }
     }
   },
   "chat": {

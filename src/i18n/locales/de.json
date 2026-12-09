@@ -1169,7 +1169,51 @@
       "dismissReasonPlaceholder": "Grund eingeben...",
       "resolved": "Meldung erledigt.",
       "dismissed": "Meldung verworfen.",
-      "updateFailed": "Die Meldung konnte nicht aktualisiert werden."
+      "updateFailed": "Die Meldung konnte nicht aktualisiert werden.",
+      "bulk": {
+        "menu": "Sammelaktionen",
+        "menuResolve": "Ausgewählte bearbeiten",
+        "menuDismiss": "Ausgewählte abweisen",
+        "menuRemove": "Gemeldete Inhalte entfernen",
+        "menuExport": "Ausgewählte exportieren (CSV)",
+        "resolveTitle": "Ausgewählte Meldungen bearbeiten",
+        "resolveDescription": "Bestätigen Sie, dass zu den ausgewählten Meldungen Maßnahmen ergriffen wurden.",
+        "resolveEligible": "{{count}} von {{total}} Ausgewählten können bearbeitet werden.",
+        "resolveConfirm": "Bearbeiten",
+        "dismissTitle": "Ausgewählte Meldungen abweisen",
+        "dismissDescription": "Die ausgewählten Meldungen ohne Maßnahme schließen.",
+        "dismissEligible": "{{count}} von {{total}} Ausgewählten können abgewiesen werden.",
+        "dismissConfirm": "Abweisen",
+        "removeTitle": "Gemeldete Inhalte entfernen",
+        "removeDescription": "Entfernt die gemeldeten Beiträge und Kommentare von der Plattform und schließt ihre Meldungen als bearbeitet. Dies kann nicht rückgängig gemacht werden.",
+        "removeEligible": "{{count}} von {{total}} Ausgewählten können entfernt werden (offene Meldungen zu einem Beitrag oder Kommentar).",
+        "removeConfirm": "Inhalte entfernen",
+        "reasonLabel": "Grund *",
+        "working": "Wird ausgeführt...",
+        "errorTitle": "Fehler",
+        "allDone": "{{count}} Meldungen aktualisiert.",
+        "partial": "{{done}} erledigt, {{failed}} konnten nicht geändert werden. {{message}}",
+        "noneDone": "Keine Meldung konnte geändert werden. {{message}}",
+        "failedGeneric": "Die Aktion konnte nicht abgeschlossen werden."
+      },
+      "remove": {
+        "title": "Inhalt entfernen",
+        "description": "Entfernt den gemeldeten Inhalt von der Plattform. Dies kann nicht rückgängig gemacht werden.",
+        "reasonLabel": "Grund für die Entfernung *",
+        "reasonPlaceholder": "Grund eingeben...",
+        "confirm": "Entfernen",
+        "done": "Inhalt entfernt.",
+        "failed": "Der Inhalt konnte nicht entfernt werden."
+      },
+      "export": {
+        "type": "Typ",
+        "status": "Status",
+        "reason": "Grund",
+        "description": "Beschreibung",
+        "reportedBy": "Gemeldet von",
+        "target": "Ziel",
+        "reportedAt": "Gemeldet am"
+      }
     }
   },
   "chat": {

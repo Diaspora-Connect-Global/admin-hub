@@ -1169,7 +1169,51 @@
       "dismissReasonPlaceholder": "Saisissez la raison...",
       "resolved": "Signalement résolu.",
       "dismissed": "Signalement classé sans suite.",
-      "updateFailed": "Le signalement n'a pas pu être mis à jour."
+      "updateFailed": "Le signalement n'a pas pu être mis à jour.",
+      "bulk": {
+        "menu": "Actions groupées",
+        "menuResolve": "Traiter la sélection",
+        "menuDismiss": "Rejeter la sélection",
+        "menuRemove": "Supprimer le contenu signalé",
+        "menuExport": "Exporter la sélection (CSV)",
+        "resolveTitle": "Traiter les signalements sélectionnés",
+        "resolveDescription": "Confirmez qu'une action a été prise sur les signalements sélectionnés.",
+        "resolveEligible": "{{count}} sur {{total}} sélectionnés peuvent être traités.",
+        "resolveConfirm": "Traiter",
+        "dismissTitle": "Rejeter les signalements sélectionnés",
+        "dismissDescription": "Clôturer les signalements sélectionnés sans action.",
+        "dismissEligible": "{{count}} sur {{total}} sélectionnés peuvent être rejetés.",
+        "dismissConfirm": "Rejeter",
+        "removeTitle": "Supprimer le contenu signalé",
+        "removeDescription": "Supprime de la plateforme les publications et commentaires signalés et clôture leurs signalements comme traités. Cette action est irréversible.",
+        "removeEligible": "{{count}} sur {{total}} sélectionnés peuvent être supprimés (signalements ouverts sur une publication ou un commentaire).",
+        "removeConfirm": "Supprimer le contenu",
+        "reasonLabel": "Motif *",
+        "working": "En cours...",
+        "errorTitle": "Erreur",
+        "allDone": "{{count}} signalements mis à jour.",
+        "partial": "{{done}} traités, {{failed}} n'ont pas pu être modifiés. {{message}}",
+        "noneDone": "Aucun signalement n'a pu être modifié. {{message}}",
+        "failedGeneric": "L'action n'a pas pu être menée à bien."
+      },
+      "remove": {
+        "title": "Supprimer le contenu",
+        "description": "Supprime le contenu signalé de la plateforme. Cette action est irréversible.",
+        "reasonLabel": "Motif de la suppression *",
+        "reasonPlaceholder": "Saisissez le motif...",
+        "confirm": "Supprimer",
+        "done": "Contenu supprimé.",
+        "failed": "Le contenu n'a pas pu être supprimé."
+      },
+      "export": {
+        "type": "Type",
+        "status": "Statut",
+        "reason": "Motif",
+        "description": "Description",
+        "reportedBy": "Signalé par",
+        "target": "Cible",
+        "reportedAt": "Signalé le"
+      }
     }
   },
   "chat": {
