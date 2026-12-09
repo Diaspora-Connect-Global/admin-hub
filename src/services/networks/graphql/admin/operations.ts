@@ -1243,6 +1243,15 @@ export const LIST_ASSOCIATION_TYPES = gql`
   }
 `;
 
+export const DELETE_ASSOCIATION_TYPE = gql`
+  mutation DeleteAssociationType($id: ID!) {
+    deleteAssociationType(id: $id) {
+      success
+      message
+    }
+  }
+`;
+
 // ─── Association Management ──────────────────────────────────────────────────
 
 export const GET_ASSOCIATION = gql`
