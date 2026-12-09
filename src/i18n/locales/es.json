@@ -1139,7 +1139,38 @@
     "reportReason": "Razón del reporte",
     "approve": "Aprobar",
     "reject": "Rechazar",
-    "flagged": "Marcado"
+    "flagged": "Marcado",
+    "queue": {
+      "status": {
+        "OPEN": "Abierto",
+        "UNDER_REVIEW": "En revisión",
+        "RESOLVED": "Medida tomada",
+        "DISMISSED": "Descartado"
+      },
+      "kind": {
+        "POST": "Publicación",
+        "COMMENT": "Comentario",
+        "USER": "Persona",
+        "COMMUNITY": "Comunidad",
+        "ASSOCIATION": "Asociación"
+      },
+      "allStatuses": "Todos los estados",
+      "allKinds": "Todos los tipos",
+      "status_label": "Estado",
+      "resolve": "Resolver",
+      "dismiss": "Descartar",
+      "resolveTitle": "Resolver reporte",
+      "resolveDescription": "Confirma que se tomó una medida sobre este reporte.",
+      "noteLabel": "Nota para otros administradores (opcional)",
+      "notePlaceholder": "Añade una nota...",
+      "dismissTitle": "Descartar reporte",
+      "dismissDescription": "Cerrar este reporte sin tomar ninguna medida.",
+      "dismissReasonLabel": "¿Por qué no hace falta ninguna medida? *",
+      "dismissReasonPlaceholder": "Escribe el motivo...",
+      "resolved": "Reporte resuelto.",
+      "dismissed": "Reporte descartado.",
+      "updateFailed": "No se pudo actualizar el reporte."
+    }
   },
   "chat": {
     "title": "Gestión de chat",

@@ -1139,7 +1139,38 @@
     "reportReason": "Report Reason",
     "approve": "Approve",
     "reject": "Reject",
-    "flagged": "Flagged"
+    "flagged": "Flagged",
+    "queue": {
+      "status": {
+        "OPEN": "Open",
+        "UNDER_REVIEW": "In review",
+        "RESOLVED": "Action taken",
+        "DISMISSED": "Dismissed"
+      },
+      "kind": {
+        "POST": "Post",
+        "COMMENT": "Comment",
+        "USER": "Person",
+        "COMMUNITY": "Community",
+        "ASSOCIATION": "Association"
+      },
+      "allStatuses": "All statuses",
+      "allKinds": "All types",
+      "status_label": "Status",
+      "resolve": "Resolve",
+      "dismiss": "Dismiss",
+      "resolveTitle": "Resolve report",
+      "resolveDescription": "Confirm that action was taken on this report.",
+      "noteLabel": "Note for other admins (optional)",
+      "notePlaceholder": "Add a note...",
+      "dismissTitle": "Dismiss report",
+      "dismissDescription": "Close this report without taking action.",
+      "dismissReasonLabel": "Why is no action needed? *",
+      "dismissReasonPlaceholder": "Enter the reason...",
+      "resolved": "Report resolved.",
+      "dismissed": "Report dismissed.",
+      "updateFailed": "The report could not be updated."
+    }
   },
   "chat": {
     "title": "Chat Management",

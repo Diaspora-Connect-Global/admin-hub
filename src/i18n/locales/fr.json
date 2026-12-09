@@ -1139,7 +1139,38 @@
     "reportReason": "Raison du signalement",
     "approve": "Approuver",
     "reject": "Rejeter",
-    "flagged": "Signalé"
+    "flagged": "Signalé",
+    "queue": {
+      "status": {
+        "OPEN": "Ouvert",
+        "UNDER_REVIEW": "En cours d'examen",
+        "RESOLVED": "Mesure prise",
+        "DISMISSED": "Classé sans suite"
+      },
+      "kind": {
+        "POST": "Publication",
+        "COMMENT": "Commentaire",
+        "USER": "Personne",
+        "COMMUNITY": "Communauté",
+        "ASSOCIATION": "Association"
+      },
+      "allStatuses": "Tous les statuts",
+      "allKinds": "Tous les types",
+      "status_label": "Statut",
+      "resolve": "Résoudre",
+      "dismiss": "Classer sans suite",
+      "resolveTitle": "Résoudre le signalement",
+      "resolveDescription": "Confirmez qu'une mesure a été prise pour ce signalement.",
+      "noteLabel": "Note pour les autres administrateurs (facultatif)",
+      "notePlaceholder": "Ajouter une note...",
+      "dismissTitle": "Classer le signalement sans suite",
+      "dismissDescription": "Fermer ce signalement sans prendre de mesure.",
+      "dismissReasonLabel": "Pourquoi aucune mesure n'est-elle nécessaire ? *",
+      "dismissReasonPlaceholder": "Saisissez la raison...",
+      "resolved": "Signalement résolu.",
+      "dismissed": "Signalement classé sans suite.",
+      "updateFailed": "Le signalement n'a pas pu être mis à jour."
+    }
   },
   "chat": {
     "title": "Gestion du chat",

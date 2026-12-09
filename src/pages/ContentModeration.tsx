@@ -56,7 +56,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
-import { friendlyErrorMessage } from "@/lib/graphqlErrors";
+import { friendlyErrorMessage, throwIfGraphQLErrors } from "@/lib/graphqlErrors";
 import {
   Search,
   CheckSquare,
@@ -73,13 +73,14 @@ import {
   Bookmark,
   Image as ImageIcon,
   FileText,
-  Briefcase,
-  ShoppingBag,
+  User,
+  Users,
 } from "lucide-react";
 
 interface ReportItem {
   id: string;
-  reporterId: string;
+  /** Null when the reporter is unknown (their account was erased). */
+  reporterId?: string | null;
   targetType: string;
   targetId: string;
   reason: string;
@@ -91,30 +92,30 @@ interface ReportItem {
   resolutionNotes?: string | null;
 }
 
-function targetTypeToLabel(targetType: string): string {
-  const map: Record<string, string> = {
-    POST: "Post",
-    COMMENT: "Comment",
-    OPPORTUNITY: "Opportunity",
-    VENDOR_PRODUCT: "Vendor Listing",
-    EVENT: "Event",
-  };
-  return map[targetType] ?? targetType;
-}
+/**
+ * The queue is backed by moderation cases. These are the only values the
+ * gateway's `ReportStatus` / `TargetType` enums accept — a filter value outside
+ * them makes the whole query fail, so the filters are built from these lists.
+ */
+const REPORT_STATUSES = ["OPEN", "UNDER_REVIEW", "RESOLVED", "DISMISSED"] as const;
+const REPORT_KINDS = ["POST", "COMMENT", "USER", "COMMUNITY", "ASSOCIATION"] as const;
+/** A case is still open (an admin can resolve or dismiss it) in these states. */
+const OPEN_REPORT_STATUSES = new Set<string>(["OPEN", "UNDER_REVIEW"]);
 
-function reportStatusToDisplay(status: string): string {
-  const map: Record<string, string> = {
-    PENDING: "Pending Approval",
-    RESOLVED: "Approved",
-    DISMISSED: "Rejected",
-    FLAGGED: "Flagged",
-  };
-  return map[status] ?? status;
-}
+const STATUS_BADGE: Record<string, "active" | "warning" | "inactive" | "error" | "pending" | "info"> = {
+  OPEN: "pending",
+  UNDER_REVIEW: "info",
+  RESOLVED: "active",
+  DISMISSED: "inactive",
+};
 
 export default function ContentModeration() {
   const { toast } = useToast();
   const { t } = useTranslation();
+  const targetTypeToLabel = (targetType: string) =>
+    t(`content.queue.kind.${targetType}`, { defaultValue: targetType });
+  const reportStatusToDisplay = (status: string) =>
+    t(`content.queue.status.${status}`, { defaultValue: status });
   const [searchQuery, setSearchQuery] = useState("");
   const [contentTypeFilter, setContentTypeFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -136,17 +137,9 @@ export default function ContentModeration() {
   const [bulkAction, setBulkAction] = useState("Approve");
   const [bulkNote, setBulkNote] = useState("");
 
-  // Backend: map UI status filter → GraphQL ReportStatus enum
-  const gqlStatus = statusFilter === "Pending Approval" ? "PENDING"
-    : statusFilter === "Approved" ? "RESOLVED"
-    : statusFilter === "Rejected" ? "DISMISSED"
-    : statusFilter === "Flagged" ? "FLAGGED"
-    : undefined;
-  const gqlTargetType = contentTypeFilter === "Post" ? "POST"
-    : contentTypeFilter === "Comment" ? "COMMENT"
-    : contentTypeFilter === "Opportunity" ? "OPPORTUNITY"
-    : contentTypeFilter === "Vendor Listing" ? "VENDOR_PRODUCT"
-    : undefined;
+  // The filter values ARE the GraphQL enum values ("all" = no filter).
+  const gqlStatus = statusFilter === "all" ? undefined : statusFilter;
+  const gqlTargetType = contentTypeFilter === "all" ? undefined : contentTypeFilter;
 
   const { data: reportsData, loading: reportsLoading, refetch: refetchReports } = useGetReports({
     status: gqlStatus,
@@ -185,22 +178,16 @@ export default function ContentModeration() {
   const targetOf = (r: ReportItem) =>
     isPersonResourceType(r.targetType) ? personOf(r.targetId) : targetTypeToLabel(r.targetType);
 
-  const getStatusBadge = (status: string) => {
-    const variants: Record<string, "active" | "warning" | "inactive" | "error" | "pending" | "info"> = {
-      "Pending Approval": "pending",
-      Approved: "active",
-      Rejected: "error",
-      Flagged: "warning",
-    };
-    return <StatusBadge variant={variants[status] ?? "inactive"}>{status}</StatusBadge>;
-  };
+  const getStatusBadge = (status: string) => (
+    <StatusBadge variant={STATUS_BADGE[status] ?? "inactive"}>{reportStatusToDisplay(status)}</StatusBadge>
+  );
 
   const getTypeIcon = (type: string) => {
     switch (type) {
-      case "Post": return <FileText className="h-4 w-4" />;
-      case "Comment": return <MessageCircle className="h-4 w-4" />;
-      case "Opportunity": return <Briefcase className="h-4 w-4" />;
-      case "Vendor Listing": return <ShoppingBag className="h-4 w-4" />;
+      case "COMMENT": return <MessageCircle className="h-4 w-4" />;
+      case "USER": return <User className="h-4 w-4" />;
+      case "COMMUNITY":
+      case "ASSOCIATION": return <Users className="h-4 w-4" />;
       default: return <FileText className="h-4 w-4" />;
     }
   };
@@ -226,28 +213,47 @@ export default function ContentModeration() {
     setIsDetailOpen(true);
   };
 
-  const handleApprove = async () => {
-    if (!selectedItem) return;
+  /**
+   * Resolve (action taken) or dismiss (no action needed) one report. A refusal
+   * — someone else closed it meanwhile, it no longer exists — comes back as
+   * `success: false` (or, under errorPolicy "all", as a resolved error), so the
+   * success toast is shown only when the backend says it worked. On failure the
+   * dialog stays open with the note intact.
+   */
+  const decideReport = async (newStatus: "RESOLVED" | "DISMISSED", notes: string): Promise<boolean> => {
+    if (!selectedItem) return false;
     try {
-      await updateReportStatus({ variables: { input: { reportId: selectedItem.id, status: "RESOLVED", resolutionNotes: approveNote || undefined } } });
-      toast({ title: "Success", description: "Report resolved successfully." });
+      const result = await updateReportStatus({
+        variables: { input: { reportId: selectedItem.id, newStatus, notes: notes.trim() || undefined } },
+      });
+      throwIfGraphQLErrors(result, "updateReportStatus");
+      const reply = (result as { data?: { updateReportStatus?: { success?: boolean; message?: string | null } } })
+        ?.data?.updateReportStatus;
+      if (!reply?.success) {
+        toast({ title: "Error", description: reply?.message || t("content.queue.updateFailed"), variant: "destructive" });
+        refetchReports();
+        return false;
+      }
+      toast({
+        title: "Success",
+        description: t(newStatus === "RESOLVED" ? "content.queue.resolved" : "content.queue.dismissed"),
+      });
       refetchReports();
+      return true;
     } catch (e) {
       toast({ title: "Error", description: friendlyErrorMessage(e), variant: "destructive" });
+      return false;
     }
+  };
+
+  const handleApprove = async () => {
+    if (!(await decideReport("RESOLVED", approveNote))) return;
     setIsApproveModalOpen(false);
     setApproveNote("");
   };
 
   const handleReject = async () => {
-    if (!selectedItem) return;
-    try {
-      await updateReportStatus({ variables: { input: { reportId: selectedItem.id, status: "DISMISSED", resolutionNotes: rejectReason || undefined } } });
-      toast({ title: "Success", description: "Report dismissed." });
-      refetchReports();
-    } catch (e) {
-      toast({ title: "Error", description: friendlyErrorMessage(e), variant: "destructive" });
-    }
+    if (!(await decideReport("DISMISSED", rejectReason))) return;
     setIsRejectModalOpen(false);
     setRejectReason("");
   };
@@ -331,32 +337,30 @@ export default function ContentModeration() {
         {/* Filters */}
         <div className="flex flex-wrap items-center gap-4 p-4 bg-card rounded-lg border">
           <div className="space-y-1">
-            <Label className="text-xs">Content Type</Label>
+            <Label className="text-xs">{t("content.contentType")}</Label>
             <Select value={contentTypeFilter} onValueChange={setContentTypeFilter}>
-              <SelectTrigger className="w-[150px]">
-                <SelectValue placeholder="All" />
+              <SelectTrigger className="w-[150px]" aria-label={t("content.contentType")}>
+                <SelectValue placeholder={t("content.queue.allKinds")} />
               </SelectTrigger>
               <SelectContent className="bg-popover">
-                <SelectItem value="all">All Types</SelectItem>
-                <SelectItem value="Post">Post</SelectItem>
-                <SelectItem value="Comment">Comment</SelectItem>
-                <SelectItem value="Opportunity">Opportunity</SelectItem>
-                <SelectItem value="Vendor Listing">Vendor Listing</SelectItem>
+                <SelectItem value="all">{t("content.queue.allKinds")}</SelectItem>
+                {REPORT_KINDS.map((kind) => (
+                  <SelectItem key={kind} value={kind}>{targetTypeToLabel(kind)}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs">Status</Label>
+            <Label className="text-xs">{t("content.queue.status_label")}</Label>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-[160px]">
-                <SelectValue placeholder="All" />
+              <SelectTrigger className="w-[160px]" aria-label={t("content.queue.status_label")}>
+                <SelectValue placeholder={t("content.queue.allStatuses")} />
               </SelectTrigger>
               <SelectContent className="bg-popover">
-                <SelectItem value="all">All Status</SelectItem>
-                <SelectItem value="Pending Approval">Pending Approval</SelectItem>
-                <SelectItem value="Approved">Approved</SelectItem>
-                <SelectItem value="Rejected">Rejected</SelectItem>
-                <SelectItem value="Flagged">Flagged</SelectItem>
+                <SelectItem value="all">{t("content.queue.allStatuses")}</SelectItem>
+                {REPORT_STATUSES.map((status) => (
+                  <SelectItem key={status} value={status}>{reportStatusToDisplay(status)}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
@@ -405,7 +409,6 @@ export default function ContentModeration() {
               )}
               {reports.map((item) => {
                 const displayType = targetTypeToLabel(item.targetType);
-                const displayStatus = reportStatusToDisplay(item.status);
                 return (
                 <TableRow key={item.id}>
                   <TableCell>
@@ -416,7 +419,7 @@ export default function ContentModeration() {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      {getTypeIcon(displayType)}
+                      {getTypeIcon(item.targetType)}
                       <span>{displayType}</span>
                     </div>
                   </TableCell>
@@ -425,19 +428,19 @@ export default function ContentModeration() {
                   <TableCell className="text-sm max-w-[160px] truncate">
                     {targetOf(item)}
                   </TableCell>
-                  <TableCell>{getStatusBadge(displayStatus)}</TableCell>
+                  <TableCell>{getStatusBadge(item.status)}</TableCell>
                   <TableCell className="text-sm">{new Date(item.createdAt).toLocaleDateString()}</TableCell>
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
                       <Button variant="ghost" size="icon" aria-label={t('common.view')} onClick={() => openContentDetail(item)}>
                         <Eye className="h-4 w-4" />
                       </Button>
-                      {item.status === "PENDING" && (
+                      {OPEN_REPORT_STATUSES.has(item.status) && (
                         <>
-                          <Button variant="ghost" size="icon" aria-label="Resolve report" onClick={() => { setSelectedItem(item); setIsApproveModalOpen(true); }}>
+                          <Button variant="ghost" size="icon" aria-label={t("content.queue.resolveTitle")} onClick={() => { setSelectedItem(item); setIsApproveModalOpen(true); }}>
                             <Check className="h-4 w-4 text-success" />
                           </Button>
-                          <Button variant="ghost" size="icon" aria-label="Dismiss report" onClick={() => { setSelectedItem(item); setIsRejectModalOpen(true); }}>
+                          <Button variant="ghost" size="icon" aria-label={t("content.queue.dismissTitle")} onClick={() => { setSelectedItem(item); setIsRejectModalOpen(true); }}>
                             <X className="h-4 w-4 text-destructive" />
                           </Button>
                         </>
@@ -461,11 +464,11 @@ export default function ContentModeration() {
               <>
                 <SheetHeader>
                   <SheetTitle className="flex items-center gap-3">
-                    {getTypeIcon(targetTypeToLabel(selectedItem.targetType))}
+                    {getTypeIcon(selectedItem.targetType)}
                     {targetTypeToLabel(selectedItem.targetType)} Report
                   </SheetTitle>
                   <div className="flex flex-wrap items-center gap-2 text-sm">
-                    {getStatusBadge(reportStatusToDisplay(selectedItem.status))}
+                    {getStatusBadge(selectedItem.status)}
                   </div>
                   <p className="text-sm text-muted-foreground">
                     Reported by <span>{personOf(selectedItem.reporterId)}</span>
@@ -473,13 +476,13 @@ export default function ContentModeration() {
                 </SheetHeader>
 
                 <div className="flex gap-2 mt-4">
-                  {selectedItem.status === "PENDING" && (
+                  {OPEN_REPORT_STATUSES.has(selectedItem.status) && (
                     <>
                       <Button size="sm" onClick={() => { setIsDetailOpen(false); setIsApproveModalOpen(true); }}>
-                        <Check className="mr-2 h-4 w-4" /> Resolve
+                        <Check className="mr-2 h-4 w-4" /> {t("content.queue.resolve")}
                       </Button>
-                      <Button variant="destructive" size="sm" onClick={() => { setIsDetailOpen(false); setIsRejectModalOpen(true); }}>
-                        <X className="mr-2 h-4 w-4" /> Dismiss
+                      <Button variant="outline" size="sm" onClick={() => { setIsDetailOpen(false); setIsRejectModalOpen(true); }}>
+                        <X className="mr-2 h-4 w-4" /> {t("content.queue.dismiss")}
                       </Button>
                     </>
                   )}
@@ -544,24 +547,24 @@ export default function ContentModeration() {
         <Dialog open={isApproveModalOpen} onOpenChange={setIsApproveModalOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Resolve Report</DialogTitle>
-              <DialogDescription>
-                Mark this report as resolved. The content will be considered reviewed.
-              </DialogDescription>
+              <DialogTitle>{t("content.queue.resolveTitle")}</DialogTitle>
+              <DialogDescription>{t("content.queue.resolveDescription")}</DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label>Optional Note</Label>
+                <Label htmlFor="resolve-note">{t("content.queue.noteLabel")}</Label>
                 <Textarea
+                  id="resolve-note"
                   value={approveNote}
+                  maxLength={2000}
                   onChange={(e) => setApproveNote(e.target.value)}
-                  placeholder="Add a note (optional)..."
+                  placeholder={t("content.queue.notePlaceholder")}
                 />
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setIsApproveModalOpen(false)}>Cancel</Button>
-              <Button onClick={handleApprove} disabled={updatingReport}>Resolve</Button>
+              <Button variant="outline" onClick={() => setIsApproveModalOpen(false)}>{t("common.cancel")}</Button>
+              <Button onClick={handleApprove} disabled={updatingReport}>{t("content.queue.resolve")}</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -570,25 +573,25 @@ export default function ContentModeration() {
         <Dialog open={isRejectModalOpen} onOpenChange={setIsRejectModalOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Reject Content</DialogTitle>
-              <DialogDescription>
-                Please provide a reason for rejecting this content.
-              </DialogDescription>
+              <DialogTitle>{t("content.queue.dismissTitle")}</DialogTitle>
+              <DialogDescription>{t("content.queue.dismissDescription")}</DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label>Reason for Rejection *</Label>
+                <Label htmlFor="dismiss-reason">{t("content.queue.dismissReasonLabel")}</Label>
                 <Textarea
+                  id="dismiss-reason"
                   value={rejectReason}
+                  maxLength={2000}
                   onChange={(e) => setRejectReason(e.target.value)}
-                  placeholder="Enter reason for rejection..."
+                  placeholder={t("content.queue.dismissReasonPlaceholder")}
                   required
                 />
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setIsRejectModalOpen(false)}>Cancel</Button>
-              <Button variant="destructive" onClick={handleReject} disabled={!rejectReason.trim()}>Reject</Button>
+              <Button variant="outline" onClick={() => setIsRejectModalOpen(false)}>{t("common.cancel")}</Button>
+              <Button onClick={handleReject} disabled={updatingReport || !rejectReason.trim()}>{t("content.queue.dismiss")}</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
