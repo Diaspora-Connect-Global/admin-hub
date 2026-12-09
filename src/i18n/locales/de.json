@@ -1207,6 +1207,7 @@
         "reasonPlaceholder": "Grund eingeben...",
         "confirm": "Entfernen",
         "done": "Inhalt entfernt.",
+        "doneNotClosed": "Inhalt entfernt, aber die Meldung konnte nicht geschlossen werden. Erledigen Sie sie erneut.",
         "failed": "Der Inhalt konnte nicht entfernt werden."
       },
       "export": {

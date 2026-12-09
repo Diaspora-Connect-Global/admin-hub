@@ -300,7 +300,13 @@ export default function ContentModeration() {
         });
         return;
       }
-      toast({ title: t("common.success"), description: t("content.queue.remove.done") });
+      // Removed, but the report could not be closed: the gateway flags it with
+      // `error` on a success reply. Shown in the console's language, not the gateway's.
+      const notClosed = !!safeText(reply.error);
+      toast({
+        title: t("common.success"),
+        description: t(notClosed ? "content.queue.remove.doneNotClosed" : "content.queue.remove.done"),
+      });
       refetchReports();
       setIsFlagModalOpen(false);
       setFlagReason("");

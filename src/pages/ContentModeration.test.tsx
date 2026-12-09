@@ -389,6 +389,21 @@ describe("ContentModeration row remove", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("removed but the report stayed open: the success toast says so, in the console's language", async () => {
+    const note = "The content was removed, but this report could not be closed. Resolve it again.";
+    mocks.removeContent.mockResolvedValue({ data: { adminRemoveContent: { success: true, error: note } } });
+    renderPage();
+    await userEvent.click(within(reportRow()).getByRole("button", { name: "Remove content" }));
+    const dialog = await screen.findByRole("dialog");
+    await userEvent.type(within(dialog).getByLabelText(/reason for removal/i), "spam");
+    await userEvent.click(within(dialog).getByRole("button", { name: "Remove" }));
+    expect(mocks.toast).toHaveBeenCalledWith(
+      expect.objectContaining({ description: "Content removed, but the report could not be closed. Resolve it again." }),
+    );
+    expect(mocks.toast).not.toHaveBeenCalledWith(expect.objectContaining({ variant: "destructive" }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
   it("success:false shows the error, no success toast, dialog stays open", async () => {
     mocks.removeContent.mockResolvedValue({ data: { adminRemoveContent: { success: false, error: "Already removed" } } });
     renderPage();
