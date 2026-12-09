@@ -171,6 +171,7 @@ export interface FileRef {
   filename: string;
   mimeType: string;
   sizeBytes: number;
+  url?: string | null;
 }
 
 export interface Application {
@@ -178,7 +179,8 @@ export interface Application {
   opportunityId: string;
   applicantId: string;
   status: ApplicationStatus;
-  resumeFileRef?: FileRef | null;
+  /** Files the applicant attached (the gateway no longer has a single `resumeFileRef`). */
+  applicationFiles?: FileRef[] | null;
   coverLetter?: string | null;
   customAnswers?: string | null;
   reviewNotes?: string | null;

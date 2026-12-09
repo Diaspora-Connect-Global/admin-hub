@@ -9,15 +9,8 @@ export * from "./opportunity";
 // versions). Re-export only the vendor-unique hooks here to avoid ambiguity;
 // consumers needing the alternate versions import them directly from "@/hooks/vendor".
 export {
-  useCreateVendor,
-  useRequestVendorUploadUrl,
-  useCreateProduct,
-  useUpdateProduct,
   usePublishProduct,
   useDeleteProduct,
-  useCreateServicePackage,
-  useAddMilestone,
   usePublishServicePackage,
-  useListVendorServicePackages,
   useRequestPayout,
 } from "./vendor";

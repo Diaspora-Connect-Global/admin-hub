@@ -222,7 +222,7 @@ export default function AssociationDetail() {
   const handleInviteMember = async () => {
     if (!id || !inviteUserId) return;
     try {
-      await inviteMemberMutation({ variables: { input: { entityId: id, entityType: "ASSOCIATION", userId: inviteUserId } } });
+      await inviteMemberMutation({ variables: { input: { entityId: id, entityType: "ASSOCIATION", targetUserId: inviteUserId } } });
       toast({ title: "Invitation sent" });
       setInviteUserId("");
       setInviteSearch("");

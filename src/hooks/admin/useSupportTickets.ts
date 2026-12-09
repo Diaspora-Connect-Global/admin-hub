@@ -3,10 +3,8 @@
 import { useQuery, useMutation } from "@apollo/client/react";
 import {
   GET_SUPPORT_TICKETS,
-  GET_SUPPORT_TICKET,
   CREATE_SUPPORT_TICKET,
   UPDATE_SUPPORT_TICKET,
-  REPLY_TO_SUPPORT_TICKET,
   DELETE_SUPPORT_TICKET,
   BULK_UPDATE_TICKET_STATUS,
   BULK_ASSIGN_TICKETS,
@@ -37,13 +35,6 @@ export function useGetSupportTickets(options: {
   );
 }
 
-export function useGetSupportTicket(ticketId: string | null) {
-  return useQuery<{ getSupportTicket: SupportTicket }>(GET_SUPPORT_TICKET, {
-    variables: { ticketId: ticketId ?? "" },
-    skip: !ticketId,
-  });
-}
-
 export function useCreateSupportTicket() {
   return useMutation<
     { createSupportTicket: Pick<SupportTicket, "id" | "subject" | "status" | "priority" | "category" | "createdAt"> },
@@ -58,13 +49,6 @@ export function useUpdateSupportTicket() {
     { updateSupportTicket: { success: boolean; message?: string } },
     { input: UpdateSupportTicketInput }
   >(UPDATE_SUPPORT_TICKET);
-}
-
-export function useReplyToSupportTicket() {
-  return useMutation<
-    { replyToSupportTicket: TicketMessage },
-    { ticketId: string; message: string }
-  >(REPLY_TO_SUPPORT_TICKET);
 }
 
 export function useDeleteSupportTicket() {

@@ -220,7 +220,7 @@ export default function CommunityDetail() {
     if (!id || !inviteUserId) return;
     try {
       await inviteMemberMutation({
-        variables: { input: { entityId: id, entityType: "COMMUNITY", userId: inviteUserId } },
+        variables: { input: { entityId: id, entityType: "COMMUNITY", targetUserId: inviteUserId } },
       });
       toast({ title: "Invitation sent" });
       setInviteUserId("");

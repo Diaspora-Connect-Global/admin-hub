@@ -98,11 +98,12 @@ export const APPLICATION_FIELDS = gql`
     opportunityId
     applicantId
     status
-    resumeFileRef {
+    applicationFiles {
       path
       filename
       mimeType
       sizeBytes
+      url
     }
     coverLetter
     customAnswers
@@ -147,23 +148,6 @@ export const GET_APPLICATIONS = gql`
       total
       applications {
         ...ApplicationFields
-      }
-    }
-  }
-`;
-
-/** Get a single application. */
-export const GET_APPLICATION = gql`
-  ${APPLICATION_FIELDS}
-  query GetApplication($id: String!) {
-    getApplication(id: $id) {
-      ...ApplicationFields
-      opportunity {
-        id
-        title
-        status
-        ownerType
-        ownerId
       }
     }
   }
@@ -270,25 +254,6 @@ export const WITHDRAW_APPLICATION = gql`
 `;
 
 // --- Additional Queries for User/Feed functionality ---
-
-/** Current user's submitted applications. */
-export const USER_APPLICATIONS = gql`
-  ${APPLICATION_FIELDS}
-  query UserApplications($limit: Int, $offset: Int, $status: String) {
-    userApplications(limit: $limit, offset: $offset, status: $status) {
-      total
-      applications {
-        ...ApplicationFields
-        opportunity {
-          id
-          title
-          status
-          deadline
-        }
-      }
-    }
-  }
-`;
 
 /** Current user's saved opportunities. */
 export const GET_SAVED_OPPORTUNITIES = gql`

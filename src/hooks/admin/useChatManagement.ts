@@ -2,7 +2,6 @@ import { useQuery, useMutation } from "@apollo/client/react";
 import {
   GET_FLAGGED_CONVERSATIONS,
   GET_CHAT_SETTINGS,
-  FLAG_CONVERSATION,
   REVIEW_CONVERSATION,
   UPDATE_CHAT_SETTING,
   GET_ADMIN_PRIVATE_REPLY_SETTINGS,
@@ -54,13 +53,6 @@ export function useGetFlaggedConversations(options: {
 
 export function useGetChatSettings() {
   return useQuery<{ getChatSettings: ChatSetting[] }>(GET_CHAT_SETTINGS);
-}
-
-export function useFlagConversation() {
-  return useMutation<
-    { flagConversation: { success: boolean; message?: string } },
-    { conversationId: string; reason: string }
-  >(FLAG_CONVERSATION);
 }
 
 export function useReviewConversation() {

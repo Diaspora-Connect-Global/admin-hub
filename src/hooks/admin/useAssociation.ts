@@ -14,7 +14,6 @@ import {
   GET_PENDING_MEMBERSHIP_REQUESTS,
   GET_ASSOCIATION_AVATAR_UPLOAD_URL,
   GET_ASSOCIATION_COVER_UPLOAD_URL,
-  GET_ASSOCIATION_STATS,
   UPDATE_COMMUNITY,
   UPDATE_COMMUNITY_VISIBILITY,
   UPDATE_COMMUNITY_JOIN_POLICY,
@@ -23,11 +22,6 @@ import {
   SOFT_DELETE_COMMUNITY,
   RESTORE_COMMUNITY,
   SEARCH_COMMUNITIES_ADVANCED,
-  COMMUNITY_BAN_USER,
-  COMMUNITY_UNBAN_USER,
-  SUSPEND_MEMBER,
-  UNSUSPEND_MEMBER,
-  TRANSFER_OWNERSHIP,
   GET_MODERATION_LOGS,
   GET_BANNED_USERS_LIST,
   GET_SUSPENDED_USERS_LIST,
@@ -47,6 +41,7 @@ import {
   type UpdateAssociationInput,
   type AssociationMember,
   type MembershipActionInput,
+  type InviteMemberActionInput,
   type ApproveMembershipActionInput,
   type RejectMembershipActionInput,
   type UpdateCommunityInput,
@@ -218,8 +213,8 @@ export function useRemoveMember() {
 
 export function useInviteMember() {
   return useMutation<
-    { inviteMember: MutationSuccessResult },
-    { input: MembershipActionInput }
+    { inviteMember: { inviteId: string; status: string; message?: string | null } },
+    { input: InviteMemberActionInput }
   >(INVITE_MEMBER);
 }
 
@@ -265,13 +260,6 @@ export function useGetAssociationCoverUploadUrl() {
   return useMutation<CoverUploadUrlResult, { associationId: string }>(
     GET_ASSOCIATION_COVER_UPLOAD_URL,
   );
-}
-
-export function useAssociationStats(associationId: string | null) {
-  return useQuery<AssociationStatsResult>(GET_ASSOCIATION_STATS, {
-    variables: { associationId: associationId ?? "" },
-    skip: !associationId,
-  });
 }
 
 // ─── Services (enabled member-facing services) Hooks ─────────────────────────
@@ -378,41 +366,6 @@ export function useSearchCommunitiesAdvanced(variables?: {
 }
 
 // ─── Community Moderation Hooks ───────────────────────────────────────────────
-
-export function useCommunityBanUser() {
-  return useMutation<
-    { banUser: { success: boolean; message: string; bannedAt: string } },
-    { userId: string; entityId: string; entityType: string; reason?: string }
-  >(COMMUNITY_BAN_USER);
-}
-
-export function useCommunityUnbanUser() {
-  return useMutation<
-    { unbanUser: { success: boolean; message: string; unbannedAt: string } },
-    { userId: string; entityId: string; entityType: string }
-  >(COMMUNITY_UNBAN_USER);
-}
-
-export function useSuspendMember() {
-  return useMutation<
-    { suspendMember: { success: boolean; message: string; suspendedAt: string } },
-    { userId: string; entityId: string; entityType: string; reason?: string }
-  >(SUSPEND_MEMBER);
-}
-
-export function useUnsuspendMember() {
-  return useMutation<
-    { unsuspendMember: { success: boolean; message: string; unsuspendedAt: string } },
-    { userId: string; entityId: string; entityType: string }
-  >(UNSUSPEND_MEMBER);
-}
-
-export function useTransferOwnership() {
-  return useMutation<
-    { transferOwnership: { success: boolean; message: string; timestamp: string } },
-    { currentOwnerId: string; newOwnerId: string; entityId: string; entityType: string }
-  >(TRANSFER_OWNERSHIP);
-}
 
 export function useGetModerationLogs(entityId: string | null, entityType: string, limit = 20, offset = 0) {
   return useQuery<{

@@ -57,7 +57,6 @@ import {
   useListCommunityTypes,
   useDeleteCommunityType,
   useListAssociationTypes,
-  useDeleteAssociationType,
 } from "@/hooks/admin/useEntityTypes";
 import {
   useGetPlatformSettings,
@@ -116,7 +115,6 @@ export default function SystemSettings() {
     refetch: refetchAssocTypes,
   } = useListAssociationTypes();
   const [deleteCommTypeMutation] = useDeleteCommunityType();
-  const [deleteAssocTypeMutation] = useDeleteAssociationType();
 
   const communityTypes = commTypesData?.listCommunityTypes ?? [];
   const associationTypes = assocTypesData?.listAssociationTypes ?? [];
@@ -352,25 +350,6 @@ export default function SystemSettings() {
           description: "The community type has been removed.",
         });
         await refetchCommTypes();
-      }
-    } catch (error) {
-      toast({
-        title: "Error",
-        description: friendlyErrorMessage(error),
-        variant: "destructive",
-      });
-    }
-  };
-
-  const handleDeleteAssociationType = async (id: string) => {
-    try {
-      const result = await deleteAssocTypeMutation({ variables: { id } });
-      if (result.data?.deleteAssociationType?.success) {
-        toast({
-          title: "Association Type Deleted",
-          description: "The association type has been removed.",
-        });
-        await refetchAssocTypes();
       }
     } catch (error) {
       toast({
@@ -1436,7 +1415,6 @@ export default function SystemSettings() {
                         <TableRow className="border-border">
                           <TableHead>Name</TableHead>
                           <TableHead>Description</TableHead>
-                          <TableHead className="text-right">Actions</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -1445,33 +1423,6 @@ export default function SystemSettings() {
                             <TableCell className="font-medium">{type.name}</TableCell>
                             <TableCell className="text-muted-foreground">
                               {type.description || "—"}
-                            </TableCell>
-                            <TableCell className="text-right">
-                              <DropdownMenu>
-                                <DropdownMenuTrigger asChild>
-                                  <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    className="h-8 w-8"
-                                    aria-label={t("common.actions")}
-                                  >
-                                    <MoreHorizontal className="w-4 h-4" />
-                                  </Button>
-                                </DropdownMenuTrigger>
-                                <DropdownMenuContent
-                                  align="end"
-                                  className="bg-popover border-border"
-                                >
-                                  <DropdownMenuItem
-                                    className="gap-2 text-destructive"
-                                    onClick={() =>
-                                      handleDeleteAssociationType(type.id)
-                                    }
-                                  >
-                                    <Trash2 className="w-4 h-4" /> Delete
-                                  </DropdownMenuItem>
-                                </DropdownMenuContent>
-                              </DropdownMenu>
                             </TableCell>
                           </TableRow>
                         ))}

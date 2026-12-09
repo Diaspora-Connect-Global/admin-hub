@@ -13,9 +13,7 @@ import {
   UPDATE_REPORT_STATUS,
   GET_ADMIN_ROLES,
   GET_MODERATION_ACTIONS,
-  GET_CONTENT_PRIORITIES,
   GET_COMMUNITY_STATS,
-  GET_ASSOCIATION_STATS,
   GET_AUDIT_LOGS,
   ADMIN_LOGIN,
   ASSIGN_ADMIN_ROLE,
@@ -23,9 +21,6 @@ import {
   CREATE_REPORT,
   BAN_USER,
   UNBAN_USER,
-  DELETE_POST,
-  BOOST_CONTENT,
-  UNBOOST_CONTENT,
   GET_COMMUNITY,
   LIST_COMMUNITIES,
   SUSPEND_COMMUNITY,
@@ -36,8 +31,6 @@ import {
   BULK_EXPORT_COMMUNITIES,
   CREATE_COMMUNITY,
   CREATE_ASSOCIATION,
-  REQUEST_MEMBERSHIP,
-  ASSIGN_MEMBER_ROLE,
 } from "@/services/networks/graphql/admin";
 
 export function useGetMyRoles() {
@@ -180,33 +173,12 @@ export function useGetModerationActions(options: {
   });
 }
 
-export function useGetContentPriorities(variables: {
-  priorityLevel?: string | null;
-  scopeType?: string | null;
-  scopeId?: string | null;
-}) {
-  return useQuery(GET_CONTENT_PRIORITIES, {
-    variables: {
-      priorityLevel: variables.priorityLevel ?? undefined,
-      scopeType: variables.scopeType ?? undefined,
-      scopeId: variables.scopeId ?? undefined,
-    },
-  });
-}
-
 /** Live member / pending-request counts; re-read every time it mounts so a stats view never shows a stale count. */
 export function useGetCommunityStats(communityId: string | null) {
   return useQuery<import("@/services/networks/graphql/admin").CommunityStatsData>(GET_COMMUNITY_STATS, {
     variables: { communityId: communityId ?? "" },
     skip: !communityId,
     fetchPolicy: "network-only",
-  });
-}
-
-export function useGetAssociationStats(associationId: string | null) {
-  return useQuery(GET_ASSOCIATION_STATS, {
-    variables: { associationId: associationId ?? "" },
-    skip: !associationId,
   });
 }
 
@@ -283,7 +255,10 @@ export function useAssignAdminRole() {
   return useMutation(ASSIGN_ADMIN_ROLE);
 }
 export function useRevokeAdminRole() {
-  return useMutation(REVOKE_ADMIN_ROLE);
+  return useMutation<
+    { revokeAdminRole: { success: boolean; message?: string | null } },
+    { roleAssignmentId: string; reason?: string }
+  >(REVOKE_ADMIN_ROLE);
 }
 export function useCreateReport() {
   return useMutation(CREATE_REPORT);
@@ -294,16 +269,6 @@ export function useBanUser() {
 export function useUnbanUser() {
   return useMutation(UNBAN_USER);
 }
-export function useDeletePost() {
-  return useMutation(DELETE_POST);
-}
-export function useBoostContent() {
-  return useMutation(BOOST_CONTENT);
-}
-export function useUnboostContent() {
-  return useMutation(UNBOOST_CONTENT);
-}
-
 export function useGetCommunity(id: string | null) {
   return useQuery<import("@/services/networks/graphql/admin").GetCommunityQueryResult>(GET_COMMUNITY, {
     variables: { id: id ?? "" },
@@ -390,20 +355,12 @@ export function useDiscoverAssociations(options: {
   });
 }
 
-export function useRequestMembership() {
-  return useMutation(REQUEST_MEMBERSHIP);
-}
-
 export function useCreateCommunity() {
   return useMutation<import("@/services/networks/graphql/admin").CreateCommunityMutationResult>(CREATE_COMMUNITY);
 }
 export function useCreateAssociation() {
   return useMutation(CREATE_ASSOCIATION);
 }
-export function useAssignMemberRole() {
-  return useMutation(ASSIGN_MEMBER_ROLE);
-}
-
 export function useForgotPassword() {
   return useMutation(gql`
     mutation ForgotPassword($email: String!) {
@@ -498,10 +455,8 @@ export {
 // @deprecated legacy ticket model — replaced by support cases (useSupportCases).
 export {
   useGetSupportTickets,
-  useGetSupportTicket,
   useCreateSupportTicket,
   useUpdateSupportTicket,
-  useReplyToSupportTicket,
   useDeleteSupportTicket,
   useBulkUpdateTicketStatus,
   useBulkAssignTickets,
@@ -543,7 +498,6 @@ export {
 export {
   useGetFlaggedConversations,
   useGetChatSettings,
-  useFlagConversation,
   useReviewConversation,
   useUpdateChatSetting,
   useAdminPrivateReplySettings,
@@ -565,7 +519,6 @@ export {
 
 export {
   useCreateAdmin,
-  useGetAdminById,
   useListAdmins,
   useUpdateAdminStatus,
   useAssignAdminRole as useAssignAdminRoleMutation,
@@ -579,8 +532,6 @@ export {
   type AccountStatusResponse,
   useAdminBanVendor,
   useAdminRemoveContent,
-  useBulkBanUsers,
-  useBulkRemoveContent,
   useBulkUpdateReportStatus,
   useBulkRemoveReportedContent,
   type BulkReportActionResult,
@@ -628,11 +579,6 @@ export {
   useRestoreCommunity,
   useLinkAssociation,
   useSearchCommunitiesAdvanced,
-  useCommunityBanUser,
-  useCommunityUnbanUser,
-  useSuspendMember,
-  useUnsuspendMember,
-  useTransferOwnership,
   useGetModerationLogs,
   useGetBannedUsersList,
   useGetSuspendedUsersList,

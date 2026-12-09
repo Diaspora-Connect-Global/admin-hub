@@ -88,7 +88,7 @@ describe("VendorManagement never shows internal ids", () => {
     expect(panel.textContent).not.toContain(VENDOR_ID);
 
     await userEvent.click(within(panel).getByRole("tab", { name: /orders/i }));
-    expect(await within(panel).findByText(/5,000|5000/)).toBeInTheDocument();
+    expect(await within(panel).findByText(/50\.00/)).toBeInTheDocument();
     expect(panel.textContent).not.toContain(ORDER_ID);
     expect(within(panel).queryByText(/order id/i)).not.toBeInTheDocument();
 

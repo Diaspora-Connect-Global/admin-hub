@@ -49,10 +49,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { friendlyErrorMessage } from "@/lib/graphqlErrors";
+import { formatMinorUnits } from "@/lib/money";
 import {
   useListVendors,
   useGetVendorDashboard,
-  useGetVendorEligibility,
   useListVendorProducts,
   useListVendorOrders,
   useSuspendVendor,
@@ -78,7 +78,6 @@ import {
   ChevronRight,
   ShieldCheck,
   ShieldX,
-  ShieldAlert,
 } from "lucide-react";
 import type { Vendor, VendorStatus } from "@/types/vendor";
 
@@ -129,10 +128,6 @@ export default function VendorManagement() {
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   const { data: dashboardData } = useGetVendorDashboard(
-    selectedVendor?.id || null,
-    !selectedVendor
-  );
-  const { data: eligibilityData } = useGetVendorEligibility(
     selectedVendor?.id || null,
     !selectedVendor
   );
@@ -204,12 +199,13 @@ export default function VendorManagement() {
   const handleSuspendVendor = async () => {
     if (!selectedVendor || !suspendReason) return;
     try {
-      await suspendVendor({
+      const result = await suspendVendor({
         variables: {
           vendorId: selectedVendor.id,
           reason: suspendReason,
         },
       });
+      if (result?.data?.suspendVendor === false) throw new Error("suspend refused");
       toast({
         title: "Success",
         description: "Vendor suspended successfully.",
@@ -230,11 +226,12 @@ export default function VendorManagement() {
   const handleReinstateVendor = async () => {
     if (!selectedVendor) return;
     try {
-      await reinstateVendor({
+      const result = await reinstateVendor({
         variables: {
           vendorId: selectedVendor.id,
         },
       });
+      if (result?.data?.reinstateVendor === false) throw new Error("reinstate refused");
       toast({
         title: "Success",
         description: "Vendor reinstated successfully.",
@@ -280,7 +277,8 @@ export default function VendorManagement() {
   const handleVerifyVendor = async () => {
     if (!selectedVendor) return;
     try {
-      await verifyVendor({ variables: { vendorId: selectedVendor.id } });
+      const result = await verifyVendor({ variables: { vendorId: selectedVendor.id } });
+      if (result?.data?.verifyVendor === false) throw new Error("verify refused");
       toast({ title: "Success", description: "Vendor verified successfully." });
     } catch {
       toast({ title: "Error", description: "Failed to verify vendor.", variant: "destructive" });
@@ -309,8 +307,6 @@ export default function VendorManagement() {
   const showKycActions =
     selectedVendor &&
     (KYC_ACTION_STATUSES as readonly string[]).includes(selectedVendor.status as string);
-
-  const kycVerified = eligibilityData?.getVendorEligibility?.isKycVerified;
 
   if (vendorsError) {
     return (
@@ -582,17 +578,6 @@ export default function VendorManagement() {
                   <SheetTitle className="flex items-center gap-3 flex-wrap">
                     {selectedVendor.displayName}
                     {getStatusBadge(selectedVendor.status)}
-                    {/* KYC Badge */}
-                    {kycVerified === true && (
-                      <StatusBadge variant="active">
-                        <ShieldCheck className="mr-1 h-3 w-3" /> KYC Verified
-                      </StatusBadge>
-                    )}
-                    {kycVerified === false && (
-                      <StatusBadge variant="pending">
-                        <ShieldAlert className="mr-1 h-3 w-3" /> KYC Pending
-                      </StatusBadge>
-                    )}
                   </SheetTitle>
                   <div className="text-sm text-muted-foreground space-y-1 mt-4">
                     <p>Type: {selectedVendor.type}</p>
@@ -718,11 +703,14 @@ export default function VendorManagement() {
                               <span className="text-muted-foreground">
                                 Total Earnings:
                               </span>
-                              <span>
-                                $
-                                {(
-                                  dashboardData.getVendorDashboard.totalEarnings || 0
-                                ).toLocaleString()}
+                              <span className="text-right">
+                                {dashboardData.getVendorDashboard.earningsByCurrency?.length
+                                  ? dashboardData.getVendorDashboard.earningsByCurrency.map((e) => (
+                                      <span key={e.currency} className="block">
+                                        {formatMinorUnits(e.amountMinor, e.currency)}
+                                      </span>
+                                    ))
+                                  : "—"}
                               </span>
                             </div>
                             <div className="flex justify-between">
@@ -761,7 +749,7 @@ export default function VendorManagement() {
                             {productsData.listVendorProducts.items.map((product) => (
                               <TableRow key={product.id}>
                                 <TableCell className="font-medium">
-                                  {product.title || product.name}
+                                  {product.title}
                                 </TableCell>
                                 <TableCell>
                                   {getStatusBadge(product.status ?? undefined)}
@@ -804,8 +792,7 @@ export default function VendorManagement() {
                                   {getStatusBadge(order.status ?? undefined)}
                                 </TableCell>
                                 <TableCell>
-                                  {order.currency}{" "}
-                                  {order.totalAmount?.toLocaleString()}
+                                  {formatMinorUnits(order.totalAmount, order.currency)}
                                 </TableCell>
                                 <TableCell className="text-sm">
                                   {order.createdAt

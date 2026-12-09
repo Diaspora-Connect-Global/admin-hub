@@ -239,7 +239,8 @@ export default function SystemHealth() {
   const handleAcknowledgeAlert = async () => {
     if (!selectedAlert || !acknowledgeNote.trim()) return;
     try {
-      await acknowledgeAlert({ variables: { id: selectedAlert.id, note: acknowledgeNote } });
+      const result = await acknowledgeAlert({ variables: { alertId: selectedAlert.id, note: acknowledgeNote } });
+      if (!result.data?.acknowledgeAlert?.success) throw new Error("acknowledge refused");
       toast({ title: "Alert Acknowledged", description: "The alert has been acknowledged." });
       refetchAlerts();
     } catch {
