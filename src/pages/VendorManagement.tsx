@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useUserLabels } from "@/hooks/useUserLabels";
 import { AdminLayout } from "@/components/layout/AdminLayout";
+import { SectionTabs } from "@/components/layout/SectionTabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -324,6 +325,7 @@ export default function VendorManagement() {
   return (
     <AdminLayout>
       <div className="space-y-6">
+        <SectionTabs section="vendors" labelKey="nav.vendors" />
         {/* Header */}
         <div>
           <h1 className="text-3xl font-bold tracking-tight">{t("vendors.title")}</h1>

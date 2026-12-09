@@ -35,6 +35,8 @@ const CommunityApplicationDetail = lazyRoute(() => import("./pages/CommunityAppl
 const Associations = lazyRoute(() => import("./pages/Associations"));
 const AssociationDetail = lazyRoute(() => import("./pages/AssociationDetail"));
 const VendorManagement = lazyRoute(() => import("./pages/VendorManagement"));
+const VendorVerificationQueue = lazyRoute(() => import("./pages/VendorVerificationQueue"));
+const VendorOfferingChanges = lazyRoute(() => import("./pages/VendorOfferingChanges"));
 const SupportTicketing = lazyRoute(() => import("./pages/SupportTicketing"));
 const CaseTypeConfig = lazyRoute(() => import("./pages/CaseTypeConfig"));
 const SystemHealth = lazyRoute(() => import("./pages/SystemHealth"));
@@ -130,6 +132,8 @@ const App = () => (
                   <Route path="/circles/:id" element={<CircleDetail />} />
                   <Route path="/tasks" element={<Tasks />} />
                   <Route path="/vendors" element={<VendorManagement />} />
+                  <Route path="/vendors/verification" element={<VendorVerificationQueue />} />
+                  <Route path="/vendors/offering-changes" element={<VendorOfferingChanges />} />
                   <Route path="/roles" element={<RolesPermissions />} />
                   <Route path="/health" element={<SystemHealth />} />
                 </Route>

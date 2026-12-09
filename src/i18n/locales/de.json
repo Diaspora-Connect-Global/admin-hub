@@ -122,6 +122,11 @@
     "support": {
       "cases": "Fälle",
       "caseTypes": "Falltypen"
+    },
+    "vendors": {
+      "vendors": "Anbieter",
+      "verification": "Dokumentenprüfung",
+      "offeringChanges": "Angebotsänderungen"
     }
   },
   "dashboard": {
@@ -2278,6 +2283,143 @@
       "alsoInTitle": "Auch aufgeführt unter: {{sectors}}",
       "alsoInBadge_one": "+{{count}} Bereich",
       "alsoInBadge_other": "+{{count}} Bereiche"
+    }
+  },
+  "vendorReview": {
+    "cancel": "Abbrechen",
+    "approve": "Genehmigen",
+    "required": "Erforderlich",
+    "optional": "Optional",
+    "loadMore": "Mehr laden",
+    "offering": {
+      "PRODUCTS": "Produkte",
+      "SERVICES": "Dienstleistungen",
+      "BOTH": "Produkte und Dienstleistungen"
+    },
+    "legalType": {
+      "INDIVIDUAL": "Einzelperson",
+      "BUSINESS": "Unternehmen",
+      "COMMUNITY": "Community",
+      "ASSOCIATION": "Verein"
+    },
+    "status": {
+      "NOT_STARTED": "Nicht begonnen",
+      "IN_PROGRESS": "In Bearbeitung",
+      "IN_REVIEW": "Wartet auf Prüfung",
+      "ACTION_NEEDED": "Handlung erforderlich",
+      "VERIFIED": "Verifiziert"
+    },
+    "docType": {
+      "GOVERNMENT_ID": "Amtlicher Ausweis",
+      "PROOF_OF_ADDRESS": "Adressnachweis",
+      "BUSINESS_REGISTRATION": "Handelsregistereintrag",
+      "TAX_ID": "Steuernummer"
+    },
+    "docTypeShort": {
+      "GOVERNMENT_ID": "Ausweis",
+      "PROOF_OF_ADDRESS": "Adresse",
+      "BUSINESS_REGISTRATION": "Firma",
+      "TAX_ID": "Steuer"
+    },
+    "docStatus": {
+      "NOT_SUBMITTED": "Nicht eingereicht",
+      "IN_REVIEW": "In Prüfung",
+      "APPROVED": "Genehmigt",
+      "REJECTED": "Abgelehnt"
+    },
+    "checks": {
+      "none": "Noch keine Prüfungen bestanden",
+      "ID_VERIFIED": "Ausweis verifiziert",
+      "ADDRESS_VERIFIED": "Adresse verifiziert",
+      "REGISTERED_BUSINESS": "Eingetragenes Unternehmen"
+    },
+    "queue": {
+      "title": "Prüfung der Anbieterdokumente",
+      "subtitle": "Prüfen Sie die Verifizierungsdokumente der Anbieter. Sie sind privat: Öffnen Sie sie nur zur Prüfung.",
+      "filter": "Nach Status filtern",
+      "filters": {
+        "IN_REVIEW": "Wartet auf Prüfung",
+        "ACTION_NEEDED": "Handlung erforderlich",
+        "IN_PROGRESS": "In Bearbeitung",
+        "VERIFIED": "Verifiziert",
+        "NOT_STARTED": "Nicht begonnen"
+      },
+      "loading": "Wird geladen…",
+      "empty": "Keine Anbieter in dieser Liste.",
+      "lastSubmitted": "Zuletzt eingereicht {{when}}",
+      "documents": "Dokumente",
+      "review": "Prüfen"
+    },
+    "detail": {
+      "title": "Anbieterdokumente",
+      "loading": "Dokumente werden geladen…"
+    },
+    "doc": {
+      "notSubmitted": "Noch nichts eingereicht.",
+      "file": "Datei",
+      "uploaded": "Hochgeladen",
+      "reviewed": "Geprüft",
+      "submission": "Einreichung",
+      "attempt_one": "1. Einreichung",
+      "attempt_other": "Einreichung Nr. {{count}}",
+      "rejectionReason": "Ablehnungsgrund",
+      "open": "Dokument öffnen"
+    },
+    "reject": {
+      "button": "Ablehnen",
+      "title": "Ablehnen: {{document}}",
+      "description": "Der Anbieter sieht diesen Grund und kann das Dokument erneut hochladen.",
+      "quickPicks": "Schnellgründe",
+      "quick": {
+        "blurry": "Bild ist unscharf oder abgeschnitten",
+        "expired": "Dokument ist abgelaufen",
+        "nameMismatch": "Name stimmt nicht mit dem Konto überein",
+        "wrongType": "Falsche Dokumentart"
+      },
+      "reasonLabel": "Grund",
+      "hint": "{{min}} bis {{max}} Zeichen ({{count}} bisher).",
+      "submit": "Dokument ablehnen"
+    },
+    "toast": {
+      "approved": "{{document}} genehmigt.",
+      "rejected": "{{document}} abgelehnt."
+    },
+    "errors": {
+      "actionFailed": "Das hat nicht geklappt",
+      "generic": "Etwas ist schiefgelaufen. Bitte erneut versuchen.",
+      "noLink": "Der Dokumentlink konnte nicht geladen werden."
+    },
+    "changes": {
+      "title": "Anfragen zur Angebotsänderung",
+      "subtitle": "Anbieter bitten darum, ihr Angebot zu ändern. Bei Genehmigung werden aktive Einträge einer nicht mehr angebotenen Art depubliziert (behalten, nicht gelöscht).",
+      "filters": {
+        "PENDING": "Offen",
+        "APPROVED": "Genehmigt",
+        "REJECTED": "Abgelehnt",
+        "CANCELLED": "Zurückgezogen"
+      },
+      "status": {
+        "PENDING": "Offen",
+        "APPROVED": "Genehmigt",
+        "REJECTED": "Abgelehnt",
+        "CANCELLED": "Zurückgezogen"
+      },
+      "empty": "Keine Anfragen in dieser Liste.",
+      "requestedOn": "Angefragt {{when}}",
+      "reason": "Grund",
+      "noReason": "Kein Grund angegeben",
+      "unpublish_one": "{{count}} aktiver Eintrag wird depubliziert",
+      "unpublish_other": "{{count}} aktive Einträge werden depubliziert",
+      "decisionNote": "Entscheidungsnotiz",
+      "noNote": "Keine Notiz",
+      "decidedOn": "Entschieden {{when}}",
+      "approveTitle": "Diese Änderung genehmigen",
+      "rejectTitle": "Diese Änderung ablehnen",
+      "noteLabel": "Notiz für den Anbieter (optional)",
+      "toast": {
+        "approved": "Änderung genehmigt.",
+        "rejected": "Änderung abgelehnt."
+      }
     }
   }
 }
