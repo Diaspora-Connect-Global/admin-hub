@@ -5,6 +5,7 @@ import {
   DELETE_COMMUNITY_TYPE,
   CREATE_ASSOCIATION_TYPE,
   LIST_ASSOCIATION_TYPES,
+  DELETE_ASSOCIATION_TYPE,
   type CommunityType,
   type CreateCommunityTypeInput,
   type AssociationType,
@@ -40,4 +41,11 @@ export function useListAssociationTypes() {
   return useQuery<{ listAssociationTypes: AssociationType[] }>(
     LIST_ASSOCIATION_TYPES
   );
+}
+
+export function useDeleteAssociationType() {
+  return useMutation<
+    { deleteAssociationType: { success: boolean; message: string } },
+    { id: string }
+  >(DELETE_ASSOCIATION_TYPE);
 }
