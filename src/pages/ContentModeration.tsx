@@ -6,7 +6,9 @@ import {
   useGetReports,
   useUpdateReportStatus,
   useAdminRemoveContent,
-  useBulkRemoveContent,
+  useBulkUpdateReportStatus,
+  useBulkRemoveReportedContent,
+  type BulkReportActionResult,
 } from "@/hooks/admin";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { SectionTabs } from "@/components/layout/SectionTabs";
@@ -57,9 +59,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
 import { friendlyErrorMessage, throwIfGraphQLErrors } from "@/lib/graphqlErrors";
+import { downloadTextFile } from "@/lib/download";
+import { buildModerationCsv, moderationExportFilename } from "@/lib/moderationExport";
 import {
   Search,
-  CheckSquare,
   Eye,
   Check,
   X,
@@ -99,6 +102,19 @@ interface ReportItem {
  */
 const REPORT_STATUSES = ["OPEN", "UNDER_REVIEW", "RESOLVED", "DISMISSED"] as const;
 const REPORT_KINDS = ["POST", "COMMENT", "USER", "COMMUNITY", "ASSOCIATION"] as const;
+/** Only these kinds are a post or comment that can actually be taken down. */
+const REMOVABLE_KINDS = new Set<string>(["POST", "COMMENT"]);
+/** The gateway accepts 1..100 ids per bulk call. */
+const BULK_MAX_IDS = 100;
+const UUID_IN_TEXT = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
+type BulkMode = "resolve" | "dismiss" | "remove";
+
+/** Server text shown to a person: never text that carries an id. */
+function safeText(text?: string | null): string {
+  const value = (text ?? "").trim();
+  return value && !UUID_IN_TEXT.test(value) ? value : "";
+}
+
 /** A case is still open (an admin can resolve or dismiss it) in these states. */
 const OPEN_REPORT_STATUSES = new Set<string>(["OPEN", "UNDER_REVIEW"]);
 
@@ -127,15 +143,13 @@ export default function ContentModeration() {
   const [isApproveModalOpen, setIsApproveModalOpen] = useState(false);
   const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
   const [isFlagModalOpen, setIsFlagModalOpen] = useState(false);
-  const [isBulkModalOpen, setIsBulkModalOpen] = useState(false);
+  const [bulkMode, setBulkMode] = useState<BulkMode | null>(null);
 
   // Form states
   const [approveNote, setApproveNote] = useState("");
   const [rejectReason, setRejectReason] = useState("");
   const [flagReason, setFlagReason] = useState("");
-  const [flagSeverity, setFlagSeverity] = useState("Medium");
-  const [bulkAction, setBulkAction] = useState("Approve");
-  const [bulkNote, setBulkNote] = useState("");
+  const [bulkText, setBulkText] = useState("");
 
   // The filter values ARE the GraphQL enum values ("all" = no filter).
   const gqlStatus = statusFilter === "all" ? undefined : statusFilter;
@@ -149,7 +163,10 @@ export default function ContentModeration() {
   });
 
   const [updateReportStatus, { loading: updatingReport }] = useUpdateReportStatus();
-  const [adminRemoveContent] = useAdminRemoveContent();
+  const [adminRemoveContent, { loading: removingContent }] = useAdminRemoveContent();
+  const [bulkUpdateReportStatus, { loading: bulkUpdating }] = useBulkUpdateReportStatus();
+  const [bulkRemoveReportedContent, { loading: bulkRemoving }] = useBulkRemoveReportedContent();
+  const bulkBusy = bulkUpdating || bulkRemoving;
 
   const reports: ReportItem[] = useMemo(() => {
     const raw = reportsData?.getReports?.items ?? [];
@@ -258,27 +275,147 @@ export default function ContentModeration() {
     setRejectReason("");
   };
 
+  /**
+   * Take down the reported post/comment. When the row's report is still open the
+   * gateway also closes it as resolved (`reportId`). Success is only what the
+   * backend says; a refusal keeps the dialog open with the reason intact.
+   */
   const handleRemoveContent = async (item: ReportItem) => {
     try {
-      await adminRemoveContent({ variables: { contentType: item.targetType, contentId: item.targetId, reason: flagReason || "Admin removal" } });
-      toast({ title: "Success", description: "Content removed." });
+      const result = await adminRemoveContent({
+        variables: {
+          contentType: item.targetType,
+          contentId: item.targetId,
+          reason: flagReason.trim(),
+          ...(OPEN_REPORT_STATUSES.has(item.status) ? { reportId: item.id } : {}),
+        },
+      });
+      throwIfGraphQLErrors(result, "adminRemoveContent");
+      const reply = result?.data?.adminRemoveContent;
+      if (!reply?.success) {
+        toast({
+          title: t("content.queue.bulk.errorTitle"),
+          description: safeText(reply?.error) || t("content.queue.remove.failed"),
+          variant: "destructive",
+        });
+        return;
+      }
+      toast({ title: t("common.success"), description: t("content.queue.remove.done") });
       refetchReports();
+      setIsFlagModalOpen(false);
+      setFlagReason("");
     } catch (e) {
-      toast({ title: "Error", description: friendlyErrorMessage(e), variant: "destructive" });
+      toast({ title: t("content.queue.bulk.errorTitle"), description: friendlyErrorMessage(e), variant: "destructive" });
     }
-    setIsFlagModalOpen(false);
-    setFlagReason("");
   };
 
   const handleFlag = () => {
     if (selectedItem) handleRemoveContent(selectedItem);
   };
 
-  const handleBulkAction = () => {
-    toast({ title: "Success", description: `Bulk ${bulkAction.toLowerCase()} completed for ${selectedContent.length} items.` });
-    setIsBulkModalOpen(false);
-    setBulkNote("");
-    setSelectedContent([]);
+  // ── Bulk actions ────────────────────────────────────────────────────────
+  const selectedReports = reports.filter((r) => selectedContent.includes(r.id));
+  const eligibleFor = (mode: BulkMode | null): ReportItem[] => {
+    if (!mode) return [];
+    const open = selectedReports.filter((r) => OPEN_REPORT_STATUSES.has(r.status));
+    const list = mode === "remove" ? open.filter((r) => REMOVABLE_KINDS.has(r.targetType)) : open;
+    return list.slice(0, BULK_MAX_IDS);
+  };
+  const eligibleReports = eligibleFor(bulkMode);
+  const reasonRequired = bulkMode === "dismiss" || bulkMode === "remove";
+
+  const openBulk = (mode: BulkMode) => {
+    setBulkText("");
+    setBulkMode(mode);
+  };
+
+  const closeBulk = () => {
+    if (bulkBusy) return;
+    setBulkMode(null);
+    setBulkText("");
+  };
+
+  /** Client-side only: builds the file from rows already on screen, no request. */
+  const handleBulkExport = () => {
+    if (selectedReports.length === 0) return;
+    const csv = buildModerationCsv(
+      selectedReports.map((r) => ({
+        type: targetTypeToLabel(r.targetType),
+        status: reportStatusToDisplay(r.status),
+        reason: r.reason,
+        description: r.description,
+        reportedBy: personOf(r.reporterId),
+        target: targetOf(r),
+        reportedAt: new Date(r.createdAt).toLocaleString(),
+      })),
+      {
+        type: t("content.queue.export.type"),
+        status: t("content.queue.export.status"),
+        reason: t("content.queue.export.reason"),
+        description: t("content.queue.export.description"),
+        reportedBy: t("content.queue.export.reportedBy"),
+        target: t("content.queue.export.target"),
+        reportedAt: t("content.queue.export.reportedAt"),
+      },
+    );
+    downloadTextFile(moderationExportFilename(), csv, "text/csv;charset=utf-8");
+  };
+
+  const handleBulkConfirm = async () => {
+    if (!bulkMode || eligibleReports.length === 0) return;
+    const text = bulkText.trim();
+    if (reasonRequired && !text) return;
+    const reportIds = eligibleReports.map((r) => r.id);
+    try {
+      let outcome: BulkReportActionResult | undefined;
+      if (bulkMode === "remove") {
+        const result = await bulkRemoveReportedContent({ variables: { input: { reportIds, reason: text } } });
+        throwIfGraphQLErrors(result, "bulkRemoveReportedContent");
+        outcome = result?.data?.bulkRemoveReportedContent;
+      } else {
+        const result = await bulkUpdateReportStatus({
+          variables: {
+            input: {
+              reportIds,
+              newStatus: bulkMode === "resolve" ? "RESOLVED" : "DISMISSED",
+              notes: text || undefined,
+            },
+          },
+        });
+        throwIfGraphQLErrors(result, "bulkUpdateReportStatus");
+        outcome = result?.data?.bulkUpdateReportStatus;
+      }
+      if (!outcome) throw new Error(t("content.queue.bulk.failedGeneric"));
+
+      const failedIds = new Set(outcome.failures.map((f) => f.reportId));
+      const firstMessage = safeText(outcome.failures[0]?.message) || t("content.queue.bulk.failedGeneric");
+      if (outcome.succeeded > 0) {
+        // Succeeded rows leave the selection; refused ones stay selected for a retry.
+        setSelectedContent((prev) => prev.filter((id) => !reportIds.includes(id) || failedIds.has(id)));
+        refetchReports();
+      }
+      if (outcome.failed === 0) {
+        toast({ title: t("common.success"), description: t("content.queue.bulk.allDone", { count: outcome.succeeded }) });
+      } else if (outcome.succeeded > 0) {
+        toast({
+          title: t("content.queue.bulk.errorTitle"),
+          description: t("content.queue.bulk.partial", { done: outcome.succeeded, failed: outcome.failed, message: firstMessage }),
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: t("content.queue.bulk.errorTitle"),
+          description: t("content.queue.bulk.noneDone", { message: firstMessage }),
+          variant: "destructive",
+        });
+      }
+      if (outcome.succeeded > 0) {
+        setBulkMode(null);
+        setBulkText("");
+      }
+    } catch (e) {
+      toast({ title: t("content.queue.bulk.errorTitle"), description: friendlyErrorMessage(e), variant: "destructive" });
+    }
   };
 
   return (
@@ -311,26 +448,24 @@ export default function ContentModeration() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" disabled={selectedContent.length === 0}>
-                  Bulk Actions <ChevronDown className="ml-2 h-4 w-4" />
+                  {t("content.queue.bulk.menu")} <ChevronDown className="ml-2 h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-popover">
-                <DropdownMenuItem onClick={() => { setBulkAction("Approve"); setIsBulkModalOpen(true); }}>
-                  Bulk Approve
+                <DropdownMenuItem onClick={() => openBulk("resolve")}>
+                  <Check className="mr-2 h-4 w-4" /> {t("content.queue.bulk.menuResolve")}
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => { setBulkAction("Reject"); setIsBulkModalOpen(true); }}>
-                  Bulk Reject
+                <DropdownMenuItem onClick={() => openBulk("dismiss")}>
+                  <X className="mr-2 h-4 w-4" /> {t("content.queue.bulk.menuDismiss")}
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => { setBulkAction("Flag"); setIsBulkModalOpen(true); }}>
-                  Bulk Flag
+                <DropdownMenuItem onClick={() => openBulk("remove")}>
+                  <Flag className="mr-2 h-4 w-4" /> {t("content.queue.bulk.menuRemove")}
                 </DropdownMenuItem>
-                <DropdownMenuItem>Bulk Export</DropdownMenuItem>
+                <DropdownMenuItem onClick={handleBulkExport}>
+                  <Download className="mr-2 h-4 w-4" /> {t("content.queue.bulk.menuExport")}
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button onClick={() => setIsBulkModalOpen(true)} disabled={selectedContent.length === 0}>
-              <CheckSquare className="mr-2 h-4 w-4" />
-              Bulk Approve/Reject
-            </Button>
           </div>
         </div>
 
@@ -445,9 +580,11 @@ export default function ContentModeration() {
                           </Button>
                         </>
                       )}
-                      <Button variant="ghost" size="icon" aria-label="Remove content" onClick={() => { setSelectedItem(item); setIsFlagModalOpen(true); }}>
-                        <Flag className="h-4 w-4 text-warning" />
-                      </Button>
+                      {REMOVABLE_KINDS.has(item.targetType) && (
+                        <Button variant="ghost" size="icon" aria-label={t("content.queue.remove.title")} onClick={() => { setSelectedItem(item); setIsFlagModalOpen(true); }}>
+                          <Flag className="h-4 w-4 text-warning" />
+                        </Button>
+                      )}
                     </div>
                   </TableCell>
                 </TableRow>
@@ -486,9 +623,11 @@ export default function ContentModeration() {
                       </Button>
                     </>
                   )}
-                  <Button variant="outline" size="sm" onClick={() => { setIsDetailOpen(false); setIsFlagModalOpen(true); }}>
-                    <Flag className="mr-2 h-4 w-4" /> Remove Content
-                  </Button>
+                  {REMOVABLE_KINDS.has(selectedItem.targetType) && (
+                    <Button variant="outline" size="sm" onClick={() => { setIsDetailOpen(false); setIsFlagModalOpen(true); }}>
+                      <Flag className="mr-2 h-4 w-4" /> {t("content.queue.remove.title")}
+                    </Button>
+                  )}
                 </div>
 
                 <Tabs defaultValue="overview" className="mt-6">
@@ -596,85 +735,75 @@ export default function ContentModeration() {
           </DialogContent>
         </Dialog>
 
-        {/* Flag Modal */}
-        <Dialog open={isFlagModalOpen} onOpenChange={setIsFlagModalOpen}>
+        {/* Remove content (one report) */}
+        <Dialog open={isFlagModalOpen} onOpenChange={(open) => { if (!removingContent) setIsFlagModalOpen(open); }}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Remove Content</DialogTitle>
-              <DialogDescription>
-                Remove the reported content from the platform. This action cannot be undone.
-              </DialogDescription>
+              <DialogTitle>{t("content.queue.remove.title")}</DialogTitle>
+              <DialogDescription>{t("content.queue.remove.description")}</DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label>Reason for Flagging *</Label>
+                <Label htmlFor="remove-reason">{t("content.queue.remove.reasonLabel")}</Label>
                 <Textarea
+                  id="remove-reason"
                   value={flagReason}
+                  maxLength={2000}
                   onChange={(e) => setFlagReason(e.target.value)}
-                  placeholder="Enter reason for flagging..."
+                  placeholder={t("content.queue.remove.reasonPlaceholder")}
                   required
                 />
               </div>
-              <div className="space-y-2">
-                <Label>Severity</Label>
-                <Select value={flagSeverity} onValueChange={setFlagSeverity}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent className="bg-popover">
-                    <SelectItem value="Low">Low</SelectItem>
-                    <SelectItem value="Medium">Medium</SelectItem>
-                    <SelectItem value="High">High</SelectItem>
-                    <SelectItem value="Critical">Critical</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setIsFlagModalOpen(false)}>Cancel</Button>
-              <Button variant="destructive" onClick={handleFlag} disabled={!flagReason.trim()}>Remove</Button>
+              <Button variant="outline" onClick={() => setIsFlagModalOpen(false)} disabled={removingContent}>{t("common.cancel")}</Button>
+              <Button variant="destructive" onClick={handleFlag} disabled={removingContent || !flagReason.trim()} aria-busy={removingContent}>
+                {removingContent ? t("content.queue.bulk.working") : t("content.queue.remove.confirm")}
+              </Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>
 
-        {/* Bulk Moderation Modal */}
-        <Dialog open={isBulkModalOpen} onOpenChange={setIsBulkModalOpen}>
+        {/* Bulk actions on the selected reports */}
+        <Dialog open={bulkMode !== null} onOpenChange={(open) => { if (!open) closeBulk(); }}>
           <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Bulk Approve/Reject Content</DialogTitle>
-              <DialogDescription>
-                Apply action to {selectedContent.length} selected items.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label>Action *</Label>
-                <Select value={bulkAction} onValueChange={setBulkAction}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
-                  <SelectContent className="bg-popover">
-                    <SelectItem value="Approve">Approve</SelectItem>
-                    <SelectItem value="Reject">Reject</SelectItem>
-                    <SelectItem value="Flag">Flag</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label>Reason / Note {bulkAction !== "Approve" && "*"}</Label>
-                <Textarea
-                  value={bulkNote}
-                  onChange={(e) => setBulkNote(e.target.value)}
-                  placeholder={bulkAction === "Approve" ? "Optional note..." : "Required reason..."}
-                />
-              </div>
-            </div>
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setIsBulkModalOpen(false)}>Cancel</Button>
-              <Button
-                onClick={handleBulkAction}
-                disabled={bulkAction !== "Approve" && !bulkNote.trim()}
-                variant={bulkAction === "Reject" ? "destructive" : "default"}
-              >
-                Execute Bulk Action
-              </Button>
-            </DialogFooter>
+            {bulkMode && (
+              <>
+                <DialogHeader>
+                  <DialogTitle>{t(`content.queue.bulk.${bulkMode}Title`)}</DialogTitle>
+                  <DialogDescription>{t(`content.queue.bulk.${bulkMode}Description`)}</DialogDescription>
+                </DialogHeader>
+                <div className="space-y-4">
+                  <p className="text-sm" role="status">
+                    {t(`content.queue.bulk.${bulkMode}Eligible`, { count: eligibleReports.length, total: selectedContent.length })}
+                  </p>
+                  <div className="space-y-2">
+                    <Label htmlFor="bulk-text">
+                      {t(reasonRequired ? "content.queue.bulk.reasonLabel" : "content.queue.noteLabel")}
+                    </Label>
+                    <Textarea
+                      id="bulk-text"
+                      value={bulkText}
+                      maxLength={2000}
+                      onChange={(e) => setBulkText(e.target.value)}
+                      placeholder={t(reasonRequired ? "content.queue.dismissReasonPlaceholder" : "content.queue.notePlaceholder")}
+                      required={reasonRequired}
+                    />
+                  </div>
+                </div>
+                <DialogFooter>
+                  <Button variant="outline" onClick={closeBulk} disabled={bulkBusy}>{t("common.cancel")}</Button>
+                  <Button
+                    variant={bulkMode === "resolve" ? "default" : "destructive"}
+                    onClick={handleBulkConfirm}
+                    aria-busy={bulkBusy}
+                    disabled={bulkBusy || eligibleReports.length === 0 || (reasonRequired && !bulkText.trim())}
+                  >
+                    {bulkBusy ? t("content.queue.bulk.working") : t(`content.queue.bulk.${bulkMode}Confirm`)}
+                  </Button>
+                </DialogFooter>
+              </>
+            )}
           </DialogContent>
         </Dialog>
       </div>

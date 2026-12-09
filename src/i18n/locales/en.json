@@ -1173,7 +1173,51 @@
       "dismissReasonPlaceholder": "Enter the reason...",
       "resolved": "Report resolved.",
       "dismissed": "Report dismissed.",
-      "updateFailed": "The report could not be updated."
+      "updateFailed": "The report could not be updated.",
+      "bulk": {
+        "menu": "Bulk actions",
+        "menuResolve": "Resolve selected",
+        "menuDismiss": "Dismiss selected",
+        "menuRemove": "Remove reported content",
+        "menuExport": "Export selected (CSV)",
+        "resolveTitle": "Resolve selected reports",
+        "resolveDescription": "Confirm that action was taken on the selected reports.",
+        "resolveEligible": "{{count}} of {{total}} selected can be resolved.",
+        "resolveConfirm": "Resolve",
+        "dismissTitle": "Dismiss selected reports",
+        "dismissDescription": "Close the selected reports without taking action.",
+        "dismissEligible": "{{count}} of {{total}} selected can be dismissed.",
+        "dismissConfirm": "Dismiss",
+        "removeTitle": "Remove reported content",
+        "removeDescription": "Remove the reported posts and comments from the platform and close their reports as resolved. This cannot be undone.",
+        "removeEligible": "{{count}} of {{total}} selected can be removed (open reports about a post or comment).",
+        "removeConfirm": "Remove content",
+        "reasonLabel": "Reason *",
+        "working": "Working...",
+        "errorTitle": "Error",
+        "allDone": "{{count}} reports updated.",
+        "partial": "{{done}} done, {{failed}} could not be changed. {{message}}",
+        "noneDone": "No reports could be changed. {{message}}",
+        "failedGeneric": "The action could not be completed."
+      },
+      "remove": {
+        "title": "Remove content",
+        "description": "Remove the reported content from the platform. This action cannot be undone.",
+        "reasonLabel": "Reason for removal *",
+        "reasonPlaceholder": "Enter the reason...",
+        "confirm": "Remove",
+        "done": "Content removed.",
+        "failed": "The content could not be removed."
+      },
+      "export": {
+        "type": "Type",
+        "status": "Status",
+        "reason": "Reason",
+        "description": "Description",
+        "reportedBy": "Reported by",
+        "target": "Target",
+        "reportedAt": "Reported at"
+      }
     }
   },
   "chat": {

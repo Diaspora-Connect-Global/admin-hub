@@ -13,11 +13,19 @@ const REPORTER_ID = "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d";
 const mocks = vi.hoisted(() => ({
   toast: vi.fn(),
   updateReportStatus: vi.fn(),
+  bulkUpdate: vi.fn(),
+  bulkRemove: vi.fn(),
+  removeContent: vi.fn(),
+  download: vi.fn(),
   refetch: vi.fn(),
   getReportsArgs: [] as Array<Record<string, unknown>>,
   items: [] as Array<Record<string, unknown>>,
 }));
 
+vi.mock("@/lib/download", async (orig) => ({
+  ...(await orig<typeof import("@/lib/download")>()),
+  downloadTextFile: mocks.download,
+}));
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: mocks.toast }), toast: mocks.toast }));
 vi.mock("@/components/layout/AdminLayout", () => ({
   AdminLayout: ({ children }: { children: ReactNode }) => <div>{children}</div>,
@@ -48,8 +56,9 @@ vi.mock("@/hooks/admin", () => ({
     };
   },
   useUpdateReportStatus: () => [mocks.updateReportStatus, { loading: false }],
-  useAdminRemoveContent: () => [vi.fn(), { loading: false }],
-  useBulkRemoveContent: () => [vi.fn(), { loading: false }],
+  useAdminRemoveContent: () => [mocks.removeContent, { loading: false }],
+  useBulkUpdateReportStatus: () => [mocks.bulkUpdate, { loading: false }],
+  useBulkRemoveReportedContent: () => [mocks.bulkRemove, { loading: false }],
 }));
 
 beforeAll(async () => {
@@ -67,6 +76,10 @@ beforeAll(async () => {
 beforeEach(() => {
   mocks.toast.mockReset();
   mocks.updateReportStatus.mockReset();
+  mocks.bulkUpdate.mockReset();
+  mocks.bulkRemove.mockReset();
+  mocks.removeContent.mockReset();
+  mocks.download.mockReset();
   mocks.refetch.mockReset();
   mocks.getReportsArgs.length = 0;
   mocks.items = [report];
@@ -200,5 +213,201 @@ describe("ContentModeration resolves and dismisses through the case-backed queue
     expect(options).toEqual(["All types", "Post", "Comment", "Person", "Community", "Association"]);
     await userEvent.click(screen.getByRole("option", { name: "Comment" }));
     expect(mocks.getReportsArgs.at(-1)).toMatchObject({ status: "UNDER_REVIEW", targetType: "COMMENT" });
+  });
+});
+
+describe("ContentModeration bulk actions", () => {
+  const rowFor = (reason: string) => screen.getByText(reason).closest("tr") as HTMLElement;
+  const tick = (reason: string) => userEvent.click(within(rowFor(reason)).getByRole("checkbox"));
+  const openMenu = async (item: string) => {
+    await userEvent.click(screen.getByRole("button", { name: /bulk actions/i }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: item }));
+    return screen.findByRole("dialog");
+  };
+  const mixed = () => {
+    mocks.items = [
+      { ...report, id: "r1", reason: "Open post", targetType: "POST", status: "OPEN" },
+      { ...report, id: "r2", reason: "Review comment", targetType: "COMMENT", status: "UNDER_REVIEW" },
+      { ...report, id: "r3", reason: "Open person", targetType: "USER", targetId: "u9", status: "OPEN" },
+      { ...report, id: "r4", reason: "Closed post", targetType: "POST", status: "RESOLVED" },
+    ];
+  };
+  const selectAll = async () => {
+    for (const r of ["Open post", "Review comment", "Open person", "Closed post"]) await tick(r);
+  };
+
+  it("has one bulk entry point (no duplicate approve/reject button)", () => {
+    renderPage();
+    expect(screen.queryByRole("button", { name: /bulk approve\/reject/i })).not.toBeInTheDocument();
+  });
+
+  it("resolve sends only the open ids with the trimmed note", async () => {
+    mixed();
+    mocks.bulkUpdate.mockResolvedValue({ data: { bulkUpdateReportStatus: { succeeded: 3, failed: 0, failures: [] } } });
+    renderPage();
+    await selectAll();
+    const dialog = await openMenu("Resolve selected");
+    expect(within(dialog).getByText("3 of 4 selected can be resolved.")).toBeInTheDocument();
+    await userEvent.type(within(dialog).getByLabelText(/note for other admins/i), "  handled  ");
+    await userEvent.click(within(dialog).getByRole("button", { name: "Resolve" }));
+
+    expect(mocks.bulkUpdate).toHaveBeenCalledWith({
+      variables: { input: { reportIds: ["r1", "r2", "r3"], newStatus: "RESOLVED", notes: "handled" } },
+    });
+    expect(mocks.toast).toHaveBeenCalledWith(expect.objectContaining({ description: "3 reports updated." }));
+    expect(mocks.refetch).toHaveBeenCalled();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("dismiss needs a reason and sends DISMISSED", async () => {
+    mixed();
+    mocks.bulkUpdate.mockResolvedValue({ data: { bulkUpdateReportStatus: { succeeded: 3, failed: 0, failures: [] } } });
+    renderPage();
+    await selectAll();
+    const dialog = await openMenu("Dismiss selected");
+    const confirm = within(dialog).getByRole("button", { name: "Dismiss" });
+    expect(confirm).toBeDisabled();
+    await userEvent.type(within(dialog).getByLabelText(/reason/i), "Not a violation");
+    await userEvent.click(confirm);
+    expect(mocks.bulkUpdate).toHaveBeenCalledWith({
+      variables: { input: { reportIds: ["r1", "r2", "r3"], newStatus: "DISMISSED", notes: "Not a violation" } },
+    });
+  });
+
+  it("remove sends only open post/comment ids with the reason", async () => {
+    mixed();
+    mocks.bulkRemove.mockResolvedValue({ data: { bulkRemoveReportedContent: { succeeded: 2, failed: 0, failures: [] } } });
+    renderPage();
+    await selectAll();
+    const dialog = await openMenu("Remove reported content");
+    expect(within(dialog).getByText(/2 of 4 selected can be removed/)).toBeInTheDocument();
+    const confirm = within(dialog).getByRole("button", { name: "Remove content" });
+    expect(confirm).toBeDisabled();
+    await userEvent.type(within(dialog).getByLabelText(/reason/i), "Scam");
+    await userEvent.click(confirm);
+    expect(mocks.bulkRemove).toHaveBeenCalledWith({ variables: { input: { reportIds: ["r1", "r2"], reason: "Scam" } } });
+  });
+
+  it("disables confirm when nothing selected can be acted on", async () => {
+    mixed();
+    renderPage();
+    await tick("Closed post");
+    const dialog = await openMenu("Resolve selected");
+    expect(within(dialog).getByText("0 of 1 selected can be resolved.")).toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "Resolve" })).toBeDisabled();
+  });
+
+  it("partial failure: counts + first message, failed stay selected, succeeded dropped, dialog closes", async () => {
+    mixed();
+    mocks.bulkUpdate.mockResolvedValue({
+      data: { bulkUpdateReportStatus: { succeeded: 2, failed: 1, failures: [{ reportId: "r2", message: "Already closed" }] } },
+    });
+    renderPage();
+    await tick("Open post");
+    await tick("Review comment");
+    await tick("Open person");
+    const dialog = await openMenu("Resolve selected");
+    await userEvent.click(within(dialog).getByRole("button", { name: "Resolve" }));
+
+    expect(mocks.toast).toHaveBeenCalledWith(
+      expect.objectContaining({
+        variant: "destructive",
+        description: "2 done, 1 could not be changed. Already closed",
+      }),
+    );
+    expect(within(rowFor("Review comment")).getByRole("checkbox")).toBeChecked();
+    expect(within(rowFor("Open post")).getByRole("checkbox")).not.toBeChecked();
+    expect(within(rowFor("Open person")).getByRole("checkbox")).not.toBeChecked();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("total failure keeps the dialog and the typed reason", async () => {
+    mixed();
+    mocks.bulkUpdate.mockResolvedValue({
+      data: { bulkUpdateReportStatus: { succeeded: 0, failed: 1, failures: [{ reportId: "r1", message: "Already closed" }] } },
+    });
+    renderPage();
+    await tick("Open post");
+    const dialog = await openMenu("Dismiss selected");
+    await userEvent.type(within(dialog).getByLabelText(/reason/i), "why");
+    await userEvent.click(within(dialog).getByRole("button", { name: "Dismiss" }));
+    expect(mocks.toast).toHaveBeenCalledWith(
+      expect.objectContaining({ variant: "destructive", description: "No reports could be changed. Already closed" }),
+    );
+    expect(within(screen.getByRole("dialog")).getByLabelText(/reason/i)).toHaveValue("why");
+    // the open dialog hides the page from the accessibility tree
+    expect(within(rowFor("Open post")).getByRole("checkbox", { hidden: true })).toBeChecked();
+  });
+
+  it("a resolved-with-GraphQL-error result is not shown as success", async () => {
+    mixed();
+    mocks.bulkUpdate.mockResolvedValue({ data: null, error: { message: "Forbidden resource" } });
+    renderPage();
+    await tick("Open post");
+    const dialog = await openMenu("Resolve selected");
+    await userEvent.click(within(dialog).getByRole("button", { name: "Resolve" }));
+    expect(mocks.toast).toHaveBeenCalledTimes(1);
+    expect(mocks.toast).toHaveBeenCalledWith(expect.objectContaining({ variant: "destructive" }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("exports the selection as CSV with translated headers, no ids, formulas guarded, no server call", async () => {
+    mixed();
+    mocks.items = [{ ...(mocks.items[0] as object), reason: "=HYPERLINK(\"x\")" }, ...mocks.items.slice(1)];
+    renderPage();
+    await tick("=HYPERLINK(\"x\")");
+    await userEvent.click(screen.getByRole("button", { name: /bulk actions/i }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Export selected (CSV)" }));
+
+    expect(mocks.download).toHaveBeenCalledTimes(1);
+    const [filename, csv] = mocks.download.mock.calls[0] as [string, string];
+    expect(filename).toMatch(/^moderation-reports-\d{4}-\d{2}-\d{2}\.csv$/);
+    expect(csv.replace("\uFEFF", "").split("\r\n")[0]).toBe("Type,Status,Reason,Description,Reported by,Target,Reported at");
+    expect(csv).toContain("'=HYPERLINK");
+    expect(csv).toContain("Ama Mensah");
+    expect(csv).not.toContain(REPORT_ID);
+    expect(csv).not.toContain(POST_ID);
+    expect(csv).not.toContain(REPORTER_ID);
+    expect(csv).not.toContain("r1");
+    expect(mocks.bulkUpdate).not.toHaveBeenCalled();
+    expect(mocks.bulkRemove).not.toHaveBeenCalled();
+  });
+});
+
+describe("ContentModeration row remove", () => {
+  it("passes reportId for an open report and closes on success", async () => {
+    mocks.removeContent.mockResolvedValue({ data: { adminRemoveContent: { success: true } } });
+    renderPage();
+    await userEvent.click(within(reportRow()).getByRole("button", { name: "Remove content" }));
+    const dialog = await screen.findByRole("dialog");
+    await userEvent.type(within(dialog).getByLabelText(/reason for removal/i), " spam ");
+    await userEvent.click(within(dialog).getByRole("button", { name: "Remove" }));
+    expect(mocks.removeContent).toHaveBeenCalledWith({
+      variables: { contentType: "POST", contentId: POST_ID, reason: "spam", reportId: REPORT_ID },
+    });
+    expect(mocks.toast).toHaveBeenCalledWith(expect.objectContaining({ description: "Content removed." }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("success:false shows the error, no success toast, dialog stays open", async () => {
+    mocks.removeContent.mockResolvedValue({ data: { adminRemoveContent: { success: false, error: "Already removed" } } });
+    renderPage();
+    await userEvent.click(within(reportRow()).getByRole("button", { name: "Remove content" }));
+    const dialog = await screen.findByRole("dialog");
+    await userEvent.type(within(dialog).getByLabelText(/reason for removal/i), "spam");
+    await userEvent.click(within(dialog).getByRole("button", { name: "Remove" }));
+    expect(mocks.toast).toHaveBeenCalledTimes(1);
+    expect(mocks.toast).toHaveBeenCalledWith(expect.objectContaining({ variant: "destructive", description: "Already removed" }));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("omits reportId for a closed report and has no remove button on a person row", () => {
+    mocks.items = [
+      { ...report, id: "p1", reason: "Person row", targetType: "USER", targetId: "u1" },
+      { ...report, id: "p2", reason: "Post row" },
+    ];
+    renderPage();
+    expect(within(screen.getByText("Person row").closest("tr") as HTMLElement).queryByRole("button", { name: "Remove content" })).not.toBeInTheDocument();
+    expect(within(screen.getByText("Post row").closest("tr") as HTMLElement).getByRole("button", { name: "Remove content" })).toBeInTheDocument();
   });
 });

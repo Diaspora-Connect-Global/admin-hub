@@ -1724,10 +1724,38 @@ export const ADMIN_BAN_VENDOR = gql`
 
 /** contentType: USER | POST | COMMENT | COMMUNITY | ASSOCIATION | MESSAGE | VENDOR */
 export const ADMIN_REMOVE_CONTENT = gql`
-  mutation AdminRemoveContent($contentType: String!, $contentId: String!, $reason: String!) {
-    adminRemoveContent(contentType: $contentType, contentId: $contentId, reason: $reason) {
+  mutation AdminRemoveContent($contentType: String!, $contentId: String!, $reason: String!, $reportId: ID) {
+    adminRemoveContent(contentType: $contentType, contentId: $contentId, reason: $reason, reportId: $reportId) {
       success
       error
+    }
+  }
+`;
+
+/** Resolve or dismiss up to 100 reports in one call; per-report refusals come back in `failures`. */
+export const BULK_UPDATE_REPORT_STATUS = gql`
+  mutation BulkUpdateReportStatus($input: BulkUpdateReportStatusInput!) {
+    bulkUpdateReportStatus(input: $input) {
+      succeeded
+      failed
+      failures {
+        reportId
+        message
+      }
+    }
+  }
+`;
+
+/** Remove the reported post/comment of up to 100 reports and close each report as resolved. */
+export const BULK_REMOVE_REPORTED_CONTENT = gql`
+  mutation BulkRemoveReportedContent($input: BulkRemoveReportedContentInput!) {
+    bulkRemoveReportedContent(input: $input) {
+      succeeded
+      failed
+      failures {
+        reportId
+        message
+      }
     }
   }
 `;

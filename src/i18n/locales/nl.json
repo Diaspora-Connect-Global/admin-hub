@@ -1173,7 +1173,51 @@
       "dismissReasonPlaceholder": "Vul de reden in...",
       "resolved": "Melding afgehandeld.",
       "dismissed": "Melding afgewezen.",
-      "updateFailed": "De melding kon niet worden bijgewerkt."
+      "updateFailed": "De melding kon niet worden bijgewerkt.",
+      "bulk": {
+        "menu": "Bulkacties",
+        "menuResolve": "Geselecteerde afhandelen",
+        "menuDismiss": "Geselecteerde afwijzen",
+        "menuRemove": "Gemelde inhoud verwijderen",
+        "menuExport": "Geselecteerde exporteren (CSV)",
+        "resolveTitle": "Geselecteerde meldingen afhandelen",
+        "resolveDescription": "Bevestig dat er actie is ondernomen op de geselecteerde meldingen.",
+        "resolveEligible": "{{count}} van {{total}} geselecteerde kunnen worden afgehandeld.",
+        "resolveConfirm": "Afhandelen",
+        "dismissTitle": "Geselecteerde meldingen afwijzen",
+        "dismissDescription": "Sluit de geselecteerde meldingen zonder actie.",
+        "dismissEligible": "{{count}} van {{total}} geselecteerde kunnen worden afgewezen.",
+        "dismissConfirm": "Afwijzen",
+        "removeTitle": "Gemelde inhoud verwijderen",
+        "removeDescription": "Verwijdert de gemelde berichten en reacties van het platform en sluit hun meldingen als afgehandeld. Dit kan niet ongedaan worden gemaakt.",
+        "removeEligible": "{{count}} van {{total}} geselecteerde kunnen worden verwijderd (open meldingen over een bericht of reactie).",
+        "removeConfirm": "Inhoud verwijderen",
+        "reasonLabel": "Reden *",
+        "working": "Bezig...",
+        "errorTitle": "Fout",
+        "allDone": "{{count}} meldingen bijgewerkt.",
+        "partial": "{{done}} gelukt, {{failed}} konden niet worden gewijzigd. {{message}}",
+        "noneDone": "Geen enkele melding kon worden gewijzigd. {{message}}",
+        "failedGeneric": "De actie kon niet worden voltooid."
+      },
+      "remove": {
+        "title": "Inhoud verwijderen",
+        "description": "Verwijdert de gemelde inhoud van het platform. Dit kan niet ongedaan worden gemaakt.",
+        "reasonLabel": "Reden voor verwijdering *",
+        "reasonPlaceholder": "Voer de reden in...",
+        "confirm": "Verwijderen",
+        "done": "Inhoud verwijderd.",
+        "failed": "De inhoud kon niet worden verwijderd."
+      },
+      "export": {
+        "type": "Type",
+        "status": "Status",
+        "reason": "Reden",
+        "description": "Beschrijving",
+        "reportedBy": "Gemeld door",
+        "target": "Doel",
+        "reportedAt": "Gemeld op"
+      }
     }
   },
   "chat": {

@@ -18,6 +18,8 @@ import {
   ADMIN_RESOLVE_DISPUTE,
   BULK_BAN_USERS,
   BULK_REMOVE_CONTENT,
+  BULK_UPDATE_REPORT_STATUS,
+  BULK_REMOVE_REPORTED_CONTENT,
   GET_ROLE_DEFINITIONS,
   CREATE_ROLE_DEFINITION,
   UPDATE_ROLE_DEFINITION,
@@ -199,7 +201,7 @@ export function useAdminBanVendor() {
 export function useAdminRemoveContent() {
   return useMutation<
     { adminRemoveContent: { success: boolean; error?: string } },
-    { contentType: string; contentId: string; reason: string }
+    { contentType: string; contentId: string; reason: string; reportId?: string }
   >(ADMIN_REMOVE_CONTENT);
 }
 
@@ -229,6 +231,26 @@ export function useBulkRemoveContent() {
     { bulkRemoveContent: { successCount: number; failureCount: number; failures: string[] } },
     { postIds: string[]; reason?: string }
   >(BULK_REMOVE_CONTENT);
+}
+
+export interface BulkReportActionResult {
+  succeeded: number;
+  failed: number;
+  failures: Array<{ reportId: string; message: string }>;
+}
+
+export function useBulkUpdateReportStatus() {
+  return useMutation<
+    { bulkUpdateReportStatus: BulkReportActionResult },
+    { input: { reportIds: string[]; newStatus: "RESOLVED" | "DISMISSED"; notes?: string } }
+  >(BULK_UPDATE_REPORT_STATUS);
+}
+
+export function useBulkRemoveReportedContent() {
+  return useMutation<
+    { bulkRemoveReportedContent: BulkReportActionResult },
+    { input: { reportIds: string[]; reason: string } }
+  >(BULK_REMOVE_REPORTED_CONTENT);
 }
 
 // ─── Role Definition Hooks ────────────────────────────────────────────────────
