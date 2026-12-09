@@ -1143,7 +1143,38 @@
     "reportReason": "Meldreden",
     "approve": "Goedkeuren",
     "reject": "Afwijzen",
-    "flagged": "Gemarkeerd"
+    "flagged": "Gemarkeerd",
+    "queue": {
+      "status": {
+        "OPEN": "Open",
+        "UNDER_REVIEW": "In behandeling",
+        "RESOLVED": "Actie ondernomen",
+        "DISMISSED": "Afgewezen"
+      },
+      "kind": {
+        "POST": "Bericht",
+        "COMMENT": "Reactie",
+        "USER": "Persoon",
+        "COMMUNITY": "Gemeenschap",
+        "ASSOCIATION": "Vereniging"
+      },
+      "allStatuses": "Alle statussen",
+      "allKinds": "Alle typen",
+      "status_label": "Status",
+      "resolve": "Afhandelen",
+      "dismiss": "Afwijzen",
+      "resolveTitle": "Melding afhandelen",
+      "resolveDescription": "Bevestig dat er actie is ondernomen op deze melding.",
+      "noteLabel": "Notitie voor andere beheerders (optioneel)",
+      "notePlaceholder": "Voeg een notitie toe...",
+      "dismissTitle": "Melding afwijzen",
+      "dismissDescription": "Sluit deze melding zonder actie te ondernemen.",
+      "dismissReasonLabel": "Waarom is er geen actie nodig? *",
+      "dismissReasonPlaceholder": "Vul de reden in...",
+      "resolved": "Melding afgehandeld.",
+      "dismissed": "Melding afgewezen.",
+      "updateFailed": "De melding kon niet worden bijgewerkt."
+    }
   },
   "chat": {
     "title": "Chatbeheer",

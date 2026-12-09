@@ -1143,7 +1143,38 @@
     "reportReason": "Meldegrund",
     "approve": "Genehmigen",
     "reject": "Ablehnen",
-    "flagged": "Markiert"
+    "flagged": "Markiert",
+    "queue": {
+      "status": {
+        "OPEN": "Offen",
+        "UNDER_REVIEW": "In Prüfung",
+        "RESOLVED": "Maßnahme ergriffen",
+        "DISMISSED": "Verworfen"
+      },
+      "kind": {
+        "POST": "Beitrag",
+        "COMMENT": "Kommentar",
+        "USER": "Person",
+        "COMMUNITY": "Gemeinschaft",
+        "ASSOCIATION": "Verband"
+      },
+      "allStatuses": "Alle Status",
+      "allKinds": "Alle Typen",
+      "status_label": "Status",
+      "resolve": "Erledigen",
+      "dismiss": "Verwerfen",
+      "resolveTitle": "Meldung erledigen",
+      "resolveDescription": "Bestätigen Sie, dass zu dieser Meldung eine Maßnahme ergriffen wurde.",
+      "noteLabel": "Notiz für andere Admins (optional)",
+      "notePlaceholder": "Notiz hinzufügen...",
+      "dismissTitle": "Meldung verwerfen",
+      "dismissDescription": "Diese Meldung schließen, ohne etwas zu unternehmen.",
+      "dismissReasonLabel": "Warum ist keine Maßnahme nötig? *",
+      "dismissReasonPlaceholder": "Grund eingeben...",
+      "resolved": "Meldung erledigt.",
+      "dismissed": "Meldung verworfen.",
+      "updateFailed": "Die Meldung konnte nicht aktualisiert werden."
+    }
   },
   "chat": {
     "title": "Chat-Verwaltung",
