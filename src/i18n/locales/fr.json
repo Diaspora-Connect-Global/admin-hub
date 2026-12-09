@@ -1203,6 +1203,7 @@
         "reasonPlaceholder": "Saisissez le motif...",
         "confirm": "Supprimer",
         "done": "Contenu supprimé.",
+        "doneNotClosed": "Contenu supprimé, mais le signalement n'a pas pu être clôturé. Traitez-le à nouveau.",
         "failed": "Le contenu n'a pas pu être supprimé."
       },
       "export": {

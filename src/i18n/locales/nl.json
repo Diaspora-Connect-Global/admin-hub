@@ -1203,6 +1203,7 @@
         "reasonPlaceholder": "Voer de reden in...",
         "confirm": "Verwijderen",
         "done": "Inhoud verwijderd.",
+        "doneNotClosed": "Inhoud verwijderd, maar de melding kon niet worden gesloten. Handel haar opnieuw af.",
         "failed": "De inhoud kon niet worden verwijderd."
       },
       "export": {

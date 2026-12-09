@@ -1203,6 +1203,7 @@
         "reasonPlaceholder": "Escribe el motivo...",
         "confirm": "Eliminar",
         "done": "Contenido eliminado.",
+        "doneNotClosed": "Contenido eliminado, pero la denuncia no se pudo cerrar. Resuélvela de nuevo.",
         "failed": "No se pudo eliminar el contenido."
       },
       "export": {

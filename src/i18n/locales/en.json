@@ -1203,6 +1203,7 @@
         "reasonPlaceholder": "Enter the reason...",
         "confirm": "Remove",
         "done": "Content removed.",
+        "doneNotClosed": "Content removed, but the report could not be closed. Resolve it again.",
         "failed": "The content could not be removed."
       },
       "export": {
