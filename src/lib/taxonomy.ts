@@ -358,10 +358,17 @@ export interface ParentOption {
 /**
  * Valid parents for a level: sector/chip -> areas, skill -> sectors. Retired parents are left out.
  * `superOnly` mirrors the server's faith-area rule: a skill created in or moved to a sector of the
- * faith area, and a sector MOVED into the faith area (it carries its skills), need a super admin.
- * Creating an empty sector there does not.
+ * faith area, a sector MOVED into the faith area (it carries its skills), and a chip MOVED into the
+ * faith area while it is switched on (`chipEnabled`: its state after the change) need a super admin.
+ * Creating an empty sector there does not, nor does creating a chip (anyone but a super admin
+ * creates chips switched off).
  */
-export function parentOptions(index: TaxonomyIndex, level: TaxonomyLevel, purpose: "create" | "move"): ParentOption[] {
+export function parentOptions(
+  index: TaxonomyIndex,
+  level: TaxonomyLevel,
+  purpose: "create" | "move",
+  opts: { chipEnabled?: boolean } = {},
+): ParentOption[] {
   if (level === "AREA") return [];
   const out: ParentOption[] = [];
   for (const rec of index.items.values()) {
@@ -377,7 +384,10 @@ export function parentOptions(index: TaxonomyIndex, level: TaxonomyLevel, purpos
       out.push({
         code: rec.code,
         label: rec.names.en,
-        superOnly: level === "SECTOR" && purpose === "move" && rec.code === FAITH_AREA_CODE,
+        superOnly:
+          purpose === "move" &&
+          rec.code === FAITH_AREA_CODE &&
+          (level === "SECTOR" || (level === "INTEREST_CHIP" && !!opts.chipEnabled)),
       });
     }
   }

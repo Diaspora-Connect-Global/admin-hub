@@ -186,7 +186,11 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
   const [error, setError] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<Confirm>(null);
 
-  const parents = useMemo(() => parentOptions(index, rec.level, "move"), [index, rec.level]);
+  // A chip's state after this save decides whether the faith area is super admin only.
+  const parents = useMemo(
+    () => parentOptions(index, rec.level, "move", { chipEnabled: f.enabled }),
+    [index, rec.level, f.enabled],
+  );
   const { input, problem } = useMemo(() => buildUpdate(rec, f), [rec, f]);
   const orig = useMemo(() => initialState(rec), [rec]);
 
@@ -404,7 +408,13 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
             {showFaithHint && (
               <p id={id("parent-faith")} className="flex items-center gap-1 text-xs text-muted-foreground">
                 <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
-                {t(rec.level === "SKILL" ? "taxonomy.detail.faithSkillHint" : "taxonomy.detail.faithSectorHint")}
+                {t(
+                  rec.level === "SKILL"
+                    ? "taxonomy.detail.faithSkillHint"
+                    : rec.level === "INTEREST_CHIP"
+                      ? "taxonomy.detail.faithChipHint"
+                      : "taxonomy.detail.faithSectorHint",
+                )}
               </p>
             )}
           </div>

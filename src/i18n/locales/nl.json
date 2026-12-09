@@ -2353,6 +2353,7 @@
       "moveHint": "Dit item verplaatsen verandert alleen waar mensen het in de keuzelijsten vinden. Opgeslagen profielen houden wat ze hebben en worden niet gewijzigd.",
       "faithSkillHint": "Een vaardigheid in een sector van Religie en geloof plaatsen vereist een superbeheerder.",
       "faithSectorHint": "Een sector naar Religie en geloof verplaatsen vereist een superbeheerder.",
+      "faithChipHint": "Een ingeschakelde chip naar Religie en geloof verplaatsen vereist een superbeheerder.",
       "position": "Positie",
       "positionHint": "Lagere getallen staan bovenaan.",
       "save": "Wijzigingen opslaan",

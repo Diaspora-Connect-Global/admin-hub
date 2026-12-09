@@ -2353,6 +2353,7 @@
       "moveHint": "Mover este elemento solo cambia dónde lo encuentran las personas en los selectores. Los perfiles guardados conservan lo que tienen y no se modifican.",
       "faithSkillHint": "Poner una habilidad en un sector de Religión y fe requiere un superadministrador.",
       "faithSectorHint": "Mover un sector a Religión y fe requiere un superadministrador.",
+      "faithChipHint": "Mover un chip activado a Religión y fe requiere un superadministrador.",
       "position": "Posición",
       "positionHint": "Los números más bajos aparecen primero.",
       "save": "Guardar cambios",

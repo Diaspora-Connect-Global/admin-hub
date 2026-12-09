@@ -2353,6 +2353,7 @@
       "moveHint": "Das Verschieben ändert nur, wo Nutzer den Eintrag in den Auswahllisten finden. Gespeicherte Profile behalten ihre Angaben und werden nicht geändert.",
       "faithSkillHint": "Eine Fähigkeit in einen Sektor von Religion & Glaube zu legen, erfordert einen Super-Admin.",
       "faithSectorHint": "Einen Sektor in Religion & Glaube zu verschieben, erfordert einen Super-Admin.",
+      "faithChipHint": "Einen eingeschalteten Chip in Religion & Glaube zu verschieben, erfordert einen Super-Admin.",
       "position": "Position",
       "positionHint": "Niedrigere Zahlen werden zuerst aufgeführt.",
       "save": "Änderungen speichern",

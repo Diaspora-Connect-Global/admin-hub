@@ -2353,6 +2353,7 @@
       "moveHint": "Moving this item only changes where people find it in the pickers. Saved profiles keep what they have and are not changed.",
       "faithSkillHint": "Putting a skill in a Religion & faith sector needs a super admin.",
       "faithSectorHint": "Moving a sector into Religion & faith needs a super admin.",
+      "faithChipHint": "Moving a chip that is switched on into Religion & faith needs a super admin.",
       "position": "Position",
       "positionHint": "Lower numbers are listed first.",
       "save": "Save changes",

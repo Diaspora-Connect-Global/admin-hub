@@ -2353,6 +2353,7 @@
       "moveHint": "Déplacer cet élément change seulement l'endroit où les personnes le trouvent dans les listes de choix. Les profils enregistrés gardent ce qu'ils contiennent et ne sont pas modifiés.",
       "faithSkillHint": "Placer une compétence dans un secteur de Religion et foi nécessite un super administrateur.",
       "faithSectorHint": "Déplacer un secteur dans Religion et foi nécessite un super administrateur.",
+      "faithChipHint": "Déplacer une puce activée dans Religion et foi nécessite un super administrateur.",
       "position": "Position",
       "positionHint": "Les nombres les plus bas apparaissent en premier.",
       "save": "Enregistrer les modifications",

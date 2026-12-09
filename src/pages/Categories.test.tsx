@@ -66,7 +66,7 @@ const skill = (code: string, en: string, over: Record<string, unknown> = {}) => 
   ...over,
 });
 
-function mkTree(over: { retireTutor?: boolean; tutorAlsoIn?: string[] } = {}) {
+function mkTree(over: { retireTutor?: boolean; tutorAlsoIn?: string[]; scienceEnabled?: boolean } = {}) {
   return {
     __typename: "TaxonomyAdminTree",
     version: 4,
@@ -160,8 +160,8 @@ function mkTree(over: { retireTutor?: boolean; tutorAlsoIn?: string[] } = {}) {
         code: "INTEREST_SCIENCE",
         areaCode: "EDUCATION",
         names: names("Science"),
-        enabled: true,
-        disabledReason: null,
+        enabled: over.scienceEnabled ?? true,
+        disabledReason: over.scienceEnabled === false ? "Paused for review" : null,
         position: 1,
         retiredAt: null,
       },
@@ -741,6 +741,29 @@ describe("Categories: the faith area is super admin only", () => {
     expect(within(move).getByRole("option", { name: /religion and faith/i })).toBeDisabled();
     expect(within(move).getByRole("option", { name: /community life/i })).toBeEnabled();
     expect(move).toHaveAccessibleDescription(/moving a sector into religion & faith needs a super admin/i);
+  });
+
+  it("locks moving a switched-on chip into the faith area for a SYSTEM_ADMIN", async () => {
+    auth.adminProfile = { role: { name: "SYSTEM_ADMIN" } };
+    renderPage();
+    await openRow("science", /science/i);
+    const move = await screen.findByRole("combobox", { name: /^area$/i });
+    const faith = within(move).getByRole("option", { name: /religion and faith/i });
+    expect(faith).toHaveTextContent(/\(super admin only\)$/i);
+    expect(faith).toBeDisabled();
+    expect(within(move).getByRole("option", { name: /community life/i })).toBeEnabled();
+    expect(move).toHaveAccessibleDescription(/moving a chip that is switched on into religion & faith needs a super admin/i);
+  });
+
+  it("leaves the faith area open for a switched-off chip", async () => {
+    auth.adminProfile = { role: { name: "SYSTEM_ADMIN" } };
+    renderPage([treeMock(mkTree({ scienceEnabled: false }))]);
+    await openRow("science", /science/i);
+    const move = await screen.findByRole("combobox", { name: /^area$/i });
+    const faith = within(move).getByRole("option", { name: /religion and faith/i });
+    expect(faith).toBeEnabled();
+    expect(faith).not.toHaveTextContent(/super admin only/i);
+    expect(screen.queryByText(/needs a super admin\.$/i)).not.toBeInTheDocument();
   });
 
   it("does not mark the faith area when adding a new (empty) sector", async () => {
