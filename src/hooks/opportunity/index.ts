@@ -8,7 +8,6 @@ import {
   GET_OPPORTUNITY,
   LIST_OPPORTUNITIES,
   GET_APPLICATIONS,
-  GET_APPLICATION,
   CREATE_OPPORTUNITY,
   UPDATE_OPPORTUNITY,
   PUBLISH_OPPORTUNITY,
@@ -22,7 +21,6 @@ import {
   UNSAVE_OPPORTUNITY,
   SUBMIT_APPLICATION,
   WITHDRAW_APPLICATION,
-  USER_APPLICATIONS,
   GET_SAVED_OPPORTUNITIES,
   GET_OPPORTUNITY_FEED,
 } from "@/services/networks/graphql/opportunity";
@@ -114,13 +112,6 @@ export function useGetApplications(input: GetApplicationsInput | null) {
   });
 }
 
-export function useGetApplication(id: string | null) {
-  return useQuery(GET_APPLICATION, {
-    variables: { id: id ?? "" },
-    skip: !id,
-  });
-}
-
 export function useCreateOpportunity() {
   return useMutation(CREATE_OPPORTUNITY);
 }
@@ -176,12 +167,6 @@ export function useSubmitApplication() {
 
 export function useWithdrawApplication() {
   return useMutation(WITHDRAW_APPLICATION);
-}
-
-export function useUserApplications(limit?: number, offset?: number, status?: string) {
-  return useQuery(USER_APPLICATIONS, {
-    variables: { limit, offset, status },
-  });
 }
 
 export function useGetSavedOpportunities(limit?: number, offset?: number) {

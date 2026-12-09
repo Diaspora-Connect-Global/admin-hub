@@ -118,7 +118,7 @@ export function useGetSystemAlerts() {
 }
 
 export function useAcknowledgeAlert() {
-  return useMutation<{ acknowledgeAlert: { success: boolean; message: string } }, { id: string; note: string }>(ACKNOWLEDGE_ALERT);
+  return useMutation<{ acknowledgeAlert: { success: boolean } }, { alertId: string; note?: string }>(ACKNOWLEDGE_ALERT);
 }
 
 export function useGetPerformanceMetrics() {

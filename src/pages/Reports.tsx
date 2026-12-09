@@ -284,8 +284,9 @@ export default function Reports() {
             associationName: a.associationName,
             communityName: a.communityName,
             posts: a.posts,
-            opportunities: a.opportunities,
-            vendors: a.vendors,
+            // null = unknown / not applicable: an empty cell, never 0.
+            opportunities: a.opportunities ?? "",
+            vendors: a.vendors ?? "",
             reactions: a.reactions,
           }))
         );

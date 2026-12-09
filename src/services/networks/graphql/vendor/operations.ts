@@ -46,13 +46,9 @@ export interface VendorDashboardDTO {
   totalRatings?: number;
   completedOrders?: number;
   status?: string | null;
-  currency?: string;
-  /** Admin dashboard summary (see GetVendorDashboard) */
-  totalProducts?: number | null;
-  totalServicePackages?: number | null;
-  totalOrders?: number | null;
-  pendingOrders?: number | null;
-  totalRevenue?: number | null;
+  openOrders?: number | null;
+  /** Completed-order earnings per currency, integer minor units. Never summed across currencies. */
+  earningsByCurrency?: Array<{ currency: string; amountMinor: number }> | null;
 }
 
 export interface VendorEligibilityDTO {
@@ -64,13 +60,6 @@ export interface VendorEligibilityDTO {
   payoutAccountCount?: number;
   verifiedPayoutAccounts?: number;
   activeSuspensionCount?: number;
-  /** Granular flags from getVendorEligibility */
-  canSellProducts?: boolean | null;
-  canSellServices?: boolean | null;
-  canRequestPayout?: boolean | null;
-  hasPayoutAccount?: boolean | null;
-  isKycVerified?: boolean | null;
-  reasons?: string[] | null;
 }
 
 export interface ProductDTO {
@@ -94,9 +83,7 @@ export interface ProductDTO {
 
 export interface ProductListPaginatedDTO {
   items: ProductDTO[];
-  total: number;
-  limit?: number;
-  offset?: number;
+  totalCount: number;
   [key: string]: unknown;
 }
 
@@ -128,8 +115,7 @@ export interface VendorOrderDTO {
   vendorId?: string;
   buyerId?: string;
   status?: string | null;
-  /** Returned by listVendorOrders in gateway schema */
-  amount?: number | null;
+  /** Order total, integer minor units of `currency`. */
   totalAmount?: number | null;
   currency?: string | null;
   createdAt?: string | null;
@@ -138,9 +124,7 @@ export interface VendorOrderDTO {
 
 export interface VendorOrderListPaginatedDTO {
   items: VendorOrderDTO[];
-  total: number;
-  limit?: number;
-  offset?: number;
+  totalCount: number;
   [key: string]: unknown;
 }
 
@@ -176,11 +160,7 @@ export interface RejectVendorKycMutationResult {
 }
 
 export interface VerifyVendorMutationResult {
-  verifyVendor: {
-    id: string;
-    status: VendorStatus;
-    updatedAt?: string | null;
-  };
+  verifyVendor: boolean;
 }
 
 export interface GetVendorQueryResult {
@@ -216,30 +196,16 @@ export interface CreateVendorMutationResult {
 }
 
 export interface SuspendVendorMutationResult {
-  suspendVendor: VendorDTO;
+  suspendVendor: boolean;
 }
 
 export interface ReinstateVendorMutationResult {
-  reinstateVendor: VendorDTO;
+  reinstateVendor: boolean;
 }
 
 export interface RequestVendorUploadUrlMutationResult {
   requestVendorUploadUrl: UploadUrlDTO;
 }
-
-export const CREATE_VENDOR = gql`
-  mutation CreateVendor($vendorType: String!, $displayName: String!, $description: String) {
-    createVendor(vendorType: $vendorType, displayName: $displayName, description: $description) {
-      id
-      vendorType
-      displayName
-      description
-      status
-      createdAt
-      updatedAt
-    }
-  }
-`;
 
 export const GET_VENDOR = gql`
   query GetVendor($vendorId: String!) {
@@ -321,44 +287,37 @@ export const REJECT_VENDOR_KYC = gql`
 
 export const VERIFY_VENDOR = gql`
   mutation VerifyVendor($vendorId: String!) {
-    verifyVendor(vendorId: $vendorId) {
-      id
-      status
-      updatedAt
-    }
+    verifyVendor(vendorId: $vendorId)
   }
 `;
 
 export const SUSPEND_VENDOR = gql`
   mutation SuspendVendor($vendorId: String!, $reason: String!) {
-    suspendVendor(vendorId: $vendorId, reason: $reason) {
-      id
-      status
-      updatedAt
-    }
+    suspendVendor(vendorId: $vendorId, reason: $reason)
   }
 `;
 
 export const REINSTATE_VENDOR = gql`
   mutation ReinstateVendor($vendorId: String!) {
-    reinstateVendor(vendorId: $vendorId) {
-      id
-      status
-      updatedAt
-    }
+    reinstateVendor(vendorId: $vendorId)
   }
 `;
 
 export const GET_VENDOR_DASHBOARD = gql`
   query GetVendorDashboard($vendorId: String) {
     getVendorDashboard(vendorId: $vendorId) {
-      vendorId
-      totalProducts
-      totalServicePackages
-      totalOrders
-      pendingOrders
-      totalRevenue
-      currency
+      id
+      displayName
+      status
+      totalSales
+      completedOrders
+      openOrders
+      averageRating
+      totalRatings
+      earningsByCurrency {
+        currency
+        amountMinor
+      }
     }
   }
 `;
@@ -367,54 +326,13 @@ export const GET_VENDOR_ELIGIBILITY = gql`
   query GetVendorEligibility($vendorId: String) {
     getVendorEligibility(vendorId: $vendorId) {
       vendorId
-      canSellProducts
-      canSellServices
-      canRequestPayout
-      hasPayoutAccount
-      isKycVerified
-      reasons
-    }
-  }
-`;
-
-export const REQUEST_VENDOR_UPLOAD_URL = gql`
-  mutation RequestVendorUploadUrl(
-    $vendorId: String!
-    $fileName: String!
-    $contentType: String!
-    $fileType: String!
-  ) {
-    requestVendorUploadUrl(
-      vendorId: $vendorId
-      fileName: $fileName
-      contentType: $contentType
-      fileType: $fileType
-    ) {
-      uploadUrl
-      readUrl
-      objectKey
-      expiresInSeconds
-    }
-  }
-`;
-
-export const CREATE_PRODUCT = gql`
-  mutation CreateProduct($input: CreateProductInput!) {
-    createProduct(input: $input) {
-      id
       status
-      createdAt
-      updatedAt
-    }
-  }
-`;
-
-export const UPDATE_PRODUCT = gql`
-  mutation UpdateProduct($input: UpdateProductInput!) {
-    updateProduct(input: $input) {
-      id
-      status
-      updatedAt
+      canSell
+      canReceivePayout
+      isCompliant
+      payoutAccountCount
+      verifiedPayoutAccounts
+      activeSuspensionCount
     }
   }
 `;
@@ -434,39 +352,14 @@ export const DELETE_PRODUCT = gql`
 export const LIST_VENDOR_PRODUCTS = gql`
   query ListVendorProducts($vendorId: String, $status: String, $limit: Int, $offset: Int) {
     listVendorProducts(vendorId: $vendorId, status: $status, limit: $limit, offset: $offset) {
-      total
-      limit
-      offset
+      totalCount
       items {
         id
         status
-        name
         title
         createdAt
         updatedAt
       }
-    }
-  }
-`;
-
-export const CREATE_SERVICE_PACKAGE = gql`
-  mutation CreateServicePackage($input: CreateServicePackageInput!) {
-    createServicePackage(input: $input) {
-      id
-      status
-      title
-      createdAt
-      updatedAt
-    }
-  }
-`;
-
-export const ADD_MILESTONE = gql`
-  mutation AddMilestone($input: AddMilestoneInput!) {
-    addMilestone(input: $input) {
-      id
-      status
-      updatedAt
     }
   }
 `;
@@ -477,26 +370,8 @@ export const PUBLISH_SERVICE_PACKAGE = gql`
   }
 `;
 
-export const LIST_VENDOR_SERVICE_PACKAGES = gql`
-  query ListVendorServicePackages($vendorId: String, $status: String, $limit: Int, $offset: Int) {
-    listVendorServicePackages(vendorId: $vendorId, status: $status, limit: $limit, offset: $offset) {
-      total
-      limit
-      offset
-      items {
-        id
-        status
-        title
-        name
-        createdAt
-        updatedAt
-      }
-    }
-  }
-`;
-
 export const REQUEST_PAYOUT = gql`
-  mutation RequestPayout($vendorId: String!, $amount: Float!, $currency: String!) {
+  mutation RequestPayout($vendorId: String!, $amount: Int!, $currency: String!) {
     requestPayout(vendorId: $vendorId, amount: $amount, currency: $currency)
   }
 `;
@@ -504,13 +379,11 @@ export const REQUEST_PAYOUT = gql`
 export const LIST_VENDOR_ORDERS = gql`
   query ListVendorOrders($vendorId: String, $status: String, $limit: Int, $offset: Int) {
     listVendorOrders(vendorId: $vendorId, status: $status, limit: $limit, offset: $offset) {
-      total
-      limit
-      offset
+      totalCount
       items {
         id
         status
-        amount
+        totalAmount
         currency
         createdAt
         updatedAt

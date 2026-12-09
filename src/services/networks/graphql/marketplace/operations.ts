@@ -183,58 +183,6 @@ export const SEARCH_PRODUCTS = gql`
   }
 `;
 
-export const GET_FEATURED_PRODUCTS = gql`
-  ${MARKETPLACE_PRODUCT_FIELDS}
-  query GetFeaturedProducts($page: Int, $limit: Int) {
-    getFeaturedProducts(page: $page, limit: $limit) {
-      success
-      products { ...MarketplaceProductFields }
-      total
-      page
-      limit
-    }
-  }
-`;
-
-export const GET_VENDOR_MARKETPLACE_PRODUCTS = gql`
-  ${MARKETPLACE_PRODUCT_FIELDS}
-  query GetVendorProducts($vendor_id: ID!, $page: Int, $limit: Int) {
-    getVendorProducts(vendor_id: $vendor_id, page: $page, limit: $limit) {
-      success
-      products { ...MarketplaceProductFields }
-      total
-      page
-      limit
-    }
-  }
-`;
-
-export const GET_RELATED_PRODUCTS = gql`
-  ${MARKETPLACE_PRODUCT_FIELDS}
-  query GetRelatedProducts($product_id: ID!, $limit: Int) {
-    getRelatedProducts(product_id: $product_id, limit: $limit) {
-      success
-      products { ...MarketplaceProductFields }
-      total
-      page
-      limit
-    }
-  }
-`;
-
-export const GET_RECOMMENDED_PRODUCTS = gql`
-  ${MARKETPLACE_PRODUCT_FIELDS}
-  query GetRecommendedProducts($limit: Int) {
-    getRecommendedProducts(limit: $limit) {
-      success
-      products { ...MarketplaceProductFields }
-      total
-      page
-      limit
-    }
-  }
-`;
-
 export const GET_MARKETPLACE_SERVICE = gql`
   ${MARKETPLACE_SERVICE_FIELDS}
   query GetMarketplaceService($service_id: ID!) {
@@ -259,32 +207,6 @@ export const SEARCH_MARKETPLACE_SERVICES = gql`
   }
 `;
 
-export const GET_FEATURED_MARKETPLACE_SERVICES = gql`
-  ${MARKETPLACE_SERVICE_FIELDS}
-  query GetFeaturedMarketplaceServices($page: Int, $limit: Int) {
-    getFeaturedMarketplaceServices(page: $page, limit: $limit) {
-      success
-      services { ...MarketplaceServiceFields }
-      total
-      page
-      limit
-    }
-  }
-`;
-
-export const GET_VENDOR_MARKETPLACE_SERVICES = gql`
-  ${MARKETPLACE_SERVICE_FIELDS}
-  query GetVendorMarketplaceServices($vendor_id: ID!, $page: Int, $limit: Int) {
-    getVendorMarketplaceServices(vendor_id: $vendor_id, page: $page, limit: $limit) {
-      success
-      services { ...MarketplaceServiceFields }
-      total
-      page
-      limit
-    }
-  }
-`;
-
 export const GET_MARKETPLACE_ORDER = gql`
   ${MARKETPLACE_ORDER_FIELDS}
   query GetMarketplaceOrder($order_id: ID!) {
@@ -292,32 +214,6 @@ export const GET_MARKETPLACE_ORDER = gql`
       success
       message
       order { ...MarketplaceOrderFields }
-    }
-  }
-`;
-
-export const MY_ORDERS = gql`
-  ${MARKETPLACE_ORDER_FIELDS}
-  query MyOrders($status: String, $page: Int, $limit: Int) {
-    myOrders(status: $status, page: $page, limit: $limit) {
-      success
-      orders { ...MarketplaceOrderFields }
-      total
-      page
-      limit
-    }
-  }
-`;
-
-export const MY_VENDOR_ORDERS = gql`
-  ${MARKETPLACE_ORDER_FIELDS}
-  query MyVendorOrders($vendor_id: ID!, $status: String, $page: Int, $limit: Int) {
-    myVendorOrders(vendor_id: $vendor_id, status: $status, page: $page, limit: $limit) {
-      success
-      orders { ...MarketplaceOrderFields }
-      total
-      page
-      limit
     }
   }
 `;
@@ -352,51 +248,7 @@ export const VENDOR_ORDER_STATS = gql`
   }
 `;
 
-export const CONVERT_CURRENCY = gql`
-  query ConvertCurrency($amount: Float!, $from_currency: String!, $to_currency: String!) {
-    convertCurrency(amount: $amount, from_currency: $from_currency, to_currency: $to_currency) {
-      success
-      converted_amount
-      to_currency
-      exchange_rate
-    }
-  }
-`;
-
 // ─── Mutations ────────────────────────────────────────────────────────────────
-
-export const MARKETPLACE_CREATE_PRODUCT = gql`
-  ${MARKETPLACE_PRODUCT_FIELDS}
-  mutation MarketplaceCreateProduct($input: CreateProductInput!) {
-    createProduct(input: $input) {
-      success
-      message
-      product { ...MarketplaceProductFields }
-    }
-  }
-`;
-
-export const MARKETPLACE_UPDATE_PRODUCT = gql`
-  ${MARKETPLACE_PRODUCT_FIELDS}
-  mutation MarketplaceUpdateProduct($input: UpdateProductInput!) {
-    updateProduct(input: $input) {
-      success
-      message
-      product { ...MarketplaceProductFields }
-    }
-  }
-`;
-
-export const MARKETPLACE_PUBLISH_PRODUCT = gql`
-  ${MARKETPLACE_PRODUCT_FIELDS}
-  mutation MarketplacePublishProduct($product_id: ID!) {
-    publishProduct(product_id: $product_id) {
-      success
-      message
-      product { ...MarketplaceProductFields }
-    }
-  }
-`;
 
 export const UNPUBLISH_PRODUCT = gql`
   ${MARKETPLACE_PRODUCT_FIELDS}
@@ -405,15 +257,6 @@ export const UNPUBLISH_PRODUCT = gql`
       success
       message
       product { ...MarketplaceProductFields }
-    }
-  }
-`;
-
-export const MARKETPLACE_DELETE_PRODUCT = gql`
-  mutation MarketplaceDeleteProduct($product_id: ID!) {
-    deleteProduct(product_id: $product_id) {
-      success
-      message
     }
   }
 `;

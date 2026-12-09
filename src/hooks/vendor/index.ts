@@ -1,9 +1,5 @@
 import { useMutation, useQuery } from "@apollo/client/react";
 import {
-  ADD_MILESTONE,
-  CREATE_PRODUCT,
-  CREATE_SERVICE_PACKAGE,
-  CREATE_VENDOR,
   DELETE_PRODUCT,
   GET_MY_VENDOR,
   GET_VENDOR,
@@ -11,14 +7,11 @@ import {
   GET_VENDOR_ELIGIBILITY,
   LIST_VENDOR_ORDERS,
   LIST_VENDOR_PRODUCTS,
-  LIST_VENDOR_SERVICE_PACKAGES,
   PUBLISH_PRODUCT,
   PUBLISH_SERVICE_PACKAGE,
   REINSTATE_VENDOR,
   REQUEST_PAYOUT,
-  REQUEST_VENDOR_UPLOAD_URL,
   SUSPEND_VENDOR,
-  UPDATE_PRODUCT,
   type GetMyVendorQueryResult,
   type GetVendorDashboardQueryResult,
   type GetVendorEligibilityQueryResult,
@@ -27,10 +20,6 @@ import {
   type ListVendorProductsQueryResult,
   type ListVendorServicePackagesQueryResult,
 } from "@/services/networks/graphql/vendor";
-
-export function useCreateVendor() {
-  return useMutation(CREATE_VENDOR);
-}
 
 export function useGetVendor(vendorId: string | null) {
   return useQuery<GetVendorQueryResult>(GET_VENDOR, {
@@ -69,18 +58,6 @@ export function useGetVendorEligibility(vendorId: string | null) {
   });
 }
 
-export function useRequestVendorUploadUrl() {
-  return useMutation(REQUEST_VENDOR_UPLOAD_URL);
-}
-
-export function useCreateProduct() {
-  return useMutation(CREATE_PRODUCT);
-}
-
-export function useUpdateProduct() {
-  return useMutation(UPDATE_PRODUCT);
-}
-
 export function usePublishProduct() {
   return useMutation(PUBLISH_PRODUCT);
 }
@@ -107,38 +84,13 @@ export function useListVendorProducts(options: {
   });
 }
 
-export function useCreateServicePackage() {
-  return useMutation(CREATE_SERVICE_PACKAGE);
-}
-
-export function useAddMilestone() {
-  return useMutation(ADD_MILESTONE);
-}
-
 export function usePublishServicePackage() {
   return useMutation(PUBLISH_SERVICE_PACKAGE);
 }
 
-export function useListVendorServicePackages(options: {
-  vendorId: string | null;
-  status?: string;
-  limit?: number;
-  offset?: number;
-}) {
-  return useQuery<ListVendorServicePackagesQueryResult>(LIST_VENDOR_SERVICE_PACKAGES, {
-    variables: {
-      vendorId: options.vendorId ?? undefined,
-      status: options.status ?? undefined,
-      limit: options.limit ?? 20,
-      offset: options.offset ?? 0,
-    },
-    skip: !options.vendorId,
-    fetchPolicy: "network-only",
-  });
-}
-
+/** `amount` is INTEGER MINOR units (e.g. pesewas); convert from the typed major amount once, at the input. */
 export function useRequestPayout() {
-  return useMutation(REQUEST_PAYOUT);
+  return useMutation<{ requestPayout: string }, { vendorId: string; amount: number; currency: string }>(REQUEST_PAYOUT);
 }
 
 export function useListVendorOrders(options: {

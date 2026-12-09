@@ -205,7 +205,7 @@ export default function Opportunities() {
       email,
       phone,
       location: (a as Application & { location?: string }).location,
-      cvUrl: a.resumeFileRef?.path,
+      cvUrl: a.applicationFiles?.[0]?.url ?? a.applicationFiles?.[0]?.path,
       responses: parsedAnswers as Record<string, string> | undefined,
       notes: a.reviewNotes
         ? [

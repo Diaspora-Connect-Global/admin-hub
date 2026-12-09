@@ -1,7 +1,6 @@
 import { useMutation, useQuery } from "@apollo/client/react";
 import {
   CREATE_ADMIN,
-  GET_ADMIN_BY_ID,
   LIST_ADMINS,
   UPDATE_ADMIN_STATUS,
   ASSIGN_ADMIN_ROLE_MUTATION,
@@ -16,8 +15,6 @@ import {
   ADMIN_REMOVE_CONTENT,
   ADMIN_FORCE_RELEASE_ESCROW,
   ADMIN_RESOLVE_DISPUTE,
-  BULK_BAN_USERS,
-  BULK_REMOVE_CONTENT,
   BULK_UPDATE_REPORT_STATUS,
   BULK_REMOVE_REPORTED_CONTENT,
   GET_ROLE_DEFINITIONS,
@@ -38,16 +35,6 @@ export function useCreateAdmin() {
     { createAdmin: { success: boolean; message: string; admin: AdminAccount } },
     { input: CreateAdminInput }
   >(CREATE_ADMIN);
-}
-
-export function useGetAdminById(adminId: string | null) {
-  return useQuery<
-    { getAdminById: { success: boolean; admin: AdminAccount } },
-    { adminId: string }
-  >(GET_ADMIN_BY_ID, {
-    variables: { adminId: adminId || "" },
-    skip: !adminId,
-  });
 }
 
 export function useListAdmins(
@@ -217,20 +204,6 @@ export function useAdminResolveDispute() {
     { adminResolveDispute: { success: boolean; error?: string } },
     { disputeId: string; outcome: string; notes?: string }
   >(ADMIN_RESOLVE_DISPUTE);
-}
-
-export function useBulkBanUsers() {
-  return useMutation<
-    { bulkBanUsers: { successCount: number; failureCount: number; failures: string[] } },
-    { userIds: string[]; reason: string }
-  >(BULK_BAN_USERS);
-}
-
-export function useBulkRemoveContent() {
-  return useMutation<
-    { bulkRemoveContent: { successCount: number; failureCount: number; failures: string[] } },
-    { postIds: string[]; reason?: string }
-  >(BULK_REMOVE_CONTENT);
 }
 
 export interface BulkReportActionResult {

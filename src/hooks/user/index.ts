@@ -3,7 +3,7 @@
  */
 
 import { useQuery, useMutation } from "@apollo/client/react";
-import { GET_PROFILE, GET_USERS, SEARCH_USERS, VERIFY_PROFILE, REJECT_VERIFICATION } from "@/services/networks/graphql/user";
+import { GET_PROFILE, GET_USERS, VERIFY_PROFILE, REJECT_VERIFICATION } from "@/services/networks/graphql/user";
 
 /**
  * Profile as selected by GET_PROFILE. Everything except the identifiers is
@@ -142,18 +142,6 @@ export interface UserProfileItem {
   createdAt?: string;
 }
 
-export function useSearchUsers(input: SearchUsersOptions, skip = false) {
-  return useQuery<{
-    searchUsers: {
-      success: boolean;
-      profiles: UserProfileItem[];
-      total: number;
-      hasMore: boolean;
-      error?: string;
-    };
-  }>(SEARCH_USERS, { variables: { input }, skip });
-}
-
 export function useVerifyProfile() {
   return useMutation<
     { verifyProfile: { success: boolean; message?: string } },
@@ -164,6 +152,6 @@ export function useVerifyProfile() {
 export function useRejectVerification() {
   return useMutation<
     { rejectVerification: { success: boolean; message?: string } },
-    { userId: string; reason?: string }
+    { verificationId: string; reason: string }
   >(REJECT_VERIFICATION);
 }

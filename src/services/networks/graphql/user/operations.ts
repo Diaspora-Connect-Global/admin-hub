@@ -134,38 +134,6 @@ export interface UserProfile {
   updatedAt?: string;
 }
 
-export const SEARCH_USERS = gql`
-  query SearchUsers($input: SearchUsersInput!) {
-    searchUsers(input: $input) {
-      success
-      profiles {
-        id
-        userId
-        email
-        firstName
-        lastName
-        phone
-        bio
-        avatarUrl
-        headline
-        sector
-        occupation
-        city
-        location
-        countryOfOrigin
-        residenceCountry
-        isVerified
-        verificationStatus
-        trustScore
-        createdAt
-      }
-      total
-      hasMore
-      error
-    }
-  }
-`;
-
 /** Admin: verify a user profile. Admin identity is taken from the JWT context server-side. */
 export const VERIFY_PROFILE = gql`
   mutation VerifyProfile($userId: String!, $verificationMethod: String, $notes: String) {
@@ -178,8 +146,8 @@ export const VERIFY_PROFILE = gql`
 
 /** Admin: reject a verification request. Admin identity is taken from the JWT context server-side. */
 export const REJECT_VERIFICATION = gql`
-  mutation RejectVerification($userId: String!, $reason: String) {
-    rejectVerification(input: { userId: $userId, reason: $reason }) {
+  mutation RejectVerification($verificationId: ID!, $reason: String!) {
+    rejectVerification(verificationId: $verificationId, reason: $reason) {
       success
       message
     }

@@ -156,28 +156,6 @@ export const GET_MODERATION_ACTIONS = gql`
   }
 `;
 
-export const GET_CONTENT_PRIORITIES = gql`
-  query GetContentPriorities(
-    $priorityLevel: PriorityLevel
-    $scopeType: ScopeType
-    $scopeId: ID
-  ) {
-    getContentPriorities(
-      priorityLevel: $priorityLevel
-      scopeType: $scopeType
-      scopeId: $scopeId
-    ) {
-      id
-      postId
-      priorityLevel
-      expiresAt
-      createdBy
-      createdAt
-      reason
-    }
-  }
-`;
-
 /**
  * Live membership counts for one community (community-service counts the rows).
  *
@@ -198,17 +176,6 @@ export const GET_COMMUNITY_STATS = gql`
 export interface CommunityStatsData {
   getCommunityStats: { memberCount: number; pendingRequestCount: number } | null;
 }
-
-export const GET_ASSOCIATION_STATS = gql`
-  query GetAssociationStats($associationId: ID!) {
-    getAssociationStats(associationId: $associationId) {
-      memberCount
-      activeMembers
-      pendingRequests
-      postCount
-    }
-  }
-`;
 
 export const GET_AUDIT_LOGS = gql`
   query GetAuditLogs(
@@ -403,8 +370,8 @@ export const ASSIGN_ADMIN_ROLE = gql`
 `;
 
 export const REVOKE_ADMIN_ROLE = gql`
-  mutation RevokeAdminRole($roleId: ID!, $reason: String!) {
-    revokeAdminRole(roleId: $roleId, reason: $reason) {
+  mutation RevokeAdminRole($roleAssignmentId: String!, $reason: String) {
+    revokeAdminRole(roleAssignmentId: $roleAssignmentId, reason: $reason) {
       success
       message
     }
@@ -445,52 +412,6 @@ export const UNBAN_USER = gql`
       success
       message
     }
-  }
-`;
-
-export const DELETE_POST = gql`
-  mutation DeletePost(
-    $postId: ID!
-    $reason: String!
-    $relatedReportId: ID
-  ) {
-    deletePost(
-      postId: $postId
-      reason: $reason
-      relatedReportId: $relatedReportId
-    ) {
-      success
-      message
-    }
-  }
-`;
-
-export const BOOST_CONTENT = gql`
-  mutation BoostContent(
-    $postId: ID!
-    $priorityLevel: PriorityLevel!
-    $expiresAt: DateTime
-    $reason: String
-    $scopeType: ScopeType
-    $scopeId: ID
-  ) {
-    boostContent(
-      postId: $postId
-      priorityLevel: $priorityLevel
-      expiresAt: $expiresAt
-      reason: $reason
-      scopeType: $scopeType
-      scopeId: $scopeId
-    ) {
-      success
-      message
-    }
-  }
-`;
-
-export const UNBOOST_CONTENT = gql`
-  mutation UnboostContent($priorityId: ID!) {
-    unboostContent(priorityId: $priorityId)
   }
 `;
 
@@ -1007,16 +928,6 @@ export interface RequestMembershipInput {
   entityType: "COMMUNITY" | "ASSOCIATION";
 }
 
-/** requestMembership(input: RequestMembershipInput!). */
-export const REQUEST_MEMBERSHIP = gql`
-  mutation RequestMembership($input: RequestMembershipInput!) {
-    requestMembership(input: $input) {
-      isMember
-      status
-    }
-  }
-`;
-
 export interface CreateAssociationInput {
   name: string;
   description?: string;
@@ -1068,6 +979,13 @@ export interface MembershipActionInput {
   entityType: "COMMUNITY" | "ASSOCIATION";
   userId: string;
   reason?: string;
+}
+
+/** Matches the gateway's InviteMemberInput (the invitee is `targetUserId`, not `userId`). */
+export interface InviteMemberActionInput {
+  entityId: string;
+  entityType: "COMMUNITY" | "ASSOCIATION";
+  targetUserId: string;
 }
 
 // The gateway's ApproveMembershipInput/RejectMembershipInput use DIFFERENT id
@@ -1129,25 +1047,6 @@ export const UPDATE_ASSOCIATION_SERVICES = gql`
   }
 `;
 
-export const ASSIGN_MEMBER_ROLE = gql`
-  mutation AssignMemberRole(
-    $userId: ID!
-    $entityId: ID!
-    $entityType: String!
-    $role: String!
-  ) {
-    assignMemberRole(
-      userId: $userId
-      entityId: $entityId
-      entityType: $entityType
-      role: $role
-    ) {
-      success
-      message
-    }
-  }
-`;
-
 // ─── Admin Account Management ────────────────────────────────────────────
 
 export interface AdminAccount {
@@ -1204,29 +1103,6 @@ export const CREATE_ADMIN = gql`
           scopeId
         }
         permissions
-      }
-    }
-  }
-`;
-
-export const GET_ADMIN_BY_ID = gql`
-  query GetAdminById($adminId: String!) {
-    getAdminById(adminId: $adminId) {
-      success
-      admin {
-        id
-        email
-        status
-        adminType
-        roles {
-          id
-          roleType
-          scopeType
-          scopeId
-        }
-        permissions
-        createdAt
-        updatedAt
       }
     }
   }
@@ -1325,7 +1201,7 @@ export const LIST_COMMUNITY_TYPES = gql`
 `;
 
 export const DELETE_COMMUNITY_TYPE = gql`
-  mutation DeleteCommunityType($id: String!) {
+  mutation DeleteCommunityType($id: ID!) {
     deleteCommunityType(id: $id) {
       success
       message
@@ -1363,15 +1239,6 @@ export const LIST_ASSOCIATION_TYPES = gql`
       id
       name
       description
-    }
-  }
-`;
-
-export const DELETE_ASSOCIATION_TYPE = gql`
-  mutation DeleteAssociationType($id: String!) {
-    deleteAssociationType(id: $id) {
-      success
-      message
     }
   }
 `;
@@ -1473,7 +1340,7 @@ export const LINK_ASSOCIATION = gql`
 `;
 
 export const UNLINK_ASSOCIATION = gql`
-  mutation UnlinkAssociation($input: UnlinkAssociationInput!) {
+  mutation UnlinkAssociation($input: LinkAssociationInput!) {
     unlinkAssociation(input: $input) {
       success
       message
@@ -1500,7 +1367,7 @@ export const REJECT_MEMBERSHIP = gql`
 `;
 
 export const REMOVE_MEMBER = gql`
-  mutation RemoveMember($input: RemoveMemberInput!) {
+  mutation RemoveMember($input: CommunityRemoveMemberInput!) {
     removeMember(input: $input) {
       success
       message
@@ -1511,7 +1378,8 @@ export const REMOVE_MEMBER = gql`
 export const INVITE_MEMBER = gql`
   mutation InviteMember($input: InviteMemberInput!) {
     inviteMember(input: $input) {
-      success
+      inviteId
+      status
       message
     }
   }
@@ -1774,26 +1642,6 @@ export const ADMIN_RESOLVE_DISPUTE = gql`
     adminResolveDispute(disputeId: $disputeId, outcome: $outcome, notes: $notes) {
       success
       error
-    }
-  }
-`;
-
-export const BULK_BAN_USERS = gql`
-  mutation BulkBanUsers($userIds: [String]!, $reason: String!) {
-    bulkBanUsers(userIds: $userIds, reason: $reason) {
-      successCount
-      failureCount
-      failures
-    }
-  }
-`;
-
-export const BULK_REMOVE_CONTENT = gql`
-  mutation BulkRemoveContent($postIds: [String]!, $reason: String) {
-    bulkRemoveContent(postIds: $postIds, reason: $reason) {
-      successCount
-      failureCount
-      failures
     }
   }
 `;
@@ -2110,67 +1958,6 @@ export const SEARCH_COMMUNITIES_ADVANCED = gql`
 `;
 
 // ─── Community Moderation ─────────────────────────────────────────────────────
-
-/** Community-scoped ban (different from platform-level ADMIN_BAN_USER). */
-export const COMMUNITY_BAN_USER = gql`
-  mutation CommunityBanUser($userId: String!, $entityId: String!, $entityType: String!, $reason: String) {
-    banUser(input: { userId: $userId, entityId: $entityId, entityType: $entityType, reason: $reason }) {
-      success
-      message
-      bannedAt
-    }
-  }
-`;
-
-export const COMMUNITY_UNBAN_USER = gql`
-  mutation CommunityUnbanUser($userId: String!, $entityId: String!, $entityType: String!) {
-    unbanUser(input: { userId: $userId, entityId: $entityId, entityType: $entityType }) {
-      success
-      message
-      unbannedAt
-    }
-  }
-`;
-
-export const SUSPEND_MEMBER = gql`
-  mutation SuspendMember($userId: String!, $entityId: String!, $entityType: String!, $reason: String) {
-    suspendMember(input: { userId: $userId, entityId: $entityId, entityType: $entityType, reason: $reason }) {
-      success
-      message
-      suspendedAt
-    }
-  }
-`;
-
-export const UNSUSPEND_MEMBER = gql`
-  mutation UnsuspendMember($userId: String!, $entityId: String!, $entityType: String!) {
-    unsuspendMember(input: { userId: $userId, entityId: $entityId, entityType: $entityType }) {
-      success
-      message
-      unsuspendedAt
-    }
-  }
-`;
-
-export const TRANSFER_OWNERSHIP = gql`
-  mutation TransferOwnership(
-    $currentOwnerId: String!
-    $newOwnerId: String!
-    $entityId: String!
-    $entityType: String!
-  ) {
-    transferOwnership(input: {
-      currentOwnerId: $currentOwnerId
-      newOwnerId: $newOwnerId
-      entityId: $entityId
-      entityType: $entityType
-    }) {
-      success
-      message
-      timestamp
-    }
-  }
-`;
 
 export const GET_MODERATION_LOGS = gql`
   query GetModerationLogs($entityId: ID!, $entityType: String!, $limit: Int, $offset: Int) {
@@ -2506,10 +2293,9 @@ export const GET_SYSTEM_ALERTS = gql`
 `;
 
 export const ACKNOWLEDGE_ALERT = gql`
-  mutation AcknowledgeAlert($id: ID!, $note: String!) {
-    acknowledgeAlert(id: $id, note: $note) {
+  mutation AcknowledgeAlert($alertId: ID!, $note: String) {
+    acknowledgeAlert(alertId: $alertId, note: $note) {
       success
-      message
     }
   }
 `;
@@ -2583,8 +2369,10 @@ export interface AssociationRankingItem {
   associationName: string;
   communityName: string;
   posts: number;
-  opportunities: number;
-  vendors: number;
+  /** null = unknown / not applicable — never render as 0. */
+  opportunities: number | null;
+  /** Always null today (no vendor count exists for an association) — render as "—". */
+  vendors: number | null;
   reactions: number;
 }
 
@@ -2960,24 +2748,6 @@ export const GET_SUPPORT_TICKETS = gql`
   }
 `;
 
-export const GET_SUPPORT_TICKET = gql`
-  query GetSupportTicket($ticketId: ID!) {
-    getSupportTicket(ticketId: $ticketId) {
-      id
-      subject
-      description
-      status
-      priority
-      category
-      submittedBy
-      assignedTo
-      createdAt
-      resolvedAt
-      messages { id senderId senderType message createdAt }
-    }
-  }
-`;
-
 export const CREATE_SUPPORT_TICKET = gql`
   mutation CreateSupportTicket($input: CreateSupportTicketInput!) {
     createSupportTicket(input: $input) {
@@ -2996,19 +2766,6 @@ export const UPDATE_SUPPORT_TICKET = gql`
     updateSupportTicket(input: $input) {
       success
       message
-    }
-  }
-`;
-
-export const REPLY_TO_SUPPORT_TICKET = gql`
-  mutation ReplyToSupportTicket($ticketId: ID!, $message: String!) {
-    replyToSupportTicket(ticketId: $ticketId, message: $message) {
-      id
-      ticketId
-      senderId
-      senderType
-      message
-      createdAt
     }
   }
 `;
@@ -3090,17 +2847,8 @@ export const GET_CHAT_SETTINGS = gql`
   }
 `;
 
-export const FLAG_CONVERSATION = gql`
-  mutation FlagConversation($conversationId: ID!, $reason: String!) {
-    flagConversation(conversationId: $conversationId, reason: $reason) {
-      success
-      message
-    }
-  }
-`;
-
 export const REVIEW_CONVERSATION = gql`
-  mutation ReviewConversation($id: ID!, $newStatus: String!) {
+  mutation ReviewConversation($id: String!, $newStatus: String!) {
     reviewConversation(id: $id, newStatus: $newStatus) {
       success
       message
