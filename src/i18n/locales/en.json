@@ -121,6 +121,11 @@
     "support": {
       "cases": "Cases",
       "caseTypes": "Case types"
+    },
+    "vendors": {
+      "vendors": "Vendors",
+      "verification": "Document review",
+      "offeringChanges": "Offering changes"
     }
   },
   "dashboard": {
@@ -2139,6 +2144,143 @@
       "NAME_TAKEN": "An organisation with this name already exists.",
       "RATE_LIMITED": "Too many requests. Please wait a moment.",
       "NOT_ENABLED": "Organisation applications are not enabled yet."
+    }
+  },
+  "vendorReview": {
+    "cancel": "Cancel",
+    "approve": "Approve",
+    "required": "Required",
+    "optional": "Optional",
+    "loadMore": "Load more",
+    "offering": {
+      "PRODUCTS": "Products",
+      "SERVICES": "Services",
+      "BOTH": "Products and services"
+    },
+    "legalType": {
+      "INDIVIDUAL": "Individual",
+      "BUSINESS": "Business",
+      "COMMUNITY": "Community",
+      "ASSOCIATION": "Association"
+    },
+    "status": {
+      "NOT_STARTED": "Not started",
+      "IN_PROGRESS": "In progress",
+      "IN_REVIEW": "Waiting for review",
+      "ACTION_NEEDED": "Action needed",
+      "VERIFIED": "Verified"
+    },
+    "docType": {
+      "GOVERNMENT_ID": "Government ID",
+      "PROOF_OF_ADDRESS": "Proof of address",
+      "BUSINESS_REGISTRATION": "Business registration",
+      "TAX_ID": "Tax ID"
+    },
+    "docTypeShort": {
+      "GOVERNMENT_ID": "ID",
+      "PROOF_OF_ADDRESS": "Address",
+      "BUSINESS_REGISTRATION": "Business",
+      "TAX_ID": "Tax"
+    },
+    "docStatus": {
+      "NOT_SUBMITTED": "Not submitted",
+      "IN_REVIEW": "In review",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected"
+    },
+    "checks": {
+      "none": "No checks earned yet",
+      "ID_VERIFIED": "ID verified",
+      "ADDRESS_VERIFIED": "Address verified",
+      "REGISTERED_BUSINESS": "Registered business"
+    },
+    "queue": {
+      "title": "Vendor document review",
+      "subtitle": "Review the verification documents vendors have submitted. Documents are private: open them only to review.",
+      "filter": "Filter by status",
+      "filters": {
+        "IN_REVIEW": "Waiting for review",
+        "ACTION_NEEDED": "Action needed",
+        "IN_PROGRESS": "In progress",
+        "VERIFIED": "Verified",
+        "NOT_STARTED": "Not started"
+      },
+      "loading": "Loading…",
+      "empty": "No vendors in this list.",
+      "lastSubmitted": "Last submitted {{when}}",
+      "documents": "Documents",
+      "review": "Review"
+    },
+    "detail": {
+      "title": "Vendor documents",
+      "loading": "Loading documents…"
+    },
+    "doc": {
+      "notSubmitted": "Nothing submitted yet.",
+      "file": "File",
+      "uploaded": "Uploaded",
+      "reviewed": "Reviewed",
+      "submission": "Submission",
+      "attempt_one": "1st submission",
+      "attempt_other": "Submission number {{count}}",
+      "rejectionReason": "Rejection reason",
+      "open": "Open document"
+    },
+    "reject": {
+      "button": "Reject",
+      "title": "Reject {{document}}",
+      "description": "The vendor sees this reason and can upload this document again.",
+      "quickPicks": "Quick reasons",
+      "quick": {
+        "blurry": "Image is blurry or cut off",
+        "expired": "Document has expired",
+        "nameMismatch": "Name does not match the account",
+        "wrongType": "Wrong document type"
+      },
+      "reasonLabel": "Reason",
+      "hint": "{{min}} to {{max}} characters ({{count}} so far).",
+      "submit": "Reject document"
+    },
+    "toast": {
+      "approved": "{{document}} approved.",
+      "rejected": "{{document}} rejected."
+    },
+    "errors": {
+      "actionFailed": "That did not work",
+      "generic": "Something went wrong. Please try again.",
+      "noLink": "The document link could not be loaded."
+    },
+    "changes": {
+      "title": "Offering change requests",
+      "subtitle": "Vendors ask to change what they offer. Approving unpublishes live listings of a kind they no longer offer (kept, not deleted).",
+      "filters": {
+        "PENDING": "Pending",
+        "APPROVED": "Approved",
+        "REJECTED": "Rejected",
+        "CANCELLED": "Cancelled"
+      },
+      "status": {
+        "PENDING": "Pending",
+        "APPROVED": "Approved",
+        "REJECTED": "Rejected",
+        "CANCELLED": "Cancelled"
+      },
+      "empty": "No requests in this list.",
+      "requestedOn": "Requested {{when}}",
+      "reason": "Reason",
+      "noReason": "No reason given",
+      "unpublish_one": "{{count}} live listing will be unpublished",
+      "unpublish_other": "{{count}} live listings will be unpublished",
+      "decisionNote": "Decision note",
+      "noNote": "No note",
+      "decidedOn": "Decided {{when}}",
+      "approveTitle": "Approve this change",
+      "rejectTitle": "Reject this change",
+      "noteLabel": "Note for the vendor (optional)",
+      "toast": {
+        "approved": "Change approved.",
+        "rejected": "Change rejected."
+      }
     }
   }
 }

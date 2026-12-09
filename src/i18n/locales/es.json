@@ -121,6 +121,11 @@
     "support": {
       "cases": "Casos",
       "caseTypes": "Tipos de caso"
+    },
+    "vendors": {
+      "vendors": "Vendedores",
+      "verification": "Revisión de documentos",
+      "offeringChanges": "Cambios de oferta"
     }
   },
   "dashboard": {
@@ -2139,6 +2144,143 @@
       "NAME_TAKEN": "Ya existe una organización con este nombre.",
       "RATE_LIMITED": "Demasiadas solicitudes. Espera un momento.",
       "NOT_ENABLED": "Las solicitudes de organizaciones aún no están habilitadas."
+    }
+  },
+  "vendorReview": {
+    "cancel": "Cancelar",
+    "approve": "Aprobar",
+    "required": "Obligatorio",
+    "optional": "Opcional",
+    "loadMore": "Cargar más",
+    "offering": {
+      "PRODUCTS": "Productos",
+      "SERVICES": "Servicios",
+      "BOTH": "Productos y servicios"
+    },
+    "legalType": {
+      "INDIVIDUAL": "Particular",
+      "BUSINESS": "Empresa",
+      "COMMUNITY": "Comunidad",
+      "ASSOCIATION": "Asociación"
+    },
+    "status": {
+      "NOT_STARTED": "Sin empezar",
+      "IN_PROGRESS": "En curso",
+      "IN_REVIEW": "Pendiente de revisión",
+      "ACTION_NEEDED": "Requiere acción",
+      "VERIFIED": "Verificado"
+    },
+    "docType": {
+      "GOVERNMENT_ID": "Documento de identidad oficial",
+      "PROOF_OF_ADDRESS": "Comprobante de domicilio",
+      "BUSINESS_REGISTRATION": "Registro mercantil",
+      "TAX_ID": "Identificación fiscal"
+    },
+    "docTypeShort": {
+      "GOVERNMENT_ID": "Identidad",
+      "PROOF_OF_ADDRESS": "Domicilio",
+      "BUSINESS_REGISTRATION": "Empresa",
+      "TAX_ID": "Fiscal"
+    },
+    "docStatus": {
+      "NOT_SUBMITTED": "No enviado",
+      "IN_REVIEW": "En revisión",
+      "APPROVED": "Aprobado",
+      "REJECTED": "Rechazado"
+    },
+    "checks": {
+      "none": "Aún sin verificaciones",
+      "ID_VERIFIED": "Identidad verificada",
+      "ADDRESS_VERIFIED": "Domicilio verificado",
+      "REGISTERED_BUSINESS": "Empresa registrada"
+    },
+    "queue": {
+      "title": "Revisión de documentos de vendedores",
+      "subtitle": "Revise los documentos de verificación que enviaron los vendedores. Son privados: ábralos solo para revisarlos.",
+      "filter": "Filtrar por estado",
+      "filters": {
+        "IN_REVIEW": "Pendiente de revisión",
+        "ACTION_NEEDED": "Requiere acción",
+        "IN_PROGRESS": "En curso",
+        "VERIFIED": "Verificado",
+        "NOT_STARTED": "Sin empezar"
+      },
+      "loading": "Cargando…",
+      "empty": "No hay vendedores en esta lista.",
+      "lastSubmitted": "Último envío {{when}}",
+      "documents": "Documentos",
+      "review": "Revisar"
+    },
+    "detail": {
+      "title": "Documentos del vendedor",
+      "loading": "Cargando documentos…"
+    },
+    "doc": {
+      "notSubmitted": "Aún no se ha enviado nada.",
+      "file": "Archivo",
+      "uploaded": "Subido",
+      "reviewed": "Revisado",
+      "submission": "Envío",
+      "attempt_one": "1.er envío",
+      "attempt_other": "Envío n.º {{count}}",
+      "rejectionReason": "Motivo del rechazo",
+      "open": "Abrir documento"
+    },
+    "reject": {
+      "button": "Rechazar",
+      "title": "Rechazar: {{document}}",
+      "description": "El vendedor verá este motivo y podrá volver a subir este documento.",
+      "quickPicks": "Motivos rápidos",
+      "quick": {
+        "blurry": "La imagen está borrosa o cortada",
+        "expired": "El documento ha caducado",
+        "nameMismatch": "El nombre no coincide con la cuenta",
+        "wrongType": "Tipo de documento incorrecto"
+      },
+      "reasonLabel": "Motivo",
+      "hint": "De {{min}} a {{max}} caracteres ({{count}} hasta ahora).",
+      "submit": "Rechazar documento"
+    },
+    "toast": {
+      "approved": "{{document}} aprobado.",
+      "rejected": "{{document}} rechazado."
+    },
+    "errors": {
+      "actionFailed": "No se pudo completar",
+      "generic": "Algo salió mal. Inténtelo de nuevo.",
+      "noLink": "No se pudo cargar el enlace del documento."
+    },
+    "changes": {
+      "title": "Solicitudes de cambio de oferta",
+      "subtitle": "Los vendedores piden cambiar lo que ofrecen. Al aprobar se despublican los anuncios de un tipo que ya no ofrecen (se conservan, no se borran).",
+      "filters": {
+        "PENDING": "Pendientes",
+        "APPROVED": "Aprobadas",
+        "REJECTED": "Rechazadas",
+        "CANCELLED": "Canceladas"
+      },
+      "status": {
+        "PENDING": "Pendiente",
+        "APPROVED": "Aprobada",
+        "REJECTED": "Rechazada",
+        "CANCELLED": "Cancelada"
+      },
+      "empty": "No hay solicitudes en esta lista.",
+      "requestedOn": "Solicitado {{when}}",
+      "reason": "Motivo",
+      "noReason": "Sin motivo indicado",
+      "unpublish_one": "Se despublicará {{count}} anuncio activo",
+      "unpublish_other": "Se despublicarán {{count}} anuncios activos",
+      "decisionNote": "Nota de la decisión",
+      "noNote": "Sin nota",
+      "decidedOn": "Decidido {{when}}",
+      "approveTitle": "Aprobar este cambio",
+      "rejectTitle": "Rechazar este cambio",
+      "noteLabel": "Nota para el vendedor (opcional)",
+      "toast": {
+        "approved": "Cambio aprobado.",
+        "rejected": "Cambio rechazado."
+      }
     }
   }
 }

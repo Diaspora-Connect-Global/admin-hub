@@ -121,6 +121,11 @@
     "support": {
       "cases": "Dossiers",
       "caseTypes": "Types de dossier"
+    },
+    "vendors": {
+      "vendors": "Vendeurs",
+      "verification": "Examen des documents",
+      "offeringChanges": "Changements d'offre"
     }
   },
   "dashboard": {
@@ -2139,6 +2144,143 @@
       "NAME_TAKEN": "Une organisation portant ce nom existe déjà.",
       "RATE_LIMITED": "Trop de requêtes. Veuillez patienter un instant.",
       "NOT_ENABLED": "Les candidatures d'organisations ne sont pas encore activées."
+    }
+  },
+  "vendorReview": {
+    "cancel": "Annuler",
+    "approve": "Approuver",
+    "required": "Obligatoire",
+    "optional": "Facultatif",
+    "loadMore": "Afficher plus",
+    "offering": {
+      "PRODUCTS": "Produits",
+      "SERVICES": "Services",
+      "BOTH": "Produits et services"
+    },
+    "legalType": {
+      "INDIVIDUAL": "Particulier",
+      "BUSINESS": "Entreprise",
+      "COMMUNITY": "Communauté",
+      "ASSOCIATION": "Association"
+    },
+    "status": {
+      "NOT_STARTED": "Non commencé",
+      "IN_PROGRESS": "En cours",
+      "IN_REVIEW": "En attente d'examen",
+      "ACTION_NEEDED": "Action requise",
+      "VERIFIED": "Vérifié"
+    },
+    "docType": {
+      "GOVERNMENT_ID": "Pièce d'identité officielle",
+      "PROOF_OF_ADDRESS": "Justificatif de domicile",
+      "BUSINESS_REGISTRATION": "Immatriculation de l'entreprise",
+      "TAX_ID": "Numéro fiscal"
+    },
+    "docTypeShort": {
+      "GOVERNMENT_ID": "Identité",
+      "PROOF_OF_ADDRESS": "Adresse",
+      "BUSINESS_REGISTRATION": "Entreprise",
+      "TAX_ID": "Fiscal"
+    },
+    "docStatus": {
+      "NOT_SUBMITTED": "Non envoyé",
+      "IN_REVIEW": "En examen",
+      "APPROVED": "Approuvé",
+      "REJECTED": "Refusé"
+    },
+    "checks": {
+      "none": "Aucune vérification obtenue",
+      "ID_VERIFIED": "Identité vérifiée",
+      "ADDRESS_VERIFIED": "Adresse vérifiée",
+      "REGISTERED_BUSINESS": "Entreprise enregistrée"
+    },
+    "queue": {
+      "title": "Examen des documents des vendeurs",
+      "subtitle": "Examinez les documents de vérification envoyés par les vendeurs. Ils sont privés : ouvrez-les uniquement pour l'examen.",
+      "filter": "Filtrer par statut",
+      "filters": {
+        "IN_REVIEW": "En attente d'examen",
+        "ACTION_NEEDED": "Action requise",
+        "IN_PROGRESS": "En cours",
+        "VERIFIED": "Vérifié",
+        "NOT_STARTED": "Non commencé"
+      },
+      "loading": "Chargement…",
+      "empty": "Aucun vendeur dans cette liste.",
+      "lastSubmitted": "Dernier envoi {{when}}",
+      "documents": "Documents",
+      "review": "Examiner"
+    },
+    "detail": {
+      "title": "Documents du vendeur",
+      "loading": "Chargement des documents…"
+    },
+    "doc": {
+      "notSubmitted": "Rien n'a encore été envoyé.",
+      "file": "Fichier",
+      "uploaded": "Envoyé",
+      "reviewed": "Examiné",
+      "submission": "Envoi",
+      "attempt_one": "1er envoi",
+      "attempt_other": "Envoi n° {{count}}",
+      "rejectionReason": "Motif du refus",
+      "open": "Ouvrir le document"
+    },
+    "reject": {
+      "button": "Refuser",
+      "title": "Refuser : {{document}}",
+      "description": "Le vendeur voit ce motif et peut renvoyer ce document.",
+      "quickPicks": "Motifs rapides",
+      "quick": {
+        "blurry": "L'image est floue ou coupée",
+        "expired": "Le document a expiré",
+        "nameMismatch": "Le nom ne correspond pas au compte",
+        "wrongType": "Mauvais type de document"
+      },
+      "reasonLabel": "Motif",
+      "hint": "De {{min}} à {{max}} caractères ({{count}} saisis).",
+      "submit": "Refuser le document"
+    },
+    "toast": {
+      "approved": "{{document}} approuvé.",
+      "rejected": "{{document}} refusé."
+    },
+    "errors": {
+      "actionFailed": "L'action a échoué",
+      "generic": "Une erreur s'est produite. Veuillez réessayer.",
+      "noLink": "Le lien du document n'a pas pu être chargé."
+    },
+    "changes": {
+      "title": "Demandes de changement d'offre",
+      "subtitle": "Les vendeurs demandent à changer ce qu'ils proposent. L'approbation dépublie les annonces d'un type qu'ils ne proposent plus (conservées, non supprimées).",
+      "filters": {
+        "PENDING": "En attente",
+        "APPROVED": "Approuvées",
+        "REJECTED": "Refusées",
+        "CANCELLED": "Annulées"
+      },
+      "status": {
+        "PENDING": "En attente",
+        "APPROVED": "Approuvée",
+        "REJECTED": "Refusée",
+        "CANCELLED": "Annulée"
+      },
+      "empty": "Aucune demande dans cette liste.",
+      "requestedOn": "Demandé {{when}}",
+      "reason": "Motif",
+      "noReason": "Aucun motif indiqué",
+      "unpublish_one": "{{count}} annonce publiée sera dépubliée",
+      "unpublish_other": "{{count}} annonces publiées seront dépubliées",
+      "decisionNote": "Note de décision",
+      "noNote": "Aucune note",
+      "decidedOn": "Décidé {{when}}",
+      "approveTitle": "Approuver ce changement",
+      "rejectTitle": "Refuser ce changement",
+      "noteLabel": "Note pour le vendeur (facultatif)",
+      "toast": {
+        "approved": "Changement approuvé.",
+        "rejected": "Changement refusé."
+      }
     }
   }
 }

@@ -121,6 +121,11 @@
     "support": {
       "cases": "Zaken",
       "caseTypes": "Zaaktypen"
+    },
+    "vendors": {
+      "vendors": "Verkopers",
+      "verification": "Documentcontrole",
+      "offeringChanges": "Aanbodwijzigingen"
     }
   },
   "dashboard": {
@@ -2139,6 +2144,143 @@
       "NAME_TAKEN": "Er bestaat al een organisatie met deze naam.",
       "RATE_LIMITED": "Te veel verzoeken. Wacht even.",
       "NOT_ENABLED": "Organisatieaanvragen zijn nog niet ingeschakeld."
+    }
+  },
+  "vendorReview": {
+    "cancel": "Annuleren",
+    "approve": "Goedkeuren",
+    "required": "Verplicht",
+    "optional": "Optioneel",
+    "loadMore": "Meer laden",
+    "offering": {
+      "PRODUCTS": "Producten",
+      "SERVICES": "Diensten",
+      "BOTH": "Producten en diensten"
+    },
+    "legalType": {
+      "INDIVIDUAL": "Particulier",
+      "BUSINESS": "Bedrijf",
+      "COMMUNITY": "Community",
+      "ASSOCIATION": "Vereniging"
+    },
+    "status": {
+      "NOT_STARTED": "Niet gestart",
+      "IN_PROGRESS": "Bezig",
+      "IN_REVIEW": "Wacht op controle",
+      "ACTION_NEEDED": "Actie nodig",
+      "VERIFIED": "Geverifieerd"
+    },
+    "docType": {
+      "GOVERNMENT_ID": "Officieel identiteitsbewijs",
+      "PROOF_OF_ADDRESS": "Bewijs van adres",
+      "BUSINESS_REGISTRATION": "Bedrijfsregistratie",
+      "TAX_ID": "Belastingnummer"
+    },
+    "docTypeShort": {
+      "GOVERNMENT_ID": "ID",
+      "PROOF_OF_ADDRESS": "Adres",
+      "BUSINESS_REGISTRATION": "Bedrijf",
+      "TAX_ID": "Belasting"
+    },
+    "docStatus": {
+      "NOT_SUBMITTED": "Niet ingediend",
+      "IN_REVIEW": "In controle",
+      "APPROVED": "Goedgekeurd",
+      "REJECTED": "Afgewezen"
+    },
+    "checks": {
+      "none": "Nog geen controles behaald",
+      "ID_VERIFIED": "ID geverifieerd",
+      "ADDRESS_VERIFIED": "Adres geverifieerd",
+      "REGISTERED_BUSINESS": "Geregistreerd bedrijf"
+    },
+    "queue": {
+      "title": "Controle van verkoperdocumenten",
+      "subtitle": "Controleer de verificatiedocumenten die verkopers hebben ingediend. Ze zijn privé: open ze alleen voor de controle.",
+      "filter": "Filter op status",
+      "filters": {
+        "IN_REVIEW": "Wacht op controle",
+        "ACTION_NEEDED": "Actie nodig",
+        "IN_PROGRESS": "Bezig",
+        "VERIFIED": "Geverifieerd",
+        "NOT_STARTED": "Niet gestart"
+      },
+      "loading": "Laden…",
+      "empty": "Geen verkopers in deze lijst.",
+      "lastSubmitted": "Laatst ingediend {{when}}",
+      "documents": "Documenten",
+      "review": "Controleren"
+    },
+    "detail": {
+      "title": "Verkoperdocumenten",
+      "loading": "Documenten laden…"
+    },
+    "doc": {
+      "notSubmitted": "Nog niets ingediend.",
+      "file": "Bestand",
+      "uploaded": "Geüpload",
+      "reviewed": "Gecontroleerd",
+      "submission": "Indiening",
+      "attempt_one": "1e indiening",
+      "attempt_other": "Indiening nr. {{count}}",
+      "rejectionReason": "Reden van afwijzing",
+      "open": "Document openen"
+    },
+    "reject": {
+      "button": "Afwijzen",
+      "title": "Afwijzen: {{document}}",
+      "description": "De verkoper ziet deze reden en kan het document opnieuw uploaden.",
+      "quickPicks": "Snelle redenen",
+      "quick": {
+        "blurry": "Afbeelding is wazig of afgesneden",
+        "expired": "Document is verlopen",
+        "nameMismatch": "Naam komt niet overeen met het account",
+        "wrongType": "Verkeerd type document"
+      },
+      "reasonLabel": "Reden",
+      "hint": "{{min}} tot {{max}} tekens ({{count}} tot nu toe).",
+      "submit": "Document afwijzen"
+    },
+    "toast": {
+      "approved": "{{document}} goedgekeurd.",
+      "rejected": "{{document}} afgewezen."
+    },
+    "errors": {
+      "actionFailed": "Dat is niet gelukt",
+      "generic": "Er ging iets mis. Probeer het opnieuw.",
+      "noLink": "De documentlink kon niet worden geladen."
+    },
+    "changes": {
+      "title": "Verzoeken om aanbodwijziging",
+      "subtitle": "Verkopers vragen om hun aanbod te wijzigen. Bij goedkeuring worden actieve advertenties van een niet langer aangeboden soort gedepubliceerd (bewaard, niet verwijderd).",
+      "filters": {
+        "PENDING": "In behandeling",
+        "APPROVED": "Goedgekeurd",
+        "REJECTED": "Afgewezen",
+        "CANCELLED": "Geannuleerd"
+      },
+      "status": {
+        "PENDING": "In behandeling",
+        "APPROVED": "Goedgekeurd",
+        "REJECTED": "Afgewezen",
+        "CANCELLED": "Geannuleerd"
+      },
+      "empty": "Geen verzoeken in deze lijst.",
+      "requestedOn": "Aangevraagd {{when}}",
+      "reason": "Reden",
+      "noReason": "Geen reden opgegeven",
+      "unpublish_one": "{{count}} actieve advertentie wordt gedepubliceerd",
+      "unpublish_other": "{{count}} actieve advertenties worden gedepubliceerd",
+      "decisionNote": "Besluitnotitie",
+      "noNote": "Geen notitie",
+      "decidedOn": "Besloten {{when}}",
+      "approveTitle": "Deze wijziging goedkeuren",
+      "rejectTitle": "Deze wijziging afwijzen",
+      "noteLabel": "Notitie voor de verkoper (optioneel)",
+      "toast": {
+        "approved": "Wijziging goedgekeurd.",
+        "rejected": "Wijziging afgewezen."
+      }
     }
   }
 }

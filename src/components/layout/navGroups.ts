@@ -75,7 +75,8 @@ const navGroups: NavGroup[] = [
     id: "commerce",
     headingKey: "navSection.commerce",
     items: [
-      { id: "vendor_management", titleKey: "nav.vendors", icon: Store, path: "/vendors" },
+      // Vendors · Document review · Offering changes
+      { id: "vendor_management", titleKey: "nav.vendors", icon: Store, path: "/vendors", section: "vendors" },
       // Escrows · Disputes · Payouts · Wallets & ledger
       { id: "payments", titleKey: "nav.payments", icon: Wallet, path: "/escrow", section: "payments" },
     ],

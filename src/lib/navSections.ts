@@ -17,7 +17,7 @@ export interface SectionTab extends NavVisibilityRules {
   titleKey: string;
 }
 
-export type SectionId = "dashboard" | "users" | "circles" | "moderation" | "payments" | "support";
+export type SectionId = "dashboard" | "users" | "circles" | "moderation" | "payments" | "vendors" | "support";
 
 export const SECTION_TABS: Record<SectionId, readonly SectionTab[]> = {
   // Dashboard stats/health/analytics APIs are system-admin-only (no scopedRoles).
@@ -47,6 +47,12 @@ export const SECTION_TABS: Record<SectionId, readonly SectionTab[]> = {
     // Escrow Wallet / Ledger / Payout (escrow-service) — admin-only.
     { path: "/payouts", titleKey: "sectionTabs.payments.payouts", systemAdminOnly: true },
     { path: "/wallet", titleKey: "sectionTabs.payments.wallets", systemAdminOnly: true },
+  ],
+  // Same rule as the vendor page: the vendor admin APIs are @Roles('SUPER_ADMIN','SYSTEM_ADMIN').
+  vendors: [
+    { path: "/vendors", titleKey: "sectionTabs.vendors.vendors" },
+    { path: "/vendors/verification", titleKey: "sectionTabs.vendors.verification" },
+    { path: "/vendors/offering-changes", titleKey: "sectionTabs.vendors.offeringChanges" },
   ],
   support: [
     { path: "/support", titleKey: "sectionTabs.support.cases" },
