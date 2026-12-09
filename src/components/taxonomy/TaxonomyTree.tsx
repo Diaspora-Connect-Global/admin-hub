@@ -3,7 +3,8 @@ import { ChevronDown, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
-import { LEVEL_LABEL, type TreeRow } from "@/lib/taxonomy";
+import type { TFunction } from "i18next";
+import type { TreeRow } from "@/lib/taxonomy";
 
 interface TreeProps {
   rows: TreeRow[];
@@ -15,17 +16,15 @@ interface TreeProps {
   onToggle: (key: string, open?: boolean) => void;
 }
 
-const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
-
-function countText(row: TreeRow): string | null {
+function countText(row: TreeRow, t: TFunction): string | null {
   if (row.level === "AREA") {
     return [
-      plural(row.sectorCount ?? 0, "sector", "sectors"),
-      plural(row.skillCount ?? 0, "skill", "skills"),
-      plural(row.chipCount ?? 0, "chip", "chips"),
+      t("taxonomy.count.sectors", { count: row.sectorCount ?? 0 }),
+      t("taxonomy.count.skills", { count: row.skillCount ?? 0 }),
+      t("taxonomy.count.chips", { count: row.chipCount ?? 0 }),
     ].join(", ");
   }
-  if (row.level === "SECTOR") return plural(row.skillCount ?? 0, "skill", "skills");
+  if (row.level === "SECTOR") return t("taxonomy.count.skills", { count: row.skillCount ?? 0 });
   return null;
 }
 
@@ -39,8 +38,8 @@ interface RowProps {
 }
 
 const TreeRowItem = memo(function TreeRowItem({ row, selected, tabbable, onFocusKey, onSelect, onToggle }: RowProps) {
-  const counts = countText(row);
   const { t } = useTranslation();
+  const counts = countText(row, t);
   const extra = row.alsoInNames ?? [];
   return (
     <li
@@ -86,15 +85,17 @@ const TreeRowItem = memo(function TreeRowItem({ row, selected, tabbable, onFocus
       <span className="min-w-0 flex-1">
         <span className={cn("block break-words", row.retired && "line-through")}>{row.label}</span>
         <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
-          <span className="sr-only">{LEVEL_LABEL[row.level]}.</span>
+          <span className="sr-only">{t(`taxonomy.level.${row.level}`)}.</span>
           <span className="break-all font-mono">{row.code}</span>
           {counts && <span>{counts}</span>}
-          {row.retired && <Badge variant="outline">Retired</Badge>}
-          {row.interest && <Badge variant="secondary">Interest</Badge>}
-          {row.level === "INTEREST_CHIP" && <Badge variant="secondary">Chip</Badge>}
-          {row.level === "INTEREST_CHIP" && row.enabled === false && <Badge variant="destructive">Disabled chip</Badge>}
-          {row.sensitive && <Badge variant="destructive">Sensitive</Badge>}
-          {row.existing && <Badge variant="outline">Existing</Badge>}
+          {row.retired && <Badge variant="outline">{t("taxonomy.badge.retired")}</Badge>}
+          {row.interest && <Badge variant="secondary">{t("taxonomy.badge.interest")}</Badge>}
+          {row.level === "INTEREST_CHIP" && <Badge variant="secondary">{t("taxonomy.badge.chip")}</Badge>}
+          {row.level === "INTEREST_CHIP" && row.enabled === false && (
+            <Badge variant="destructive">{t("taxonomy.badge.disabledChip")}</Badge>
+          )}
+          {row.sensitive && <Badge variant="destructive">{t("taxonomy.badge.sensitive")}</Badge>}
+          {row.existing && <Badge variant="outline">{t("taxonomy.badge.existing")}</Badge>}
           {extra.length > 0 && (
             <Badge variant="outline" title={t("taxonomy.sectors.alsoInTitle", { sectors: extra.join(", ") })}>
               {t("taxonomy.sectors.alsoInBadge", { count: extra.length })}
@@ -112,6 +113,7 @@ const TreeRowItem = memo(function TreeRowItem({ row, selected, tabbable, onFocus
  * Enter/Space select.
  */
 export function TaxonomyTree({ rows, selectedKey, focusKey, onFocusKey, onSelect, onToggle }: TreeProps) {
+  const { t } = useTranslation();
   const listRef = useRef<HTMLUListElement>(null);
   const pendingFocus = useRef<string | null>(null);
 
@@ -181,7 +183,7 @@ export function TaxonomyTree({ rows, selectedKey, focusKey, onFocusKey, onSelect
     <ul
       ref={listRef}
       role="tree"
-      aria-label="Categories"
+      aria-label={t("taxonomy.page.treeLabel")}
       onKeyDown={onKeyDown}
       className="max-h-[70vh] space-y-0.5 overflow-y-auto pr-1"
     >

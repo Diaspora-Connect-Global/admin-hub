@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   AlertDialog,
@@ -28,11 +29,7 @@ import { TaxonomyItemDialog } from "./TaxonomyItemDialog";
 
 type Actions = ReturnType<typeof useTaxonomyActions>;
 
-const STATUS_LABEL: Record<TaxonomySuggestionStatus, string> = {
-  PENDING: "Pending",
-  ADDED: "Added",
-  DISMISSED: "Dismissed",
-};
+const STATUSES: readonly TaxonomySuggestionStatus[] = ["PENDING", "ADDED", "DISMISSED"];
 
 interface Props {
   index: TaxonomyIndex;
@@ -43,6 +40,7 @@ interface Props {
 
 /** The "suggest a skill" queue. The API carries no user data, so none is shown. */
 export function TaxonomySuggestions({ index, isSuperAdmin, actions, formatDate }: Props) {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const [status, setStatus] = useState<TaxonomySuggestionStatus>("PENDING");
   const { data, loading, error, refetch, fetchMore } = useTaxonomySuggestions(status);
@@ -72,7 +70,7 @@ export function TaxonomySuggestions({ index, isSuperAdmin, actions, formatDate }
         },
       });
     } catch {
-      setActionError("Could not load more suggestions. Please try again.");
+      setActionError(t("taxonomy.suggestions.loadMoreFailed"));
     } finally {
       setLoadingMore(false);
     }
@@ -81,7 +79,7 @@ export function TaxonomySuggestions({ index, isSuperAdmin, actions, formatDate }
   const addAsSkill = async (skill: CreateTaxonomyItemInput) => {
     if (!adding) return { ok: false as const, code: null, error: null };
     const result = await actions.resolve({ id: adding.id, action: "ADD_AS_SKILL", skill });
-    if (result.ok) toast({ title: "Skill added" });
+    if (result.ok) toast({ title: t("taxonomy.suggestions.skillAdded") });
     return result;
   };
 
@@ -91,7 +89,7 @@ export function TaxonomySuggestions({ index, isSuperAdmin, actions, formatDate }
     if (!target) return;
     setActionError(null);
     const result = await actions.resolve({ id: target.id, action: "DISMISS" });
-    if (result.ok) toast({ title: "Suggestion dismissed" });
+    if (result.ok) toast({ title: t("taxonomy.suggestions.dismissed") });
     else setActionError(taxonomyErrorMessage(result.code ?? result.error));
   };
 
@@ -99,7 +97,7 @@ export function TaxonomySuggestions({ index, isSuperAdmin, actions, formatDate }
     <div className="space-y-4">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="space-y-1.5">
-          <Label htmlFor="tax-sugg-status">Status</Label>
+          <Label htmlFor="tax-sugg-status">{t("taxonomy.suggestions.statusLabel")}</Label>
           <select
             id="tax-sugg-status"
             value={status}
@@ -109,17 +107,14 @@ export function TaxonomySuggestions({ index, isSuperAdmin, actions, formatDate }
             }}
             className="flex h-10 w-48 rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            {(Object.keys(STATUS_LABEL) as TaxonomySuggestionStatus[]).map((s) => (
+            {STATUSES.map((s) => (
               <option key={s} value={s}>
-                {STATUS_LABEL[s]}
+                {t(`taxonomy.suggestions.status.${s}`)}
               </option>
             ))}
           </select>
         </div>
-        <p className="max-w-md text-xs text-muted-foreground">
-          People type a skill when they pick Other. Identical texts in one sector are grouped and counted. Who suggested
-          them is never shown.
-        </p>
+        <p className="max-w-md text-xs text-muted-foreground">{t("taxonomy.suggestions.intro")}</p>
       </div>
 
       {actionError && (
@@ -131,14 +126,14 @@ export function TaxonomySuggestions({ index, isSuperAdmin, actions, formatDate }
       {error && !data ? (
         <Alert variant="destructive" role="alert">
           <AlertDescription className="flex items-center justify-between gap-3">
-            Could not load the suggestions.
+            {t("taxonomy.suggestions.loadFailed")}
             <Button size="sm" variant="outline" onClick={() => void refetch()}>
-              Try again
+              {t("taxonomy.page.tryAgain")}
             </Button>
           </AlertDescription>
         </Alert>
       ) : loading && !data ? (
-        <div className="space-y-2" aria-busy="true" aria-label="Loading suggestions">
+        <div className="space-y-2" aria-busy="true" aria-label={t("taxonomy.suggestions.loading")}>
           <Skeleton className="h-16 w-full" />
           <Skeleton className="h-16 w-full" />
           <Skeleton className="h-16 w-full" />
@@ -146,11 +141,11 @@ export function TaxonomySuggestions({ index, isSuperAdmin, actions, formatDate }
       ) : items.length === 0 ? (
         <Card>
           <CardContent className="py-10 text-center text-sm text-muted-foreground">
-            {status === "PENDING" ? "No suggestions are waiting for review." : `No ${STATUS_LABEL[status].toLowerCase()} suggestions.`}
+            {t(`taxonomy.suggestions.empty.${status}`)}
           </CardContent>
         </Card>
       ) : (
-        <ul className="space-y-2" aria-label="Skill suggestions">
+        <ul className="space-y-2" aria-label={t("taxonomy.suggestions.listLabel")}>
           {items.map((s) => (
             <li key={s.id}>
               <Card>
@@ -158,14 +153,20 @@ export function TaxonomySuggestions({ index, isSuperAdmin, actions, formatDate }
                   <div className="min-w-0 space-y-1">
                     <p className="break-words font-medium">{s.text}</p>
                     <p className="text-sm text-muted-foreground">
-                      Sector: {sectorName(s.sectorCode)} &middot; Suggested {s.count} {s.count === 1 ? "time" : "times"}{" "}
-                      &middot; First {formatDate(s.firstSuggestedAt)} &middot; Last {formatDate(s.lastSuggestedAt)}
+                      {t("taxonomy.suggestions.meta", {
+                        sector: sectorName(s.sectorCode),
+                        count: s.count,
+                        first: formatDate(s.firstSuggestedAt),
+                        last: formatDate(s.lastSuggestedAt),
+                      })}
                     </p>
                     <div className="flex items-center gap-2">
-                      <Badge variant={s.status === "PENDING" ? "secondary" : "outline"}>{STATUS_LABEL[s.status]}</Badge>
+                      <Badge variant={s.status === "PENDING" ? "secondary" : "outline"}>
+                        {t(`taxonomy.suggestions.status.${s.status}`)}
+                      </Badge>
                       {s.status === "ADDED" && s.resolvedSkillCode && (
                         <span className="text-xs text-muted-foreground">
-                          Added as <span className="font-mono">{s.resolvedSkillCode}</span>
+                          {t("taxonomy.suggestions.addedAs")} <span className="font-mono">{s.resolvedSkillCode}</span>
                         </span>
                       )}
                     </div>
@@ -173,10 +174,10 @@ export function TaxonomySuggestions({ index, isSuperAdmin, actions, formatDate }
                   {s.status === "PENDING" && (
                     <div className="flex gap-2">
                       <Button size="sm" onClick={() => setAdding(s)}>
-                        Add as skill
+                        {t("taxonomy.suggestions.addAsSkill")}
                       </Button>
                       <Button size="sm" variant="outline" onClick={() => setDismissing(s)}>
-                        Dismiss
+                        {t("taxonomy.suggestions.dismiss")}
                       </Button>
                     </div>
                   )}
@@ -191,7 +192,7 @@ export function TaxonomySuggestions({ index, isSuperAdmin, actions, formatDate }
         <div className="flex justify-center">
           <Button variant="outline" onClick={() => void loadMore()} disabled={loadingMore}>
             {loadingMore && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Load more
+            {t("taxonomy.suggestions.loadMore")}
           </Button>
         </div>
       )}
@@ -202,22 +203,21 @@ export function TaxonomySuggestions({ index, isSuperAdmin, actions, formatDate }
         preset={{ level: "SKILL", parentCode: adding?.sectorCode, englishName: adding?.text }}
         index={index}
         isSuperAdmin={isSuperAdmin}
-        submitLabel="Add as skill"
+        submitLabel={t("taxonomy.suggestions.addAsSkill")}
         onSubmit={addAsSkill}
       />
 
       <AlertDialog open={dismissing !== null} onOpenChange={(o) => !o && setDismissing(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Dismiss this suggestion?</AlertDialogTitle>
+            <AlertDialogTitle>{t("taxonomy.suggestions.dismissTitle")}</AlertDialogTitle>
             <AlertDialogDescription>
-              &ldquo;{dismissing?.text}&rdquo; will be marked as dismissed and leave the pending list. Nothing is
-              deleted; you can still find it under Dismissed.
+              {t("taxonomy.suggestions.dismissBody", { text: dismissing?.text ?? "" })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction onClick={() => void dismiss()}>Dismiss</AlertDialogAction>
+            <AlertDialogCancel>{t("taxonomy.detail.cancel")}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => void dismiss()}>{t("taxonomy.suggestions.dismiss")}</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

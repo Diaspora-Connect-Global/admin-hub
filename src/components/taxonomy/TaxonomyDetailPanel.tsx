@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Loader2, Lock, Plus } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
   AlertDialog,
@@ -23,8 +24,6 @@ import { useToast } from "@/hooks/use-toast";
 import type { useTaxonomyActions } from "@/hooks/admin/useTaxonomy";
 import type { TaxonomyNamesInput, UpdateTaxonomyItemInput } from "@/services/networks/graphql/admin/taxonomy";
 import {
-  LEVEL_LABEL,
-  LOCALE_LABEL,
   NAME_LOCALES,
   NAME_MAX,
   REASON_MAX,
@@ -32,6 +31,7 @@ import {
   parentOptions,
   problemText,
   reasonTooLong,
+  retireImpact,
   taxonomyErrorMessage,
   type FormProblem,
   type ItemRecord,
@@ -149,14 +149,44 @@ export function buildUpdate(
   return { input: changed ? input : null, problem: null };
 }
 
+type ListFormatCtor = new (
+  locale: string,
+  options: { style: "long"; type: "conjunction" },
+) => { format: (items: string[]) => string };
+
+/**
+ * The extra sentence in the retire confirmation for an area or sector: how many sectors, skills and
+ * interest chips people can pick today that drop out of the pickers with it. Null when none do.
+ */
+function retireChildrenText(t: ReturnType<typeof useTranslation>["t"], language: string, rec: ItemRecord, index: TaxonomyIndex) {
+  if (rec.level !== "AREA" && rec.level !== "SECTOR") return null;
+  const impact = retireImpact(index, rec);
+  const parts: string[] = [];
+  if (impact.sectors) parts.push(t("taxonomy.count.sectors", { count: impact.sectors }));
+  if (impact.skills) parts.push(t("taxonomy.count.skills", { count: impact.skills }));
+  if (impact.chips) parts.push(t("taxonomy.count.interestChips", { count: impact.chips }));
+  if (parts.length === 0) return null;
+  let list = parts.join(", ");
+  // Intl.ListFormat (ES2021) is in every supported browser but not in this project's TS lib.
+  const ListFormat = (Intl as typeof Intl & { ListFormat?: ListFormatCtor }).ListFormat;
+  try {
+    if (ListFormat) list = new ListFormat(language, { style: "long", type: "conjunction" }).format(parts);
+  } catch {
+    // An unknown locale tag: the comma-joined list still reads correctly.
+  }
+  const total = impact.sectors + impact.skills + impact.chips;
+  return t("taxonomy.detail.retireChildren", { count: total, list });
+}
+
 export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, formatDate }: PanelProps) {
+  const { t, i18n } = useTranslation();
   const { toast } = useToast();
   const [f, setF] = useState<FormState>(() => initialState(rec));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<Confirm>(null);
 
-  const parents = useMemo(() => parentOptions(index, rec.level), [index, rec.level]);
+  const parents = useMemo(() => parentOptions(index, rec.level, "move"), [index, rec.level]);
   const { input, problem } = useMemo(() => buildUpdate(rec, f), [rec, f]);
   const orig = useMemo(() => initialState(rec), [rec]);
 
@@ -178,7 +208,7 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
 
   const save = () => {
     if (!input) return;
-    void run(() => actions.update(input), "Saved");
+    void run(() => actions.update(input), t("taxonomy.detail.saved"));
   };
 
   const onSaveClick = () => {
@@ -191,22 +221,29 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
   const disabled = busy;
   const name = rec.names.en;
   const id = (s: string) => `tax-detail-${s}`;
+  // A faith-area destination the server refuses for anyone but a super admin. The current parent is
+  // where the item already is, so it is never marked or locked.
+  const moveLocked = (p: { code: string; superOnly: boolean }) => p.superOnly && p.code !== orig.parentCode;
+  const showFaithHint = !isSuperAdmin && parents.some(moveLocked);
+  const retireChildren = confirm === "RETIRE" ? retireChildrenText(t, i18n.language, rec, index) : null;
 
   return (
     <Card>
       <CardHeader>
         <div className="flex flex-wrap items-center gap-2">
           <CardTitle className="text-lg">{name}</CardTitle>
-          <Badge variant="outline">{LEVEL_LABEL[rec.level]}</Badge>
-          {rec.retired && <Badge variant="outline">Retired</Badge>}
-          {rec.sensitive && <Badge variant="destructive">Sensitive</Badge>}
-          {rec.existing && <Badge variant="outline">Existing</Badge>}
-          {rec.level === "INTEREST_CHIP" && rec.enabled === false && <Badge variant="destructive">Disabled chip</Badge>}
+          <Badge variant="outline">{t(`taxonomy.level.${rec.level}`)}</Badge>
+          {rec.retired && <Badge variant="outline">{t("taxonomy.badge.retired")}</Badge>}
+          {rec.sensitive && <Badge variant="destructive">{t("taxonomy.badge.sensitive")}</Badge>}
+          {rec.existing && <Badge variant="outline">{t("taxonomy.badge.existing")}</Badge>}
+          {rec.level === "INTEREST_CHIP" && rec.enabled === false && (
+            <Badge variant="destructive">{t("taxonomy.badge.disabledChip")}</Badge>
+          )}
         </div>
         <CardDescription>
           {rec.retired && rec.retiredAt
-            ? `Retired on ${formatDate(rec.retiredAt)}. People who already have it keep it; nobody new can pick it.`
-            : "Changes apply to the pickers once saved. Nothing here is ever deleted."}
+            ? t("taxonomy.detail.retiredOn", { date: formatDate(rec.retiredAt) })
+            : t("taxonomy.detail.liveHint")}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -222,20 +259,21 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
         )}
 
         <div className="space-y-1.5">
-          <Label htmlFor={id("code")}>Code</Label>
+          <Label htmlFor={id("code")}>{t("taxonomy.detail.code")}</Label>
           <Input id={id("code")} value={rec.code} readOnly className="font-mono" aria-describedby={id("code-hint")} />
           <p id={id("code-hint")} className="text-xs text-muted-foreground">
-            The code never changes once an item exists. People&apos;s saved profiles refer to it.
+            {t("taxonomy.detail.codeHint")}
           </p>
         </div>
 
         <fieldset className="space-y-3">
-          <legend className="text-sm font-medium">Names</legend>
+          <legend className="text-sm font-medium">{t("taxonomy.detail.names")}</legend>
           {NAME_LOCALES.map((l) => (
             <div key={l} className="space-y-1">
               <Label htmlFor={id(`name-${l}`)}>
-                {LOCALE_LABEL[l]}
-                {l === "en" || rec.level !== "SKILL" ? " (required)" : ""}
+                {l === "en" || rec.level !== "SKILL"
+                  ? t("taxonomy.detail.nameRequired", { language: t(`taxonomy.lang.${l}`) })
+                  : t(`taxonomy.lang.${l}`)}
               </Label>
               <Input
                 id={id(`name-${l}`)}
@@ -254,10 +292,8 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
         {(rec.level === "AREA" || rec.level === "SECTOR") && (
           <div className="flex items-center justify-between gap-3 rounded-md border p-3">
             <div>
-              <Label htmlFor={id("interest")}>Can be picked as a personal interest</Label>
-              <p className="text-xs text-muted-foreground">
-                Off means it only describes organisations or jobs.
-              </p>
+              <Label htmlFor={id("interest")}>{t("taxonomy.detail.interest")}</Label>
+              <p className="text-xs text-muted-foreground">{t("taxonomy.detail.interestHint")}</p>
             </div>
             <Switch
               id={id("interest")}
@@ -273,13 +309,12 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
             <div className="flex items-center justify-between gap-3">
               <div>
                 <Label htmlFor={id("sensitive")} className="flex items-center gap-1.5">
-                  Sensitive
+                  {t("taxonomy.detail.sensitive")}
                   {sensitiveLocked && <Lock className="h-3.5 w-3.5" aria-hidden="true" />}
                 </Label>
                 <p id={id("sensitive-hint")} className="text-xs text-muted-foreground">
-                  Sensitive skills involve children or vulnerable adults. They stay hidden from profile pickers and from
-                  search until ID, reference and good-conduct checks exist.
-                  {sensitiveLocked && " Only a super admin can switch a sensitive skill off."}
+                  {t("taxonomy.detail.sensitiveHint")}
+                  {sensitiveLocked && ` ${t("taxonomy.detail.sensitiveLocked")}`}
                 </p>
               </div>
               <Switch
@@ -292,7 +327,7 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
             </div>
             {f.sensitive && (
               <div className="space-y-1">
-                <Label htmlFor={id("sensitive-reason")}>Reason (required)</Label>
+                <Label htmlFor={id("sensitive-reason")}>{t("taxonomy.detail.reasonRequired")}</Label>
                 <Textarea
                   id={id("sensitive-reason")}
                   value={f.sensitiveReason}
@@ -312,12 +347,12 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
             <div className="flex items-center justify-between gap-3">
               <div>
                 <Label htmlFor={id("enabled")} className="flex items-center gap-1.5">
-                  Enabled
+                  {t("taxonomy.detail.enabled")}
                   {chipLocked && <Lock className="h-3.5 w-3.5" aria-hidden="true" />}
                 </Label>
                 <p id={id("enabled-hint")} className="text-xs text-muted-foreground">
-                  A disabled chip is kept in the data but nobody can pick it.
-                  {chipLocked && " Only a super admin can switch a chip on or off."}
+                  {t("taxonomy.detail.enabledHint")}
+                  {chipLocked && ` ${t("taxonomy.detail.chipLocked")}`}
                 </p>
               </div>
               <Switch
@@ -330,7 +365,7 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
             </div>
             {!f.enabled && (
               <div className="space-y-1">
-                <Label htmlFor={id("disabled-reason")}>Reason it is off (required)</Label>
+                <Label htmlFor={id("disabled-reason")}>{t("taxonomy.detail.disabledReason")}</Label>
                 <Textarea
                   id={id("disabled-reason")}
                   value={f.disabledReason}
@@ -347,26 +382,31 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
 
         {rec.level !== "AREA" && (
           <div className="space-y-1.5">
-            <Label htmlFor={id("parent")}>{rec.level === "SKILL" ? "Sector" : "Area"}</Label>
+            <Label htmlFor={id("parent")}>{t(rec.level === "SKILL" ? "taxonomy.level.SECTOR" : "taxonomy.level.AREA")}</Label>
             <select
               id={id("parent")}
               value={f.parentCode}
               disabled={disabled}
               onChange={(e) => set("parentCode", e.target.value)}
-              aria-describedby={id("parent-hint")}
+              aria-describedby={showFaithHint ? `${id("parent-hint")} ${id("parent-faith")}` : id("parent-hint")}
               className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {!parents.some((p) => p.code === f.parentCode) && <option value={f.parentCode}>{f.parentCode}</option>}
               {parents.map((p) => (
-                <option key={p.code} value={p.code}>
-                  {p.label}
+                <option key={p.code} value={p.code} disabled={moveLocked(p) && !isSuperAdmin}>
+                  {moveLocked(p) ? `${p.label} (${t("taxonomy.sectors.superOnly")})` : p.label}
                 </option>
               ))}
             </select>
             <p id={id("parent-hint")} className="text-xs text-muted-foreground">
-              Moving this item only changes where people find it in the pickers. Saved profiles keep what they have and
-              are not changed.
+              {t("taxonomy.detail.moveHint")}
             </p>
+            {showFaithHint && (
+              <p id={id("parent-faith")} className="flex items-center gap-1 text-xs text-muted-foreground">
+                <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+                {t(rec.level === "SKILL" ? "taxonomy.detail.faithSkillHint" : "taxonomy.detail.faithSectorHint")}
+              </p>
+            )}
           </div>
         )}
 
@@ -375,7 +415,7 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
         )}
 
         <div className="space-y-1.5">
-          <Label htmlFor={id("position")}>Position</Label>
+          <Label htmlFor={id("position")}>{t("taxonomy.detail.position")}</Label>
           <Input
             id={id("position")}
             type="number"
@@ -388,25 +428,25 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
             aria-describedby={problem?.field === "position" ? id("problem") : undefined}
             className="w-28"
           />
-          <p className="text-xs text-muted-foreground">Lower numbers are listed first.</p>
+          <p className="text-xs text-muted-foreground">{t("taxonomy.detail.positionHint")}</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <Button onClick={onSaveClick} disabled={disabled || !input || !!problem}>
             {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Save changes
+            {t("taxonomy.detail.save")}
           </Button>
           {rec.retired ? (
             <Button
               variant="outline"
               disabled={disabled}
-              onClick={() => void run(() => actions.restore(rec.level, rec.code), "Restored")}
+              onClick={() => void run(() => actions.restore(rec.level, rec.code), t("taxonomy.detail.restored"))}
             >
-              Restore
+              {t("taxonomy.detail.restore")}
             </Button>
           ) : (
             <Button variant="outline" disabled={disabled} onClick={() => setConfirm("RETIRE")}>
-              Retire
+              {t("taxonomy.detail.retire")}
             </Button>
           )}
         </div>
@@ -416,16 +456,16 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
             {rec.level === "AREA" && (
               <>
                 <Button variant="secondary" size="sm" onClick={() => onAdd("SECTOR", rec.code)}>
-                  <Plus className="mr-1 h-4 w-4" /> Add sector
+                  <Plus className="mr-1 h-4 w-4" /> {t("taxonomy.addLevel.SECTOR")}
                 </Button>
                 <Button variant="secondary" size="sm" onClick={() => onAdd("INTEREST_CHIP", rec.code)}>
-                  <Plus className="mr-1 h-4 w-4" /> Add interest chip
+                  <Plus className="mr-1 h-4 w-4" /> {t("taxonomy.addLevel.INTEREST_CHIP")}
                 </Button>
               </>
             )}
             {rec.level === "SECTOR" && (
               <Button variant="secondary" size="sm" onClick={() => onAdd("SKILL", rec.code)}>
-                <Plus className="mr-1 h-4 w-4" /> Add skill
+                <Plus className="mr-1 h-4 w-4" /> {t("taxonomy.addLevel.SKILL")}
               </Button>
             )}
           </div>
@@ -436,30 +476,28 @@ export function TaxonomyDetailPanel({ rec, index, isSuperAdmin, actions, onAdd, 
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>
-              {confirm === "SENSITIVE_OFF" && "Make this skill available to everyone?"}
-              {confirm === "CHIP_ON" && "Switch this interest chip on?"}
-              {confirm === "RETIRE" && `Retire ${name}?`}
+              {confirm === "SENSITIVE_OFF" && t("taxonomy.detail.sensitiveOffTitle")}
+              {confirm === "CHIP_ON" && t("taxonomy.detail.chipOnTitle")}
+              {confirm === "RETIRE" && t("taxonomy.detail.retireTitle", { name })}
             </AlertDialogTitle>
             <AlertDialogDescription>
-              {confirm === "SENSITIVE_OFF" &&
-                "Sensitive skills involve children and vulnerable adults. Once this is not sensitive, anyone can add it to their profile and be found through it, even though the ID check, references and good-conduct certificate do not exist yet."}
-              {confirm === "CHIP_ON" &&
-                "Interest chips can be switched off for legal reasons. The Faith & spirituality chip is off because personal faith interests are special-category data (GDPR Art. 9). Switch a chip on only after legal advice. Once on, every user can pick it."}
-              {confirm === "RETIRE" &&
-                "People who already have this item on their profile keep it, but nobody new can pick it. Nothing is deleted, and you can restore it at any time."}
+              {confirm === "SENSITIVE_OFF" && t("taxonomy.detail.sensitiveOffBody")}
+              {confirm === "CHIP_ON" && t("taxonomy.detail.chipOnBody")}
+              {confirm === "RETIRE" && t("taxonomy.detail.retireBody")}
+              {retireChildren && ` ${retireChildren}`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t("taxonomy.detail.cancel")}</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => {
                 const c = confirm;
                 setConfirm(null);
-                if (c === "RETIRE") void run(() => actions.retire(rec.level, rec.code), "Retired");
+                if (c === "RETIRE") void run(() => actions.retire(rec.level, rec.code), t("taxonomy.detail.retired"));
                 else save();
               }}
             >
-              {confirm === "RETIRE" ? "Retire" : "Yes, apply the change"}
+              {confirm === "RETIRE" ? t("taxonomy.detail.retire") : t("taxonomy.detail.applyChange")}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

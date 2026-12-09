@@ -1,11 +1,11 @@
-import { describe, it, expect, vi, beforeAll, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeAll, beforeEach, afterEach } from "vitest";
 import type { ReactNode } from "react";
 import { render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MockedProvider } from "@apollo/client/testing/react";
 import type { MockedResponse } from "@apollo/client/testing";
 import { GraphQLError } from "graphql";
-import "@/i18n";
+import i18n from "@/i18n";
 import Categories from "./Categories";
 import { suggestCode, taxonomyErrorCode, taxonomyErrorMessage, TAXONOMY_ERROR_CODES } from "@/lib/taxonomy";
 import {
@@ -672,5 +672,128 @@ describe("Categories: also listed under", () => {
     expect(link).toHaveAttribute("target", "_blank");
     expect(link).toHaveAttribute("rel", "noopener noreferrer");
     expect(screen.getByText(/adapted from ESCO v1\.2\.1/)).toBeInTheDocument();
+  });
+});
+
+describe("Categories: what a retire takes out of the pickers", () => {
+  const openRetire = async (query: string, row: RegExp) => {
+    await search(query);
+    await userEvent.click(await screen.findByRole("treeitem", { name: row }));
+    await userEvent.click(await screen.findByRole("button", { name: /^retire$/i }));
+    return screen.findByRole("alertdialog");
+  };
+
+  it("an area counts its live sectors, pickable skills and enabled chips (sensitive and retired ones left out)", async () => {
+    renderPage();
+    const dialog = await openRetire("education", /^education/i);
+    // SCHOOLS is live (OLD_SECTOR is retired); of its skills the sensitive teacher is never in the pickers.
+    expect(dialog).toHaveTextContent(/1 sector, 1 skill,? and 1 interest chip beneath it also drop out of the pickers/i);
+    expect(dialog).toHaveTextContent(/come back when you restore this item/i);
+  });
+
+  it("a sector counts its pickable skills, in the singular when there is one", async () => {
+    renderPage();
+    const dialog = await openRetire("nurseries", /nurseries and schools/i);
+    expect(dialog).toHaveTextContent(/1 skill beneath it also drops out of the pickers/i);
+  });
+
+  it("says nothing extra when nothing beneath is pickable", async () => {
+    renderPage();
+    const dialog = await openRetire("worship", /worship and ministry/i);
+    expect(dialog).toHaveTextContent(/nobody new can pick it/i);
+    expect(dialog).not.toHaveTextContent(/drops? out of the pickers/i);
+  });
+});
+
+describe("Categories: the faith area is super admin only", () => {
+  const openRow = async (query: string, row: RegExp) => {
+    await search(query);
+    await userEvent.click(await screen.findByRole("treeitem", { name: row }));
+  };
+
+  it("marks and locks faith sectors in a skill's move list for a SYSTEM_ADMIN, with the reason", async () => {
+    auth.adminProfile = { role: { name: "SYSTEM_ADMIN" } };
+    renderPage();
+    await openRow("adult tutor", /adult tutor/i);
+    const move = await screen.findByRole("combobox", { name: /^sector$/i });
+    const faith = within(move).getByRole("option", { name: /worship and ministry/i });
+    expect(faith).toHaveTextContent(/\(super admin only\)$/i);
+    expect(faith).toBeDisabled();
+    expect(within(move).getByRole("option", { name: /youth clubs/i })).toBeEnabled();
+    expect(move).toHaveAccessibleDescription(/putting a skill in a religion & faith sector needs a super admin/i);
+  });
+
+  it("lets a SUPER_ADMIN pick a faith sector (still marked) and shows no lock reason", async () => {
+    renderPage();
+    await openRow("adult tutor", /adult tutor/i);
+    const move = await screen.findByRole("combobox", { name: /^sector$/i });
+    const faith = within(move).getByRole("option", { name: /worship and ministry/i });
+    expect(faith).toHaveTextContent(/\(super admin only\)$/i);
+    expect(faith).toBeEnabled();
+    expect(screen.queryByText(/needs a super admin\.$/i)).not.toBeInTheDocument();
+  });
+
+  it("locks moving a sector into the faith area for a SYSTEM_ADMIN", async () => {
+    auth.adminProfile = { role: { name: "SYSTEM_ADMIN" } };
+    renderPage();
+    await openRow("nurseries", /nurseries and schools/i);
+    const move = await screen.findByRole("combobox", { name: /^area$/i });
+    expect(within(move).getByRole("option", { name: /religion and faith/i })).toBeDisabled();
+    expect(within(move).getByRole("option", { name: /community life/i })).toBeEnabled();
+    expect(move).toHaveAccessibleDescription(/moving a sector into religion & faith needs a super admin/i);
+  });
+
+  it("does not mark the faith area when adding a new (empty) sector", async () => {
+    auth.adminProfile = { role: { name: "SYSTEM_ADMIN" } };
+    renderPage();
+    await openRow("religion", /^religion and faith/i);
+    await userEvent.click(await screen.findByRole("button", { name: /^add sector$/i }));
+    const dialog = await screen.findByRole("dialog");
+    const parent = within(dialog).getByRole("combobox", { name: /^area$/i });
+    expect(within(parent).getByRole("option", { name: /^religion and faith$/i })).toBeEnabled();
+  });
+
+  it("refuses a preset faith sector in the add-skill form for a SYSTEM_ADMIN before sending anything", async () => {
+    auth.adminProfile = { role: { name: "SYSTEM_ADMIN" } };
+    const created = vi.fn();
+    renderPage([
+      treeMock(),
+      {
+        request: { query: ADMIN_CREATE_TAXONOMY_ITEM, variables: () => true },
+        result: () => {
+          created();
+          return { data: { adminCreateTaxonomyItem: mkTree() } };
+        },
+      },
+    ]);
+    await openRow("worship", /worship and ministry/i);
+    await userEvent.click(await screen.findByRole("button", { name: /^add skill$/i }));
+    const dialog = await screen.findByRole("dialog");
+    expect(within(dialog).getByRole("option", { name: /worship and ministry \(super admin only\)/i })).toBeDisabled();
+    await userEvent.type(within(dialog).getByLabelText(/english name/i), "Choir leader");
+    await userEvent.click(within(dialog).getByRole("button", { name: /^add$/i }));
+    expect(await within(dialog).findByRole("status")).toHaveTextContent(/religion & faith sector needs a super admin/i);
+    expect(created).not.toHaveBeenCalled();
+  });
+});
+
+describe("Categories: translated", () => {
+  afterEach(async () => {
+    await i18n.changeLanguage("en");
+  });
+
+  it("renders the page, tree, badges and retire confirmation in German", async () => {
+    await i18n.changeLanguage("de");
+    renderPage();
+    expect(await screen.findByRole("heading", { name: /kategorien/i })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Kategorieliste" })).toBeInTheDocument();
+    const education = await screen.findByRole("treeitem", { name: /education/i });
+    expect(within(education).getByText("1 Sektor, 2 Fähigkeiten, 1 Chip")).toBeInTheDocument();
+    expect(within(education).getByText("Interesse")).toBeInTheDocument();
+    await userEvent.click(education);
+    await userEvent.click(await screen.findByRole("button", { name: "Stilllegen" }));
+    const dialog = await screen.findByRole("alertdialog");
+    expect(dialog).toHaveTextContent(/1 Sektor, 1 Fähigkeit und 1 Interessen-Chip darunter/);
+    expect(within(dialog).getByRole("button", { name: "Abbrechen" })).toBeInTheDocument();
   });
 });

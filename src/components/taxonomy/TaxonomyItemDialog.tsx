@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { Loader2, Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -19,8 +19,6 @@ import type { ActionResult } from "@/hooks/admin/useTaxonomy";
 import type { CreateTaxonomyItemInput, TaxonomyLevel } from "@/services/networks/graphql/admin/taxonomy";
 import {
   CODE_RE,
-  LEVEL_LABEL,
-  LOCALE_LABEL,
   NAME_LOCALES,
   NAME_MAX,
   REASON_MAX,
@@ -90,7 +88,8 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
   const [formError, setFormError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
-  const parents = useMemo(() => parentOptions(index, level), [index, level]);
+  const parents = useMemo(() => parentOptions(index, level, "create"), [index, level]);
+  const showFaithHint = !isSuperAdmin && parents.some((p) => p.superOnly);
   const needsParent = parentLevel(level) !== null;
   const taken = index.items.has(itemKey(level, code));
   const codeInvalid = code !== "" && !CODE_RE.test(code);
@@ -107,9 +106,14 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
   const nameIssue = namesProblem(level, names);
   if (nameIssue) problems.push(nameIssue);
   const textProblems: string[] = [];
-  if (!CODE_RE.test(code)) textProblems.push("Enter a valid code.");
-  if (taken) textProblems.push("That code is already in use.");
-  if (needsParent && !parentCode) textProblems.push("Choose where it goes.");
+  if (!CODE_RE.test(code)) textProblems.push(t("taxonomy.dialog.validCode"));
+  if (taken) textProblems.push(t("taxonomy.dialog.codeTaken"));
+  if (needsParent && !parentCode) textProblems.push(t("taxonomy.dialog.chooseParent"));
+  // A preset parent (from a suggestion or a sector's "Add skill") can be a faith sector: say so before
+  // sending a request the server would refuse.
+  if (!isSuperAdmin && parents.some((p) => p.code === parentCode && p.superOnly)) {
+    textProblems.push(t("taxonomy.detail.faithSkillHint"));
+  }
   if (sensitive && !sensitiveReason.trim())
     problems.push({ key: "sensitiveReasonRequired", field: "sensitive-reason" });
   if (level === "INTEREST_CHIP" && !enabled && !disabledReason.trim())
@@ -162,12 +166,12 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
 
   const inlineCodeError =
     codeError ??
-    (taken ? "That code is already in use. Edit it to make it unique." : null) ??
+    (taken ? t("taxonomy.dialog.codeTakenEdit") : null) ??
     null;
   const clientCodeError = codeInvalid
-    ? "Use capital letters, digits and underscores only, starting with a letter (2 to 64 characters)."
+    ? t("taxonomy.dialog.codeFormat")
     : null;
-  const shownCodeError = inlineCodeError ?? clientCodeError ?? (submitted && !code ? "Enter a code." : null);
+  const shownCodeError = inlineCodeError ?? clientCodeError ?? (submitted && !code ? t("taxonomy.dialog.enterCode") : null);
 
   return (
     <form
@@ -179,10 +183,8 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
       noValidate
     >
       <DialogHeader>
-        <DialogTitle>Add {LEVEL_LABEL[level].toLowerCase()}</DialogTitle>
-        <DialogDescription>
-          Items are never deleted: you can retire one later, and people who already have it keep it.
-        </DialogDescription>
+        <DialogTitle>{t(`taxonomy.addLevel.${level}`)}</DialogTitle>
+        <DialogDescription>{t("taxonomy.dialog.description")}</DialogDescription>
       </DialogHeader>
 
       {formError && (
@@ -193,7 +195,7 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
 
       {needsParent && (
         <div className="space-y-1.5">
-          <Label htmlFor="tax-new-parent">{level === "SKILL" ? "Sector" : "Area"}</Label>
+          <Label htmlFor="tax-new-parent">{t(level === "SKILL" ? "taxonomy.level.SECTOR" : "taxonomy.level.AREA")}</Label>
           <select
             id="tax-new-parent"
             value={parentCode}
@@ -202,21 +204,28 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
               setParentError(null);
             }}
             aria-invalid={!!parentError}
+            aria-describedby={showFaithHint ? "tax-new-parent-faith" : undefined}
             className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <option value="">Choose…</option>
+            <option value="">{t("taxonomy.dialog.choose")}</option>
             {parents.map((p) => (
-              <option key={p.code} value={p.code}>
-                {p.label}
+              <option key={p.code} value={p.code} disabled={p.superOnly && !isSuperAdmin}>
+                {p.superOnly ? `${p.label} (${t("taxonomy.sectors.superOnly")})` : p.label}
               </option>
             ))}
           </select>
+          {showFaithHint && (
+            <p id="tax-new-parent-faith" className="flex items-center gap-1 text-xs text-muted-foreground">
+              <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
+              {t("taxonomy.detail.faithSkillHint")}
+            </p>
+          )}
           {parentError && <p className="text-sm text-destructive">{parentError}</p>}
         </div>
       )}
 
       <div className="space-y-1.5">
-        <Label htmlFor="tax-new-name-en">English name (required)</Label>
+        <Label htmlFor="tax-new-name-en">{t("taxonomy.dialog.englishName")}</Label>
         <Input
           id="tax-new-name-en"
           value={names.en}
@@ -228,7 +237,7 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="tax-new-code">Code</Label>
+        <Label htmlFor="tax-new-code">{t("taxonomy.detail.code")}</Label>
         <Input
           id="tax-new-code"
           value={code}
@@ -243,8 +252,7 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
           aria-describedby="tax-new-code-hint tax-new-code-error"
         />
         <p id="tax-new-code-hint" className="text-xs text-muted-foreground">
-          Suggested from the English name. You can edit it now, but it can never be changed after you save, because
-          people&apos;s saved profiles refer to it.
+          {t("taxonomy.dialog.codeHint")}
         </p>
         <p id="tax-new-code-error" role={shownCodeError ? "alert" : undefined} className="text-sm text-destructive">
           {shownCodeError}
@@ -258,7 +266,7 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
         <div className="mt-3 space-y-3">
           {NAME_LOCALES.filter((l) => l !== "en").map((l) => (
             <div key={l} className="space-y-1">
-              <Label htmlFor={`tax-new-name-${l}`}>{LOCALE_LABEL[l]}</Label>
+              <Label htmlFor={`tax-new-name-${l}`}>{t(`taxonomy.lang.${l}`)}</Label>
               <Input
                 id={`tax-new-name-${l}`}
                 value={names[l]}
@@ -275,7 +283,7 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
 
       {(level === "AREA" || level === "SECTOR") && (
         <div className="flex items-center justify-between gap-3 rounded-md border p-3">
-          <Label htmlFor="tax-new-interest">Can be picked as a personal interest</Label>
+          <Label htmlFor="tax-new-interest">{t("taxonomy.detail.interest")}</Label>
           <Switch id="tax-new-interest" checked={interest} onCheckedChange={setInterest} />
         </div>
       )}
@@ -283,12 +291,12 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
       {level === "SKILL" && (
         <div className="space-y-3 rounded-md border p-3">
           <div className="flex items-center justify-between gap-3">
-            <Label htmlFor="tax-new-sensitive">Sensitive (involves children or vulnerable adults)</Label>
+            <Label htmlFor="tax-new-sensitive">{t("taxonomy.dialog.sensitive")}</Label>
             <Switch id="tax-new-sensitive" checked={sensitive} onCheckedChange={setSensitive} />
           </div>
           {sensitive && (
             <div className="space-y-1">
-              <Label htmlFor="tax-new-sensitive-reason">Reason (required)</Label>
+              <Label htmlFor="tax-new-sensitive-reason">{t("taxonomy.detail.reasonRequired")}</Label>
               <Textarea
                 id="tax-new-sensitive-reason"
                 value={sensitiveReason}
@@ -306,7 +314,7 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
         <div className="space-y-3 rounded-md border p-3">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <Label htmlFor="tax-new-enabled">Enabled</Label>
+              <Label htmlFor="tax-new-enabled">{t("taxonomy.detail.enabled")}</Label>
               {!isSuperAdmin && (
                 <p id="tax-new-enabled-hint" className="text-xs text-muted-foreground">
                   {t("taxonomy.chipStartsDisabledHint")}
@@ -323,7 +331,7 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
           </div>
           {!enabled && (
             <div className="space-y-1">
-              <Label htmlFor="tax-new-disabled-reason">Reason it is off (required)</Label>
+              <Label htmlFor="tax-new-disabled-reason">{t("taxonomy.detail.disabledReason")}</Label>
               <Textarea
                 id="tax-new-disabled-reason"
                 value={disabledReason}
@@ -345,11 +353,11 @@ function DialogBody({ onOpenChange, preset, index, isSuperAdmin, submitLabel, on
 
       <DialogFooter>
         <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={busy}>
-          Cancel
+          {t("taxonomy.detail.cancel")}
         </Button>
         <Button type="submit" disabled={busy}>
           {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-          {submitLabel ?? "Add"}
+          {submitLabel ?? t("taxonomy.dialog.add")}
         </Button>
       </DialogFooter>
     </form>

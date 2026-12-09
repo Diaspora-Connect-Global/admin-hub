@@ -87,7 +87,7 @@ export default function Categories() {
   const handleCreate = async (input: CreateTaxonomyItemInput) => {
     const result = await actions.create(input);
     if (result.ok) {
-      toast({ title: "Added" });
+      toast({ title: t("taxonomy.page.added") });
       const pl: TaxonomyLevel | null = parentLevel(input.level);
       if (pl && input.parentCode) {
         const parentKey = itemKey(pl, input.parentCode);
@@ -110,26 +110,23 @@ export default function Categories() {
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-semibold text-foreground">
             <ListTree className="h-6 w-6 text-primary" />
-            Categories
+            {t("taxonomy.page.title")}
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            The list people pick from on their profile: areas, sectors and skills, plus interest chips. Items are
-            retired, never deleted, so saved profiles keep meaning something.
-          </p>
+          <p className="mt-1 text-sm text-muted-foreground">{t("taxonomy.page.description")}</p>
         </div>
 
         <SettingsTabs />
 
         <Tabs defaultValue="list">
           <TabsList>
-            <TabsTrigger value="list">Category list</TabsTrigger>
-            <TabsTrigger value="suggestions">Suggestions</TabsTrigger>
+            <TabsTrigger value="list">{t("taxonomy.page.tabList")}</TabsTrigger>
+            <TabsTrigger value="suggestions">{t("taxonomy.page.tabSuggestions")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="list" className="space-y-4">
             <div className="flex flex-wrap items-end gap-4">
               <div className="min-w-[14rem] flex-1 space-y-1.5">
-                <Label htmlFor="tax-search">Search by code or English name</Label>
+                <Label htmlFor="tax-search">{t("taxonomy.page.search")}</Label>
                 <div className="relative">
                   <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" aria-hidden="true" />
                   <Input
@@ -144,15 +141,15 @@ export default function Categories() {
               </div>
               <div className="flex items-center gap-2 pb-2">
                 <Switch id="tax-show-retired" checked={showRetired} onCheckedChange={setShowRetired} />
-                <Label htmlFor="tax-show-retired">Show retired</Label>
+                <Label htmlFor="tax-show-retired">{t("taxonomy.page.showRetired")}</Label>
               </div>
               <div className="flex gap-2">
                 <Button variant="outline" onClick={() => void refetch()} disabled={loading}>
                   {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
-                  Reload
+                  {t("taxonomy.page.reload")}
                 </Button>
                 <Button onClick={() => setAdding({ level: "AREA" })}>
-                  <Plus className="mr-1 h-4 w-4" /> Add area
+                  <Plus className="mr-1 h-4 w-4" /> {t("taxonomy.addLevel.AREA")}
                 </Button>
               </div>
             </div>
@@ -160,14 +157,14 @@ export default function Categories() {
             {error && !data ? (
               <Alert variant="destructive" role="alert">
                 <AlertDescription className="flex items-center justify-between gap-3">
-                  Could not load the category list.
+                  {t("taxonomy.page.loadFailed")}
                   <Button size="sm" variant="outline" onClick={() => void refetch()}>
-                    Try again
+                    {t("taxonomy.page.tryAgain")}
                   </Button>
                 </AlertDescription>
               </Alert>
             ) : loading && !data ? (
-              <div className="space-y-2" aria-busy="true" aria-label="Loading categories">
+              <div className="space-y-2" aria-busy="true" aria-label={t("taxonomy.page.loading")}>
                 {Array.from({ length: 7 }).map((_, i) => (
                   <Skeleton key={i} className="h-9 w-full" />
                 ))}
@@ -175,8 +172,8 @@ export default function Categories() {
             ) : nothing ? (
               <Card>
                 <CardContent className="space-y-3 py-10 text-center">
-                  <p className="text-sm text-muted-foreground">There are no categories yet.</p>
-                  <Button onClick={() => setAdding({ level: "AREA" })}>Add the first area</Button>
+                  <p className="text-sm text-muted-foreground">{t("taxonomy.page.empty")}</p>
+                  <Button onClick={() => setAdding({ level: "AREA" })}>{t("taxonomy.page.addFirstArea")}</Button>
                 </CardContent>
               </Card>
             ) : (
@@ -184,8 +181,8 @@ export default function Categories() {
                 <div>
                   {rows.length === 0 ? (
                     <p className="py-6 text-center text-sm text-muted-foreground" role="status">
-                      No category matches &ldquo;{query}&rdquo;.
-                      {!showRetired && " Retired items are hidden."}
+                      {t("taxonomy.page.noMatch", { query })}
+                      {!showRetired && ` ${t("taxonomy.page.retiredHidden")}`}
                     </p>
                   ) : (
                     <TaxonomyTree
@@ -233,7 +230,7 @@ export default function Categories() {
                   ) : (
                     <Card>
                       <CardContent className="py-10 text-center text-sm text-muted-foreground">
-                        Choose an item in the list to see and edit its details.
+                        {t("taxonomy.page.chooseItem")}
                       </CardContent>
                     </Card>
                   )}

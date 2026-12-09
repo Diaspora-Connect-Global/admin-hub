@@ -10,22 +10,9 @@ export const NAME_MAX = 120;
 export const REASON_MAX = 300;
 export const CODE_RE = /^[A-Z][A-Z0-9_]{1,63}$/;
 
-export const LEVEL_LABEL: Record<TaxonomyLevel, string> = {
-  AREA: "Area",
-  SECTOR: "Sector",
-  SKILL: "Skill",
-  INTEREST_CHIP: "Interest chip",
-};
-
 export const NAME_LOCALES = ["en", "de", "fr", "it", "nl"] as const;
 export type NameLocale = (typeof NAME_LOCALES)[number];
-export const LOCALE_LABEL: Record<NameLocale, string> = {
-  en: "English",
-  de: "German",
-  fr: "French",
-  it: "Italian",
-  nl: "Dutch",
-};
+// Level and language names are translated: `taxonomy.level.<LEVEL>` and `taxonomy.lang.<locale>`.
 
 // ---------- Codes ----------
 
@@ -358,29 +345,78 @@ export function visibleRows(index: TaxonomyIndex, opts: RowOptions): TreeRow[] {
 
 // ---------- Parents ----------
 
+/** The Religion & faith area: putting a skill in one of its sectors needs a super admin. */
+export const FAITH_AREA_CODE = "RELIGION_FAITH";
+
 export interface ParentOption {
   code: string;
   label: string;
+  /** Only a super admin may put the item here (the server refuses anyone else). */
+  superOnly: boolean;
 }
 
-/** Valid parents for a level: sector/chip -> areas, skill -> sectors. Retired parents are left out. */
-export function parentOptions(index: TaxonomyIndex, level: TaxonomyLevel): ParentOption[] {
+/**
+ * Valid parents for a level: sector/chip -> areas, skill -> sectors. Retired parents are left out.
+ * `superOnly` mirrors the server's faith-area rule: a skill created in or moved to a sector of the
+ * faith area, and a sector MOVED into the faith area (it carries its skills), need a super admin.
+ * Creating an empty sector there does not.
+ */
+export function parentOptions(index: TaxonomyIndex, level: TaxonomyLevel, purpose: "create" | "move"): ParentOption[] {
   if (level === "AREA") return [];
   const out: ParentOption[] = [];
   for (const rec of index.items.values()) {
     if (rec.retired) continue;
     if (level === "SKILL" && rec.level === "SECTOR") {
       const area = index.items.get(itemKey("AREA", rec.parentCode ?? ""));
-      out.push({ code: rec.code, label: `${area?.names.en ?? ""} › ${rec.names.en}` });
+      out.push({
+        code: rec.code,
+        label: `${area?.names.en ?? ""} › ${rec.names.en}`,
+        superOnly: rec.parentCode === FAITH_AREA_CODE,
+      });
     } else if ((level === "SECTOR" || level === "INTEREST_CHIP") && rec.level === "AREA") {
-      out.push({ code: rec.code, label: rec.names.en });
+      out.push({
+        code: rec.code,
+        label: rec.names.en,
+        superOnly: level === "SECTOR" && purpose === "move" && rec.code === FAITH_AREA_CODE,
+      });
     }
   }
   return out.sort((a, b) => a.label.localeCompare(b.label));
 }
 
-/** Whether this sector sits in the Religion & faith area (adding a skill there needs a super admin). */
-export const FAITH_AREA_CODE = "RELIGION_FAITH";
+/** What drops out of the public pickers when this area or sector is retired. */
+export interface RetireImpact {
+  sectors: number;
+  skills: number;
+  chips: number;
+}
+
+/**
+ * Children that people can pick today and could not once this item is retired: live sectors,
+ * live non-sensitive skills (sensitive ones are never in the pickers) and live enabled chips.
+ * The children keep their own state and come back when the parent is restored.
+ */
+export function retireImpact(index: TaxonomyIndex, rec: ItemRecord): RetireImpact {
+  const impact: RetireImpact = { sectors: 0, skills: 0, chips: 0 };
+  const pickableSkills = (sector: ItemRecord) =>
+    sector.children.filter((k) => {
+      const skill = index.items.get(k);
+      return !!skill && !skill.retired && !skill.sensitive;
+    }).length;
+  if (rec.level === "SECTOR") {
+    impact.skills = pickableSkills(rec);
+  } else if (rec.level === "AREA") {
+    for (const ck of rec.children) {
+      const child = index.items.get(ck);
+      if (!child || child.retired) continue;
+      if (child.level === "SECTOR") {
+        impact.sectors += 1;
+        impact.skills += pickableSkills(child);
+      } else if (child.enabled !== false) impact.chips += 1;
+    }
+  }
+  return impact;
+}
 
 export interface SectorOption {
   code: string;
