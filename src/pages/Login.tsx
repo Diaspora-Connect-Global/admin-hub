@@ -10,7 +10,8 @@ import { forgotPasswordNavigation } from "@/lib/setPassword";
 import { toast } from "@/hooks/use-toast";
 import i18n from "@/i18n";
 import { consumeSignOutReason, writeStoredActivity } from "@/lib/idleSessionChannel";
-import { login as authLogin } from "@/services/networks/graphql/admin";
+import { login as authLogin, completeTwoFactorLogin, type LoginResponse, type TwoFactorChallenge } from "@/services/networks/graphql/admin";
+import { TwoFactorLoginStep } from "@/components/auth/TwoFactorLoginStep";
 import { setAccessToken, setRefreshToken, setUserId, setUserEmail, setAdminProfile } from "@/stores/session";
 import { useSessionStore } from "@/stores/sessionStore";
 import { useSessionStoreHydrated } from "@/hooks/useSessionStoreHydrated";
@@ -70,6 +71,9 @@ export default function Login() {
   const [rememberMe, setRememberMe] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
+  // Second sign-in step (admins with two-step verification on). Held in memory only.
+  const [challenge, setChallenge] = useState<TwoFactorChallenge | null>(null);
+  const [challengeNotice, setChallengeNotice] = useState<string | null>(null);
 
   const validateForm = () => {
     const newErrors: { email?: string; password?: string } = {};
@@ -90,6 +94,46 @@ export default function Login() {
     return Object.keys(newErrors).length === 0;
   };
 
+  /** Everything a successful sign-in does, whether or not it needed a second step. */
+  const finishSignIn = (data: LoginResponse) => {
+    writeStoredActivity(Date.now()); // a fresh sign-in is activity (a stale value must not sign it straight out)
+    setAccessToken(data.accessToken);
+    setRefreshToken(data.refreshToken ?? null);
+    setUserId(data.admin?.userId ?? null);
+    setUserEmail(data.email ?? email);
+    setAdminProfile(data.admin ?? null);
+
+    setIsLoading(false);
+    toast({
+      title: "Login Successful",
+      description: "Welcome back! Redirecting to dashboard...",
+    });
+    const from = (location.state as { from?: { pathname: string } })?.from?.pathname;
+    navigate(from ?? "/", { replace: true });
+  };
+
+  const submitTwoFactorCode = async (code: string) => {
+    if (!challenge) return { code: "ADMIN_2FA_CODE_EXPIRED" };
+    const result = await completeTwoFactorLogin(email, challenge.token, code);
+    if (result.ok && result.data) {
+      finishSignIn(result.data);
+      return null;
+    }
+    return { code: "error" in result ? result.error.code : undefined };
+  };
+
+  const leaveTwoFactor = (reason: "back" | "expired" | "tooMany") => {
+    setChallenge(null);
+    setPassword("");
+    setChallengeNotice(
+      reason === "expired"
+        ? i18n.t("adminSecurity.login.expiredNotice")
+        : reason === "tooMany"
+          ? i18n.t("adminSecurity.errors.ADMIN_2FA_TOO_MANY_ATTEMPTS")
+          : null,
+    );
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -99,21 +143,14 @@ export default function Login() {
     
     const result = await authLogin(email, password);
     
-    if (result.ok) {
-      writeStoredActivity(Date.now()); // a fresh sign-in is activity (a stale value must not sign it straight out)
-      setAccessToken(result.data.accessToken);
-      setRefreshToken(result.data.refreshToken ?? null);
-      setUserId(result.data.admin?.userId ?? null);
-      setUserEmail(result.data.email ?? email);
-      setAdminProfile(result.data.admin ?? null);
-
+    if (result.ok && result.twoFactor) {
       setIsLoading(false);
-      toast({
-        title: "Login Successful",
-        description: "Welcome back! Redirecting to dashboard...",
-      });
-      const from = (location.state as { from?: { pathname: string } })?.from?.pathname;
-      navigate(from ?? "/", { replace: true });
+      setChallengeNotice(null);
+      setChallenge(result.twoFactor);
+      return;
+    }
+    if (result.ok && result.data) {
+      finishSignIn(result.data);
     } else {
       const err = (result as { ok: false; error: { message: string } }).error;
       setIsLoading(false);
@@ -152,13 +189,25 @@ export default function Login() {
           {/* Login Card */}
           <Card className="border-border">
             <CardHeader className="space-y-1">
-              <CardTitle className="text-xl">Welcome back</CardTitle>
-              <CardDescription>
-                Sign in with a system, community, or association administrator account
-              </CardDescription>
+              <CardTitle className="text-xl">
+                {challenge ? i18n.t("adminSecurity.login.title") : "Welcome back"}
+              </CardTitle>
+              {!challenge && (
+                <CardDescription>
+                  Sign in with a system, community, or association administrator account
+                </CardDescription>
+              )}
             </CardHeader>
             <CardContent>
+              {challenge ? (
+                <TwoFactorLoginStep challenge={challenge} onSubmit={submitTwoFactorCode} onExit={leaveTwoFactor} />
+              ) : (
               <form onSubmit={handleLogin} className="space-y-4">
+                {challengeNotice && (
+                  <p role="alert" className="text-sm text-destructive">
+                    {challengeNotice}
+                  </p>
+                )}
                 {/* Email Field */}
                 <div className="space-y-2">
                   <Label htmlFor="email">Email</Label>
@@ -259,6 +308,7 @@ export default function Login() {
                   )}
                 </Button>
               </form>
+              )}
 
               {/* Security Note */}
               <p className="mt-4 text-xs text-center text-muted-foreground">
