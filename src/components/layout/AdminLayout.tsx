@@ -26,7 +26,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
 
       <div className={cn("transition-all duration-300 ml-0", sidebarCollapsed ? "md:ml-16" : "md:ml-64")}>
         <AdminHeader onOpenMobileNav={() => setMobileOpen(true)} />
-        <main className="p-4 sm:p-6">{children}</main>
+        <main className="min-w-0 p-4 sm:p-6">{children}</main>
       </div>
     </div>
   );

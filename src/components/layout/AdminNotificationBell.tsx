@@ -194,7 +194,7 @@ export function AdminNotificationBell() {
         </Button>
       </PopoverTrigger>
 
-      <PopoverContent className="w-[420px] p-0" align="end">
+      <PopoverContent className="w-[min(420px,calc(100vw-1rem))] p-0" align="end">
         <div className="px-4 py-3 flex items-center justify-between">
           <div>
             <p className="text-sm font-semibold">Notifications</p>
