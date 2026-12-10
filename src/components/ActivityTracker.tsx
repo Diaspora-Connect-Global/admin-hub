@@ -18,7 +18,7 @@ function headers(): Record<string, string> {
  * Records which pages are opened and for how long (see src/lib/activity/tracker.ts).
  * Mounted once inside the router; renders nothing and holds no state.
  */
-export default function ActivityTracker() {
+export default function ActivityTracker(): null {
   const { pathname } = useLocation();
 
   useEffect(() => {
