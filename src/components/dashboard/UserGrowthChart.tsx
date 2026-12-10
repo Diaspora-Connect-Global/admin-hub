@@ -28,7 +28,7 @@ const data = [
 
 export function UserGrowthChart() {
   return (
-    <div className="glass rounded-xl p-5 animate-fade-in h-full">
+    <div className="glass rounded-xl p-5 min-w-0 animate-fade-in h-full">
       <div className="mb-4">
         <h3 className="font-semibold text-foreground">User Growth Trend</h3>
         <p className="text-sm text-muted-foreground">Daily new user registrations</p>

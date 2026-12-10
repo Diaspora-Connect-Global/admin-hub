@@ -9,7 +9,7 @@ const data = [
 
 export function EscrowActivityChart() {
   return (
-    <div className="glass rounded-xl p-5 animate-fade-in h-full">
+    <div className="glass rounded-xl p-5 min-w-0 animate-fade-in h-full">
       <div className="mb-4">
         <h3 className="font-semibold text-foreground">Escrow Activity</h3>
         <p className="text-sm text-muted-foreground">Distribution by status</p>

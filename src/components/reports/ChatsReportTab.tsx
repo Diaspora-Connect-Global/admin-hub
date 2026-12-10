@@ -77,10 +77,10 @@ export function ChatsReportTab({
   return (
     <TabsContent value="chats" className="space-y-6">
       {/* Period selector */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex w-full items-center gap-3 sm:w-auto">
           <Select value={chatPeriod} onValueChange={setChatPeriod}>
-            <SelectTrigger className="w-[180px] bg-background/50 border-border/50">
+            <SelectTrigger className="w-full sm:w-[180px] bg-background/50 border-border/50">
               <SelectValue placeholder="Period" />
             </SelectTrigger>
             <SelectContent className="bg-card border-border">

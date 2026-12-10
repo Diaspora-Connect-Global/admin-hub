@@ -62,7 +62,7 @@ export function VendorsReportTab({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <Select value={vendorPeriod} onValueChange={setVendorPeriod}>
-            <SelectTrigger className="w-[180px] bg-background/50 border-border/50">
+            <SelectTrigger className="w-full sm:w-[180px] bg-background/50 border-border/50">
               <SelectValue placeholder="Period" />
             </SelectTrigger>
             <SelectContent className="bg-card border-border">

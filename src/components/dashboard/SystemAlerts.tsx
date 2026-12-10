@@ -94,7 +94,7 @@ export function SystemAlerts() {
             >
               <Icon className={cn("w-5 h-5 mt-0.5 flex-shrink-0", config.text)} />
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
+                <div className="flex flex-wrap items-center gap-x-2 mb-1">
                   <span className={cn("text-xs font-medium", config.text)}>{alert.entity}</span>
                   <span className="text-xs text-muted-foreground">{alert.timestamp}</span>
                   {alert.status === "new" && (
@@ -105,7 +105,7 @@ export function SystemAlerts() {
                 </div>
                 <p className="text-sm text-foreground">{alert.message}</p>
               </div>
-              <div className="flex gap-1">
+              <div className="flex flex-shrink-0 gap-1">
                 <Button variant="ghost" size="icon" className="h-7 w-7">
                   <Eye className="w-3.5 h-3.5" />
                 </Button>

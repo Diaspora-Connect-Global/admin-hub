@@ -208,7 +208,7 @@ export function PostDetailDialog({ post, onClose }: PostDetailDialogProps) {
                       setOffset(0);
                     }}
                   >
-                    <SelectTrigger id="reaction-type-filter" className="h-8 w-[220px]">
+                    <SelectTrigger id="reaction-type-filter" className="h-8 w-full sm:w-[220px]">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

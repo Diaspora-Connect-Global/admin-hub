@@ -261,7 +261,7 @@ export default function UserDetail() {
                 {initials}
               </AvatarFallback>
             </Avatar>
-            <div className="space-y-1">
+            <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-3">
                 <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{displayName}</h1>
                 <AccountStatusBadge {...status} />
@@ -269,7 +269,7 @@ export default function UserDetail() {
                   <StatusBadge variant="info">{t("users.verified")}</StatusBadge>
                 )}
               </div>
-              <p className="text-sm text-muted-foreground">
+              <p className="break-all text-sm text-muted-foreground">
                 {[profile.email, profile.phone].filter(Boolean).join(" · ") || "—"}
               </p>
               {status.statusReason && (

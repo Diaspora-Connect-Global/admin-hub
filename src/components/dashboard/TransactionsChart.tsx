@@ -30,8 +30,8 @@ const data = [
 
 export function TransactionsChart() {
   return (
-    <div className="glass rounded-xl p-5 animate-fade-in">
-      <div className="flex items-center justify-between mb-6">
+    <div className="glass rounded-xl p-5 min-w-0 animate-fade-in">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
         <div>
           <h3 className="font-semibold text-foreground">Transactions</h3>
           <p className="text-sm text-muted-foreground">Last 30 days activity</p>

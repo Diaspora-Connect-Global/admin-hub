@@ -45,7 +45,7 @@ export function RecentSignups() {
               className="flex items-center justify-between p-3 rounded-lg bg-secondary/30 hover:bg-secondary/50 transition-colors"
             >
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-x-2">
                   <p className="font-medium text-foreground truncate">{user.name}</p>
                   <Badge variant="outline" className={status.className}>
                     {status.label}
@@ -53,7 +53,7 @@ export function RecentSignups() {
                 </div>
                 <p className="text-sm text-muted-foreground truncate">{user.email}</p>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-shrink-0 items-center gap-1 sm:gap-3">
                 <span className="text-xs text-muted-foreground whitespace-nowrap">{user.joinedAt}</span>
                 <Button variant="ghost" size="icon" className="h-8 w-8">
                   <Eye className="w-4 h-4" />
