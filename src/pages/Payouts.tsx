@@ -254,7 +254,7 @@ export default function Payouts() {
         {/* Header */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-foreground">{t("payouts.title")}</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground">{t("payouts.title")}</h1>
             <p className="text-muted-foreground">{t("payouts.subtitle")}</p>
           </div>
           <Button
@@ -523,7 +523,7 @@ export default function Payouts() {
                 selectedId={payoutVendorId || null}
                 onSelect={(option) => setPayoutVendorId(option.id)}
               />
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <Label htmlFor="payoutAmount">{t("payouts.amountMajor")} *</Label>
                   <Input

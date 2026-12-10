@@ -148,7 +148,7 @@ export default function WalletLedger() {
       <div className="space-y-6 animate-fade-in">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-bold text-foreground">{t("walletLedger.title")}</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground">{t("walletLedger.title")}</h1>
           <p className="text-muted-foreground">{t("walletLedger.subtitle")}</p>
         </div>
 
@@ -157,10 +157,10 @@ export default function WalletLedger() {
         {/* Owner lookup */}
         <div className="glass rounded-xl border border-border p-4 space-y-3">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-start">
-            <div className="space-y-1.5">
+            <div className="w-full space-y-1.5 sm:w-auto">
               <Label htmlFor="ownerType">{t("walletLedger.ownerType")}</Label>
               <Select value={ownerTypeInput} onValueChange={changeOwnerType}>
-                <SelectTrigger id="ownerType" className="w-[180px] bg-card border-border">
+                <SelectTrigger id="ownerType" className="w-full sm:w-[180px] bg-card border-border">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -173,7 +173,7 @@ export default function WalletLedger() {
               </Select>
             </div>
             {ownerTypeInput !== "platform" && (
-              <div className="flex-1 min-w-[240px]">
+              <div className="min-w-0 flex-1 sm:min-w-[240px]">
                 <SearchPicker
                   inputId="ownerSearch"
                   label={t("walletLedger.owner")}
@@ -310,7 +310,7 @@ export default function WalletLedger() {
               </div>
 
               {/* Pagination */}
-              <div className="flex items-center justify-between px-4 py-3 border-t border-border">
+              <div className="flex flex-col gap-2 px-4 py-3 border-t border-border sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-sm text-muted-foreground">
                   {t("walletLedger.showingCount", { shown: entries.length, total })}
                 </p>

@@ -581,7 +581,7 @@ export default function Associations() {
         {/* Header */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold text-foreground">{t('associations.title')}</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{t('associations.title')}</h1>
             <p className="text-muted-foreground">{t('associations.subtitle')}</p>
           </div>
           <div className="flex items-center gap-3">
@@ -622,7 +622,7 @@ export default function Associations() {
                   />
                 </div>
                 <Select value={typeFilter} onValueChange={setTypeFilter}>
-                  <SelectTrigger className="w-[180px]">
+                  <SelectTrigger className="w-full sm:w-[180px]">
                     <SelectValue placeholder={t('associations.typeFilter')} />
                   </SelectTrigger>
                   <SelectContent>
@@ -633,7 +633,7 @@ export default function Associations() {
                   </SelectContent>
                 </Select>
                 <Select value={paidFilter} onValueChange={setPaidFilter}>
-                  <SelectTrigger className="w-[140px]">
+                  <SelectTrigger className="w-full sm:w-[140px]">
                     <SelectValue placeholder={t('associations.paidFilter')} />
                   </SelectTrigger>
                   <SelectContent>
@@ -644,7 +644,7 @@ export default function Associations() {
                 </Select>
               </div>
               <div className="flex flex-wrap items-center gap-4">
-                <div className="w-[250px]">
+                <div className="w-full sm:w-[250px]">
                   <MultiSelect
                     options={communityOptions}
                     selected={linkedCommunitiesFilter}
@@ -652,7 +652,7 @@ export default function Associations() {
                     placeholder={t('associations.linkedCommunitiesFilter')}
                   />
                 </div>
-                <div className="w-[250px]">
+                <div className="w-full sm:w-[250px]">
                   <MultiSelect
                     options={countryOptions}
                     selected={countriesFilter}
@@ -661,7 +661,7 @@ export default function Associations() {
                   />
                 </div>
                 <Select value={sortBy} onValueChange={setSortBy}>
-                  <SelectTrigger className="w-[200px]">
+                  <SelectTrigger className="w-full sm:w-[200px]">
                     <SelectValue placeholder={t('associations.sortBy')} />
                   </SelectTrigger>
                   <SelectContent>
@@ -819,7 +819,7 @@ export default function Associations() {
                 </TableBody>
               </Table>
             </div>
-            <div className="flex items-center justify-between border-t border-border/50 px-4 py-3">
+            <div className="flex flex-col gap-2 border-t border-border/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-muted-foreground">
                 {filteredAssociations.length > 0
                   ? `${t("associations.showing")} 1-${filteredAssociations.length} ${t("associations.of")} ${filteredAssociations.length}`
@@ -1091,7 +1091,7 @@ export default function Associations() {
               {/* Payment / Monetization */}
               <div className="space-y-4">
                 <h3 className="font-semibold text-foreground">{t('associations.form.paymentInfo')}</h3>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <div>
                     <Label>{t('associations.form.isPaid')}</Label>
                     <p className="text-sm text-muted-foreground">{t('associations.form.isPaidDesc')}</p>
@@ -1191,7 +1191,7 @@ export default function Associations() {
           </DialogHeader>
           {selectedAssociation && (
             <Tabs defaultValue="basic" className="w-full">
-              <TabsList className="grid w-full grid-cols-5">
+              <TabsList className="flex h-auto w-full flex-wrap sm:grid sm:grid-cols-5">
                 <TabsTrigger value="basic">{t('associations.detail.basicInfo')}</TabsTrigger>
                 <TabsTrigger value="communities">{t('associations.detail.linkedCommunities')}</TabsTrigger>
                 <TabsTrigger value="admins">{t('associations.detail.admins')}</TabsTrigger>

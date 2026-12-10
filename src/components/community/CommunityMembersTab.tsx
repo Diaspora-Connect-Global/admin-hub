@@ -80,7 +80,7 @@ export function CommunityMembersTab({
               return (
               <div
                 key={req.userId}
-                className="flex items-center justify-between p-3 rounded-lg bg-warning/10 border border-warning/20"
+                className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between p-3 rounded-lg bg-warning/10 border border-warning/20"
               >
                 <div>
                   <p className="text-sm font-medium">{u.name}</p>
@@ -90,7 +90,7 @@ export function CommunityMembersTab({
                       .join(" · ")}
                   </p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <Button size="sm" variant="outline" className="text-success" onClick={() => onApprove(req.userId)}>
                     <Check className="mr-1 h-3 w-3" /> Approve
                   </Button>
@@ -116,12 +116,12 @@ export function CommunityMembersTab({
 
       <Card className="glass">
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle className="text-base">Members ({membersTotal || communityMemberRows.length})</CardTitle>
               <CardDescription>Community members and their roles.</CardDescription>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="outline" size="sm"><Download className="mr-2 h-4 w-4" /> Export CSV</Button>
               <Button size="sm" onClick={() => setInviteMemberOpen(true)}><UserPlus className="mr-2 h-4 w-4" /> Invite Member</Button>
             </div>

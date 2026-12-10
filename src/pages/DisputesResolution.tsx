@@ -286,7 +286,7 @@ export default function DisputesResolution() {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{t('disputes.title')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{t('disputes.title')}</h1>
           <p className="text-muted-foreground">
             {t('disputes.searchPlaceholder')}
           </p>
@@ -296,7 +296,7 @@ export default function DisputesResolution() {
 
         {/* Top Bar */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-1 items-center gap-4">
+          <div className="flex flex-1 flex-wrap items-center gap-4">
             <div className="relative flex-1 max-w-sm">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -307,7 +307,7 @@ export default function DisputesResolution() {
               />
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" disabled={selectedDisputes.length === 0}>
@@ -330,10 +330,10 @@ export default function DisputesResolution() {
 
         {/* Filters */}
         <div className="flex flex-wrap items-center gap-4 p-4 bg-card rounded-lg border">
-          <div className="space-y-1">
+          <div className="w-full space-y-1 sm:w-auto">
             <Label className="text-xs">Status</Label>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-[130px]">
+              <SelectTrigger className="w-full sm:w-[130px]">
                 <SelectValue placeholder="All" />
               </SelectTrigger>
               <SelectContent className="bg-popover">
@@ -346,10 +346,10 @@ export default function DisputesResolution() {
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-1">
+          <div className="w-full space-y-1 sm:w-auto">
             <Label className="text-xs">Priority</Label>
             <Select value={priorityFilter} onValueChange={setPriorityFilter}>
-              <SelectTrigger className="w-[130px]">
+              <SelectTrigger className="w-full sm:w-[130px]">
                 <SelectValue placeholder="All" />
               </SelectTrigger>
               <SelectContent className="bg-popover">
@@ -361,10 +361,10 @@ export default function DisputesResolution() {
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-1">
+          <div className="w-full space-y-1 sm:w-auto">
             <Label className="text-xs">Dispute Type</Label>
             <Select value={typeFilter} onValueChange={setTypeFilter}>
-              <SelectTrigger className="w-[150px]">
+              <SelectTrigger className="w-full sm:w-[150px]">
                 <SelectValue placeholder="All" />
               </SelectTrigger>
               <SelectContent className="bg-popover">
@@ -377,7 +377,7 @@ export default function DisputesResolution() {
               </SelectContent>
             </Select>
           </div>
-          <Button variant="outline" size="sm" className="mt-5" onClick={() => {
+          <Button variant="outline" size="sm" className="sm:mt-5" onClick={() => {
             setStatusFilter("all");
             setPriorityFilter("all");
             setTypeFilter("all");
@@ -502,7 +502,7 @@ export default function DisputesResolution() {
                 </div>
 
                 <Tabs defaultValue="overview" className="mt-6">
-                  <TabsList className="grid w-full grid-cols-3">
+                  <TabsList className="flex h-auto w-full flex-wrap sm:grid sm:grid-cols-3">
                     <TabsTrigger value="overview">Overview</TabsTrigger>
                     <TabsTrigger value="conversation">Conversation</TabsTrigger>
                     <TabsTrigger value="history">History</TabsTrigger>
@@ -511,7 +511,7 @@ export default function DisputesResolution() {
                   <TabsContent value="overview" className="space-y-4 mt-4">
                     <div className="p-4 rounded-lg border bg-card space-y-3">
                       <h4 className="font-semibold">Dispute Details</h4>
-                      <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                         <div><span className="text-muted-foreground">Type:</span> <span className="ml-2">{selectedDispute.type}</span></div>
                         <div><span className="text-muted-foreground">Status:</span> <span className="ml-2">{selectedDispute.status}</span></div>
                         <div><span className="text-muted-foreground">Priority:</span> <span className="ml-2">{selectedDispute.priority}</span></div>

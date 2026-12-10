@@ -482,23 +482,23 @@ export default function Events() {
   return (
     <AdminLayout>
       <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-foreground">{t.eventsTitle}</h1>
+        <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{t.eventsTitle}</h1>
         <p className="text-sm text-muted-foreground mt-1">{t.eventsSubtitle}</p>
       </div>
       {/* Top Controls */}
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="relative">
+          <div className="relative w-full sm:w-auto">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder={t.searchEvents}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9 w-64"
+              className="pl-9 w-full sm:w-64"
             />
           </div>
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-full sm:w-[140px]">
               <SelectValue placeholder={t.statusPlaceholder} />
             </SelectTrigger>
             <SelectContent>
@@ -510,7 +510,7 @@ export default function Events() {
             </SelectContent>
           </Select>
           <Select value={typeFilter} onValueChange={setTypeFilter}>
-            <SelectTrigger className="w-[120px]">
+            <SelectTrigger className="w-full sm:w-[120px]">
               <SelectValue placeholder={t.typePlaceholder} />
             </SelectTrigger>
             <SelectContent>
@@ -520,7 +520,7 @@ export default function Events() {
             </SelectContent>
           </Select>
           <Select value={sortBy} onValueChange={setSortBy}>
-            <SelectTrigger className="w-[160px]">
+            <SelectTrigger className="w-full sm:w-[160px]">
               <SelectValue placeholder={t.sortPlaceholder} />
             </SelectTrigger>
             <SelectContent>
@@ -593,11 +593,11 @@ export default function Events() {
                   </div>
                 ))}
               </div>
-              <div className="flex items-center justify-between text-sm text-muted-foreground">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between text-sm text-muted-foreground">
                 <span>
                   Showing {filteredEvents.length} of {totalEvents} events • Page {currentPage}
                 </span>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <Button
                     variant="outline"
                     size="sm"

@@ -328,7 +328,7 @@ export default function VendorManagement() {
         <SectionTabs section="vendors" labelKey="nav.vendors" />
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{t("vendors.title")}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{t("vendors.title")}</h1>
           <p className="text-muted-foreground">
             {t("vendors.searchPlaceholder")}
           </p>
@@ -336,7 +336,7 @@ export default function VendorManagement() {
 
         {/* Top Bar */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-1 items-center gap-4">
+          <div className="flex flex-1 flex-wrap items-center gap-4">
             <div className="relative flex-1 max-w-sm">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -350,7 +350,7 @@ export default function VendorManagement() {
               />
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" disabled={selectedVendors.length === 0}>
@@ -367,7 +367,7 @@ export default function VendorManagement() {
 
         {/* Filters */}
         <div className="flex flex-wrap items-center gap-4 p-4 bg-card rounded-lg border">
-          <div className="space-y-1">
+          <div className="w-full space-y-1 sm:w-auto">
             <Label className="text-xs">Status</Label>
             <Select
               value={statusFilter}
@@ -376,7 +376,7 @@ export default function VendorManagement() {
                 setPage(0);
               }}
             >
-              <SelectTrigger className="w-[150px]">
+              <SelectTrigger className="w-full sm:w-[150px]">
                 <SelectValue placeholder="All" />
               </SelectTrigger>
               <SelectContent className="bg-popover">
@@ -542,11 +542,11 @@ export default function VendorManagement() {
 
         {/* Pagination */}
         {!vendorsLoading && total > PAGE_SIZE && (
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted-foreground">
               Page {page + 1} of {totalPages}
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
@@ -658,7 +658,7 @@ export default function VendorManagement() {
                 </div>
 
                 <Tabs defaultValue="overview" className="mt-6">
-                  <TabsList className="grid w-full grid-cols-4">
+                  <TabsList className="flex h-auto w-full flex-wrap sm:grid sm:grid-cols-4">
                     <TabsTrigger value="overview">Overview</TabsTrigger>
                     <TabsTrigger value="products">Products</TabsTrigger>
                     <TabsTrigger value="orders">Orders</TabsTrigger>
@@ -666,19 +666,19 @@ export default function VendorManagement() {
                   </TabsList>
 
                   <TabsContent value="overview" className="space-y-4 mt-4">
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-3 p-4 rounded-lg border bg-card">
                         <h4 className="font-semibold">Vendor Info</h4>
                         <div className="space-y-2 text-sm">
-                          <div className="flex justify-between">
+                          <div className="flex justify-between gap-3">
                             <span className="text-muted-foreground">Name:</span>
                             <span>{selectedVendor.displayName}</span>
                           </div>
-                          <div className="flex justify-between">
+                          <div className="flex justify-between gap-3">
                             <span className="text-muted-foreground">Type:</span>
                             <span>{selectedVendor.type}</span>
                           </div>
-                          <div className="flex justify-between">
+                          <div className="flex justify-between gap-3">
                             <span className="text-muted-foreground">Status:</span>
                             <span>{selectedVendor.status}</span>
                           </div>
@@ -690,7 +690,7 @@ export default function VendorManagement() {
                         </h4>
                         {dashboardData?.getVendorDashboard && (
                           <div className="space-y-2 text-sm">
-                            <div className="flex justify-between">
+                            <div className="flex justify-between gap-3">
                               <span className="text-muted-foreground">
                                 Completed Orders:
                               </span>
@@ -699,7 +699,7 @@ export default function VendorManagement() {
                                   0}
                               </span>
                             </div>
-                            <div className="flex justify-between">
+                            <div className="flex justify-between gap-3">
                               <span className="text-muted-foreground">
                                 Total Earnings:
                               </span>
@@ -713,7 +713,7 @@ export default function VendorManagement() {
                                   : "—"}
                               </span>
                             </div>
-                            <div className="flex justify-between">
+                            <div className="flex justify-between gap-3">
                               <span className="text-muted-foreground">Avg Rating:</span>
                               {renderStars(
                                 dashboardData.getVendorDashboard.averageRating

@@ -195,7 +195,7 @@ export default function CaseTypeConfig() {
         {/* Header */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">{t("caseTypes.title")}</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{t("caseTypes.title")}</h1>
             <p className="text-muted-foreground">{t("caseTypes.subtitle")}</p>
           </div>
           <Button onClick={openCreate}>
@@ -248,7 +248,7 @@ export default function CaseTypeConfig() {
                         {ct.isActive ? t("caseTypes.active") : t("caseTypes.inactive")}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="whitespace-nowrap text-right">
                       <div className="flex items-center justify-end gap-1">
                         <Button
                           variant="ghost"
@@ -286,7 +286,7 @@ export default function CaseTypeConfig() {
               <DialogDescription>{t("caseTypes.subtitle")}</DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>{t("caseTypes.ownerType")} *</Label>
                   <Select
@@ -341,7 +341,7 @@ export default function CaseTypeConfig() {
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                 />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>{t("caseTypes.defaultPriority")}</Label>
                   <Select
@@ -372,7 +372,7 @@ export default function CaseTypeConfig() {
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>{t("caseTypes.caseNumberPrefix")}</Label>
                   <Input
@@ -390,7 +390,7 @@ export default function CaseTypeConfig() {
                 </div>
               </div>
               {editing && (
-                <div className="flex items-center justify-between rounded-lg border p-3">
+                <div className="flex items-center justify-between gap-3 rounded-lg border p-3">
                   <Label htmlFor="case-type-active">{t("caseTypes.active")}</Label>
                   <Switch
                     id="case-type-active"

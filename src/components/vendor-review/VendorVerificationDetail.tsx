@@ -100,7 +100,7 @@ export function VendorVerificationDetail({ vendorId, onClose, onChanged }: Props
         <SheetContent className="w-full overflow-y-auto sm:max-w-xl">
           <SheetHeader>
             {detail ? (
-              <div className="flex items-center gap-3 text-left">
+              <div className="flex min-w-0 items-center gap-3 text-left">
                 <VendorLogo name={detail.vendor.displayName} logoUrl={detail.vendor.logoUrl} className="h-12 w-12" />
                 <div className="min-w-0">
                   <SheetTitle className="truncate">{detail.vendor.displayName}</SheetTitle>

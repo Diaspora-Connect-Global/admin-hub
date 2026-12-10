@@ -364,7 +364,7 @@ export default function SupportTicketing() {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{t("supportCases.title")}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{t("supportCases.title")}</h1>
           <p className="text-muted-foreground">{t("supportCases.subtitle")}</p>
         </div>
 
@@ -385,7 +385,7 @@ export default function SupportTicketing() {
 
         {/* Filters */}
         <div className="flex flex-wrap items-end gap-4 p-4 bg-card rounded-lg border">
-          <div className="space-y-1">
+          <div className="w-full space-y-1 sm:w-auto">
             <Label className="text-xs">{t("supportCases.ownerType")}</Label>
             <Select
               value={ownerTypeFilter}
@@ -394,7 +394,7 @@ export default function SupportTicketing() {
                 setOffset(0);
               }}
             >
-              <SelectTrigger className="w-[150px]">
+              <SelectTrigger className="w-full sm:w-[150px]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-popover">
@@ -407,7 +407,7 @@ export default function SupportTicketing() {
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-1">
+          <div className="w-full space-y-1 sm:w-auto">
             <Label className="text-xs">{t("supportCases.status")}</Label>
             <Select
               value={statusFilter}
@@ -416,7 +416,7 @@ export default function SupportTicketing() {
                 setOffset(0);
               }}
             >
-              <SelectTrigger className="w-[150px]">
+              <SelectTrigger className="w-full sm:w-[150px]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-popover">
@@ -429,7 +429,7 @@ export default function SupportTicketing() {
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-1">
+          <div className="w-full space-y-1 sm:w-auto">
             <Label className="text-xs">{t("supportCases.priority")}</Label>
             <Select
               value={priorityFilter}
@@ -438,7 +438,7 @@ export default function SupportTicketing() {
                 setOffset(0);
               }}
             >
-              <SelectTrigger className="w-[150px]">
+              <SelectTrigger className="w-full sm:w-[150px]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent className="bg-popover">
@@ -554,7 +554,7 @@ export default function SupportTicketing() {
           </Table>
 
           {/* Pagination */}
-          <div className="flex items-center justify-between border-t border-border/50 px-4 py-3">
+          <div className="flex flex-col gap-2 border-t border-border/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted-foreground">
               {t("supportCases.showing", {
                 from: total === 0 ? 0 : offset + 1,
@@ -562,7 +562,7 @@ export default function SupportTicketing() {
                 total,
               })}
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
@@ -639,7 +639,7 @@ export default function SupportTicketing() {
                 </div>
 
                 <Tabs defaultValue="overview" className="mt-6">
-                  <TabsList className="grid w-full grid-cols-4">
+                  <TabsList className="flex h-auto w-full flex-wrap sm:grid sm:grid-cols-4">
                     <TabsTrigger value="overview">{t("supportCases.tabOverview")}</TabsTrigger>
                     <TabsTrigger value="evidence">{t("supportCases.tabEvidence")}</TabsTrigger>
                     <TabsTrigger value="notes">{t("supportCases.tabNotes")}</TabsTrigger>
@@ -649,7 +649,7 @@ export default function SupportTicketing() {
                   {/* Overview */}
                   <TabsContent value="overview" className="space-y-4 mt-4">
                     <div className="p-4 rounded-lg border bg-card space-y-3">
-                      <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                         <div>
                           <span className="text-muted-foreground">{t("supportCases.caseType")}:</span>
                           <span className="ml-2">{supportCase.category ?? "—"}</span>
@@ -684,13 +684,13 @@ export default function SupportTicketing() {
                     {linkedEntities.length > 0 && (
                       <div className="p-4 rounded-lg border bg-card space-y-2">
                         <h4 className="font-semibold">{t("supportCases.linkedEntities")}</h4>
-                        <div className="grid grid-cols-2 gap-2 text-sm">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
                           {linkedEntities.map((le) => (
                             <div key={le.key}>
                               <span className="text-muted-foreground">
                                 {t(`supportCases.${le.key}`)}:
                               </span>
-                              <span className="ml-2 font-mono text-xs">{le.value}</span>
+                              <span className="ml-2 break-all font-mono text-xs">{le.value}</span>
                             </div>
                           ))}
                         </div>

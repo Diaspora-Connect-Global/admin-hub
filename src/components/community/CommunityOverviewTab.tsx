@@ -86,7 +86,7 @@ export function CommunityOverviewTab({
         <Card className="glass">
           <CardHeader><CardTitle className="text-base">Basic Information</CardTitle></CardHeader>
           <CardContent className="space-y-4">
-            <div className="grid grid-cols-2 gap-4 text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
                 <p className="text-muted-foreground text-xs">Name</p>
                 <p className="font-medium">{community.name}</p>
@@ -103,7 +103,7 @@ export function CommunityOverviewTab({
                 <p className="text-muted-foreground text-xs">Type</p>
                 <p>{community.communityType?.name ?? "—"}</p>
               </div>
-              <div className="col-span-2">
+              <div className="sm:col-span-2">
                 <p className="text-muted-foreground text-xs">Countries served</p>
                 <div className="flex items-center gap-2 flex-wrap">
                   <Globe className="h-3 w-3 text-muted-foreground shrink-0" />
@@ -115,7 +115,7 @@ export function CommunityOverviewTab({
                 </div>
               </div>
               {community.embassyCountry && community.locationCountry && (
-                <div className="col-span-2">
+                <div className="sm:col-span-2">
                   <p className="text-muted-foreground text-xs">Embassy</p>
                   <p>
                     {iso2OrLabelToDisplayName(community.embassyCountry)} →{" "}
@@ -123,7 +123,7 @@ export function CommunityOverviewTab({
                   </p>
                 </div>
               )}
-              <div className="col-span-2">
+              <div className="sm:col-span-2">
                 <p className="text-muted-foreground text-xs">Description</p>
                 <p>{community.description ?? "—"}</p>
               </div>
@@ -140,7 +140,7 @@ export function CommunityOverviewTab({
                 <p>{community.updatedAt ?? "—"}</p>
               </div>
               {(community.contactEmail || community.contactPhone || community.website) && (
-                <div className="col-span-2 space-y-1">
+                <div className="sm:col-span-2 space-y-1">
                   <p className="text-muted-foreground text-xs">Contact</p>
                   <p className="text-sm">
                     {community.contactEmail && <span>{community.contactEmail}</span>}
@@ -259,7 +259,7 @@ export function CommunityOverviewTab({
 
           <Card className="glass">
             <CardHeader className="pb-2">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <div>
                   <CardTitle className="text-base">Community Admins</CardTitle>
                   <CardDescription className="text-xs mt-0.5 space-y-1">
