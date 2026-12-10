@@ -429,7 +429,7 @@ export default function ContentModeration() {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{t('content.title')}</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{t('content.title')}</h1>
           <p className="text-muted-foreground">
             {t('content.searchPlaceholder')}
           </p>
@@ -477,10 +477,10 @@ export default function ContentModeration() {
 
         {/* Filters */}
         <div className="flex flex-wrap items-center gap-4 p-4 bg-card rounded-lg border">
-          <div className="space-y-1">
+          <div className="w-full space-y-1 sm:w-auto">
             <Label className="text-xs">{t("content.contentType")}</Label>
             <Select value={contentTypeFilter} onValueChange={setContentTypeFilter}>
-              <SelectTrigger className="w-[150px]" aria-label={t("content.contentType")}>
+              <SelectTrigger className="w-full sm:w-[150px]" aria-label={t("content.contentType")}>
                 <SelectValue placeholder={t("content.queue.allKinds")} />
               </SelectTrigger>
               <SelectContent className="bg-popover">
@@ -491,10 +491,10 @@ export default function ContentModeration() {
               </SelectContent>
             </Select>
           </div>
-          <div className="space-y-1">
+          <div className="w-full space-y-1 sm:w-auto">
             <Label className="text-xs">{t("content.queue.status_label")}</Label>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
-              <SelectTrigger className="w-[160px]" aria-label={t("content.queue.status_label")}>
+              <SelectTrigger className="w-full sm:w-[160px]" aria-label={t("content.queue.status_label")}>
                 <SelectValue placeholder={t("content.queue.allStatuses")} />
               </SelectTrigger>
               <SelectContent className="bg-popover">
@@ -618,7 +618,7 @@ export default function ContentModeration() {
                   </p>
                 </SheetHeader>
 
-                <div className="flex gap-2 mt-4">
+                <div className="flex flex-wrap gap-2 mt-4">
                   {OPEN_REPORT_STATUSES.has(selectedItem.status) && (
                     <>
                       <Button size="sm" onClick={() => { setIsDetailOpen(false); setIsApproveModalOpen(true); }}>
@@ -645,12 +645,12 @@ export default function ContentModeration() {
                   <TabsContent value="overview" className="space-y-4 mt-4">
                     <div className="p-4 rounded-lg border bg-card space-y-3">
                       <h4 className="font-semibold">Report Details</h4>
-                      <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                         <div><span className="text-muted-foreground">Content Type:</span> <span className="ml-2">{targetTypeToLabel(selectedItem.targetType)}</span></div>
                         <div><span className="text-muted-foreground">Status:</span> <span className="ml-2">{reportStatusToDisplay(selectedItem.status)}</span></div>
                         <div><span className="text-muted-foreground">Reported:</span> <span className="ml-2">{new Date(selectedItem.createdAt).toLocaleString()}</span></div>
-                        <div className="col-span-2"><span className="text-muted-foreground">Target:</span> <span className="ml-2">{targetOf(selectedItem)}</span></div>
-                        <div className="col-span-2"><span className="text-muted-foreground">Reporter:</span> <span className="ml-2">{personOf(selectedItem.reporterId)}</span></div>
+                        <div className="sm:col-span-2"><span className="text-muted-foreground">Target:</span> <span className="ml-2">{targetOf(selectedItem)}</span></div>
+                        <div className="sm:col-span-2"><span className="text-muted-foreground">Reporter:</span> <span className="ml-2">{personOf(selectedItem.reporterId)}</span></div>
                       </div>
                     </div>
                     <div className="p-4 rounded-lg border bg-card space-y-3">

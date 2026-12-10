@@ -171,7 +171,7 @@ export function EventDetailsModal({
 
             {/* Tabs */}
             <Tabs defaultValue="overview" className="w-full">
-              <TabsList className="w-full grid grid-cols-3">
+              <TabsList className="flex h-auto w-full flex-wrap sm:grid sm:grid-cols-3">
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="registrations">Registrations</TabsTrigger>
                 <TabsTrigger value="comments">Comments</TabsTrigger>
@@ -189,7 +189,7 @@ export function EventDetailsModal({
                 {/* Insights */}
                 <div>
                   <h4 className="text-sm font-medium text-foreground mb-3">Event Insights</h4>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="p-3 rounded-lg border border-border bg-card">
                       <div className="flex items-center gap-2 text-muted-foreground mb-1">
                         <Users className="h-4 w-4" />

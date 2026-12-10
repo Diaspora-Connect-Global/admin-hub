@@ -61,7 +61,7 @@ export function OpportunityAnalyticsWidget({
       {/* Recent Applicants */}
       <Card>
         <CardHeader className="pb-3">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-3">
             <CardTitle className="text-sm font-semibold">Recent Applicants</CardTitle>
             <Button variant="ghost" size="sm" onClick={onOpenApplicantsDrawer}>
               <ExternalLink className="h-3.5 w-3.5" />
@@ -75,7 +75,7 @@ export function OpportunityAnalyticsWidget({
                 {recentApplicants.map((applicant) => (
                   <div
                     key={applicant.id}
-                    className="flex items-center justify-between rounded-lg border border-border p-2.5"
+                    className="flex items-center justify-between gap-3 rounded-lg border border-border p-2.5"
                   >
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium truncate">{applicant.name}</p>

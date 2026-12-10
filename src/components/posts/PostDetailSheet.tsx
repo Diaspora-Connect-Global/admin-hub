@@ -349,7 +349,7 @@ function PostDetailContent({
                     onRetry={() => void engagement.refetch()}
                   />
                 ) : breakdown ? (
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:grid-cols-4">
                     {[
                       { k: "likes", icon: Heart, label: t("posts.detail.reactions"), v: breakdown.likes },
                       { k: "comments", icon: MessageCircle, label: t("posts.detail.comments"), v: breakdown.comments },

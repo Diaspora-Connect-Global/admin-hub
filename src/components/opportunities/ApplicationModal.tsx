@@ -56,7 +56,7 @@ export function ApplicationModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-2xl max-h-[90vh] p-0" onInteractOutside={(e) => e.preventDefault()}>
         <DialogHeader className="px-6 pt-6 pb-4">
-          <div className="flex items-start justify-between">
+          <div className="flex items-start justify-between gap-3">
             <div>
               <DialogTitle className="text-xl">{applicant.name}</DialogTitle>
               <Badge variant={statusColors[applicant.status]} className="mt-2 capitalize">
@@ -70,7 +70,7 @@ export function ApplicationModal({
           {/* Candidate Info */}
           <div className="space-y-4 pb-4">
             <h4 className="font-medium">Candidate Information</h4>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex items-center gap-2 text-sm">
                 <Mail className="h-4 w-4 text-muted-foreground" />
                 <span>{applicant.email}</span>
@@ -121,7 +121,7 @@ export function ApplicationModal({
           <div className="space-y-4 pb-4">
             <h4 className="font-medium">Attachments</h4>
             {(applicant as Applicant & { cvUrl?: string }).cvUrl ? (
-              <div className="flex items-center justify-between rounded-lg border border-border p-3">
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-border p-3">
                 <div className="flex items-center gap-3">
                   <FileText className="h-5 w-5 text-muted-foreground" />
                   <div>
@@ -143,7 +143,7 @@ export function ApplicationModal({
 
           {/* History & Notes */}
           <div className="space-y-4 pb-6">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-3">
               <h4 className="font-medium">History & Notes</h4>
             </div>
 
@@ -165,7 +165,7 @@ export function ApplicationModal({
               <div className="space-y-2">
                 {(applicant as Applicant & { notes?: Array<{ id: string; authorName: string; createdAt: string; content: string; isPrivate?: boolean }> }).notes!.map((note) => (
                   <div key={note.id} className="rounded-lg border border-border p-3">
-                    <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center justify-between gap-3 mb-1">
                       <span className="text-sm font-medium">{note.authorName}</span>
                       <span className="text-xs text-muted-foreground">{note.createdAt}</span>
                     </div>

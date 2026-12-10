@@ -451,7 +451,7 @@ export function CreateEditOpportunityModal({
 
         <ScrollArea className="max-h-[calc(90vh-180px)]">
           <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as (typeof tabOrder)[number])} className="px-6">
-            <TabsList className="mb-4">
+            <TabsList className="mb-4 h-auto flex-wrap justify-start">
               <TabsTrigger value="details">Core Details</TabsTrigger>
               <TabsTrigger value="application">Application Settings</TabsTrigger>
               <TabsTrigger value="additional">Additional Details</TabsTrigger>
@@ -470,7 +470,7 @@ export function CreateEditOpportunityModal({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>Type *</Label>
                   <Select value={type} onValueChange={(v) => handleTypeChange(v as OpportunityType)}>
@@ -547,7 +547,7 @@ export function CreateEditOpportunityModal({
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label>Visibility</Label>
                   <Select value={visibility} onValueChange={(v) => setVisibility(v as Visibility)}>
@@ -709,7 +709,7 @@ export function CreateEditOpportunityModal({
 
               {applicationMethod === ApplicationMethod.IN_PLATFORM_FORM && (
                 <div className="space-y-3 rounded-lg border border-border p-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-3">
                     <Label>Form Fields</Label>
                     <Button variant="outline" size="sm" className="gap-1" onClick={() => setAddFieldDialogOpen(true)}>
                       <Plus className="h-4 w-4" />
@@ -773,7 +773,7 @@ export function CreateEditOpportunityModal({
               </div>
 
               {(showDeliveryMode || showCommitmentType) && (
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {showDeliveryMode && (
                     <div className="space-y-2">
                       <Label>Delivery Mode</Label>
@@ -823,7 +823,7 @@ export function CreateEditOpportunityModal({
               {showCompensation && (
                 <div className="space-y-2">
                   <Label>{compensationLabel}</Label>
-                  <div className="grid grid-cols-4 gap-4">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     <div className="space-y-1">
                       <p className="text-xs text-muted-foreground">Min</p>
                       <Input
@@ -894,7 +894,7 @@ export function CreateEditOpportunityModal({
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="duration">Duration</Label>
                   <Input
@@ -931,11 +931,11 @@ export function CreateEditOpportunityModal({
         </ScrollArea>
 
         <DialogFooter className="px-6 py-4 border-t border-border">
-          <div className="flex w-full justify-between">
+          <div className="flex w-full flex-wrap justify-between gap-2">
             <Button variant="outline" onClick={() => onOpenChange(false)}>
               Cancel
             </Button>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {!isFirstTab && (
                 <Button variant="outline" onClick={goToPreviousTab}>
                   <ChevronLeft className="h-4 w-4" />
