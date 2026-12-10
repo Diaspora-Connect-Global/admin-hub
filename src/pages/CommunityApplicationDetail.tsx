@@ -134,7 +134,7 @@ export default function CommunityApplicationDetail() {
           </Button>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="text-2xl font-semibold text-foreground">{app.name}</h1>
+              <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{app.name}</h1>
               <Badge variant="outline">{t(`orgApplications.kind.${app.kind}`)}</Badge>
               <StatusBadge variant={statusVariant(app.status)}>{t(`orgApplications.status.${app.status}`)}</StatusBadge>
               {app.requestVerifiedBadge && (

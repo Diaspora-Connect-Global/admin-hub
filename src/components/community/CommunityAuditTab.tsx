@@ -21,7 +21,7 @@ export function CommunityAuditTab({ auditLogs }: CommunityAuditTabProps) {
     <TabsContent value="audit" className="space-y-4">
       <Card className="glass">
         <CardHeader>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle className="text-base">Audit Log</CardTitle>
               <CardDescription>Immutable log of admin actions on this community.</CardDescription>

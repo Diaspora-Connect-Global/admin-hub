@@ -402,13 +402,13 @@ export default function AssociationDetail() {
     <AdminLayout>
       <div className="space-y-6">
         {/* Header */}
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4 lg:flex-nowrap">
           <Button variant="ghost" size="icon" aria-label="Back to associations" onClick={() => navigate("/associations")}>
             <ArrowLeft className="h-5 w-5" />
           </Button>
-          <div className="flex-1">
-            <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-semibold text-foreground">{association?.name ?? "Association"}</h1>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-3">
+              <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{association?.name ?? "Association"}</h1>
               {getStatusBadge(association?.membershipStatus ?? "Active")}
               {association?.isVerified && (
                 <Badge variant="outline" className="border-info text-info">{t("orgApplications.verified.badge")}</Badge>
@@ -418,7 +418,7 @@ export default function AssociationDetail() {
               <span>{countriesLabel}</span>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {association && (
               <VerifiedToggle kind="ASSOCIATION" id={association.id} isVerified={!!association.isVerified} onChanged={refetchAssociation} />
             )}
@@ -458,7 +458,7 @@ export default function AssociationDetail() {
                   <CardTitle className="text-base">Basic Information</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4 text-sm">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                     <div>
                       <p className="text-muted-foreground text-xs">Name</p>
                       <p className="font-medium">{association?.name ?? "—"}</p>
@@ -532,7 +532,7 @@ export default function AssociationDetail() {
 
               <Card className="glass">
                 <CardHeader className="pb-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-3">
                     <CardTitle className="text-base">Association Admins</CardTitle>
                     <Button size="sm" variant="outline" onClick={() => setAssignAdminOpen(true)}>
                       <UserPlus className="mr-2 h-4 w-4" /> Assign
@@ -545,12 +545,12 @@ export default function AssociationDetail() {
                   ) : (
                     <div className="space-y-2">
                       {associationAdmins.map((admin) => (
-                        <div key={admin.id} className="flex items-center justify-between p-2 rounded-lg bg-muted/50">
-                          <div className="flex items-center gap-2">
+                        <div key={admin.id} className="flex items-center justify-between gap-3 p-2 rounded-lg bg-muted/50">
+                          <div className="flex min-w-0 items-center gap-2">
                             <Users className="h-4 w-4 text-muted-foreground" />
-                            <div>
+                            <div className="min-w-0">
                               <p className="text-sm font-medium">{admin.name}</p>
-                              <p className="text-xs text-muted-foreground">{admin.email}</p>
+                              <p className="text-xs text-muted-foreground break-all">{admin.email}</p>
                             </div>
                           </div>
                           <Badge variant="secondary">{admin.role}</Badge>
@@ -567,12 +567,12 @@ export default function AssociationDetail() {
           <TabsContent value="members" className="space-y-4">
             <Card className="glass">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <CardTitle className="text-base">Members ({membersTotal})</CardTitle>
                     <CardDescription>Active association members.</CardDescription>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     <Button variant="outline" size="sm">
                       <Download className="mr-2 h-4 w-4" /> Export CSV
                     </Button>
@@ -594,7 +594,7 @@ export default function AssociationDetail() {
                     {pendingRequests.map((req) => {
                       const u = userById.get(req.userId);
                       return (
-                      <div key={req.userId} className="flex items-center justify-between p-3 rounded-lg bg-warning/10 border border-warning/20">
+                      <div key={req.userId} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between p-3 rounded-lg bg-warning/10 border border-warning/20">
                         <div>
                           <p className="text-sm font-medium">{u?.displayName || nameOf(req.userId)}</p>
                           <p className="text-xs text-muted-foreground">
@@ -683,7 +683,7 @@ export default function AssociationDetail() {
           <TabsContent value="posts" className="space-y-4">
             <Card className="glass">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <div>
                     <CardTitle className="text-base">Posts</CardTitle>
                     <CardDescription>Moderate all posts created by the association.</CardDescription>
@@ -721,7 +721,7 @@ export default function AssociationDetail() {
           <TabsContent value="opportunities" className="space-y-4">
             <Card className="glass">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <div>
                     <CardTitle className="text-base">Opportunities</CardTitle>
                     <CardDescription>Opportunities posted by this association (jobs, grants, events).</CardDescription>
@@ -759,7 +759,7 @@ export default function AssociationDetail() {
           <TabsContent value="vendor" className="space-y-4">
             <Card className="glass">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <div>
                     <CardTitle className="text-base">Vendor Products & Services</CardTitle>
                     <CardDescription>Manage store items if the association sells products/services.</CardDescription>
@@ -785,7 +785,7 @@ export default function AssociationDetail() {
           <TabsContent value="documents" className="space-y-4">
             <Card className="glass">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <div>
                     <CardTitle className="text-base">Documents & Verification</CardTitle>
                     <CardDescription>Registration docs, leadership IDs, constitution, proof of address.</CardDescription>
@@ -828,14 +828,14 @@ export default function AssociationDetail() {
                 <CardTitle className="text-base">Association Settings</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="font-medium">Enable Posting</p>
                     <p className="text-sm text-muted-foreground">Allow the association to create posts</p>
                   </div>
                   <Switch checked={postingEnabled} onCheckedChange={setPostingEnabled} />
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <div>
                     <p className="font-medium">Enable Vendor Mode</p>
                     <p className="text-sm text-muted-foreground">Allow the association to sell products/services</p>
@@ -870,7 +870,7 @@ export default function AssociationDetail() {
           <TabsContent value="audit" className="space-y-4">
             <Card className="glass">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-3">
                   <div>
                     <CardTitle className="text-base">Audit Log</CardTitle>
                     <CardDescription>Immutable log of admin actions on this association.</CardDescription>

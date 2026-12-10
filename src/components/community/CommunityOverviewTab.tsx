@@ -86,7 +86,7 @@ export function CommunityOverviewTab({
         <Card className="glass">
           <CardHeader><CardTitle className="text-base">Basic Information</CardTitle></CardHeader>
           <CardContent className="space-y-4">
-            <div className="grid grid-cols-2 gap-4 text-sm">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
                 <p className="text-muted-foreground text-xs">Name</p>
                 <p className="font-medium">{community.name}</p>
@@ -156,7 +156,7 @@ export function CommunityOverviewTab({
         <div className="space-y-4">
           <Card className="glass">
             <CardHeader className="pb-2">
-              <div className="flex items-center justify-between gap-2">
+              <div gap->
                 <div>
                   <CardTitle className="text-base">
                     Linked Associations
@@ -184,7 +184,7 @@ export function CommunityOverviewTab({
                 <>
                   <div className="space-y-2">
                     {linkedAssociations.map((assoc) => (
-                      <div key={assoc.id} className="flex items-start justify-between gap-2 p-2 rounded-lg bg-muted/50">
+                      <div key={assoc.id} gap->
                         <div className="flex items-start gap-2 min-w-0">
                           <Building2 className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
                           <div className="min-w-0">
@@ -259,7 +259,7 @@ export function CommunityOverviewTab({
 
           <Card className="glass">
             <CardHeader className="pb-2">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3">
                 <div>
                   <CardTitle className="text-base">Community Admins</CardTitle>
                   <CardDescription className="text-xs mt-0.5 space-y-1">

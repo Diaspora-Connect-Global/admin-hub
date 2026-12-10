@@ -333,7 +333,7 @@ export function EditCommunityDialog({
                     </Select>
                   </div>
 
-                  <div className="flex items-center justify-between p-3 border border-border rounded-md">
+                  <div className="flex items-center justify-between gap-3 p-3 border border-border rounded-md">
                     <div>
                       <Label>{t("communities.form.postModeration")}</Label>
                       <p className="text-xs text-muted-foreground">{t("communities.form.postModerationDesc")}</p>

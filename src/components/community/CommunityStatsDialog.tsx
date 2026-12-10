@@ -56,7 +56,7 @@ export function CommunityStatsDialog({ community, open, onOpenChange }: Communit
             </Button>
           </div>
         ) : (
-          <dl className="grid grid-cols-2 gap-4">
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="rounded-md border border-border p-3">
               <dt className="text-xs text-muted-foreground">{t("communities.stats.activeMembers")}</dt>
               <dd className="text-2xl font-semibold tabular-nums">{stats.memberCount.toLocaleString()}</dd>

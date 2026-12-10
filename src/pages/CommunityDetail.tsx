@@ -970,8 +970,8 @@ export default function CommunityDetail() {
         )}
 
         {/* Header */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex min-w-0 items-center gap-4">
             <Button variant="ghost" size="icon" aria-label="Back to communities" onClick={() => navigate("/communities")}>
               <ArrowLeft className="h-5 w-5" />
             </Button>
@@ -979,9 +979,9 @@ export default function CommunityDetail() {
               {community.avatarUrl && <AvatarImage src={community.avatarUrl} alt={community.name} className="rounded-lg object-cover" />}
               <AvatarFallback className="rounded-lg bg-muted text-base font-semibold">{communityInitials}</AvatarFallback>
             </Avatar>
-            <div>
-              <div className="flex items-center gap-3">
-                <h1 className="text-2xl font-semibold text-foreground">{community.name}</h1>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-3">
+                <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{community.name}</h1>
                 {community.communityType && (
                   <Badge variant="outline" className={community.communityType.isEmbassy ? "border-info text-info" : ""}>
                     {community.communityType.name}
@@ -999,7 +999,7 @@ export default function CommunityDetail() {
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <VerifiedToggle kind="COMMUNITY" id={community.id} isVerified={!!community.isVerified} onChanged={refetch} />
             <Button variant="outline" onClick={() => setEditOpen(true)}><Edit className="mr-2 h-4 w-4" /> Edit</Button>
             <Button variant="outline" onClick={() => setLinkAssociationOpen(true)}><Link2 className="mr-2 h-4 w-4" /> Link Associations</Button>

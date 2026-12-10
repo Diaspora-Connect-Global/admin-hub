@@ -57,7 +57,7 @@ export default function CommunityApplications() {
     <AdminLayout>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold text-foreground">{t("orgApplications.queue.title")}</h1>
+          <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{t("orgApplications.queue.title")}</h1>
           <p className="text-muted-foreground">{t("orgApplications.queue.subtitle")}</p>
         </div>
 
@@ -177,7 +177,7 @@ export default function CommunityApplications() {
               </Table>
             </div>
             {(hasNextPage || (error && rows.length > 0)) && (
-              <div className="flex items-center justify-between border-t border-border/50 px-4 py-3">
+              <div className="flex flex-col gap-2 border-t border-border/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
                 <p role="alert" className="text-sm text-destructive">
                   {error ? t("orgApplications.queue.error") : ""}
                 </p>

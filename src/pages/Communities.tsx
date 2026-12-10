@@ -534,10 +534,10 @@ export default function Communities() {
         {/* Header */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold text-foreground">{t('communities.title')}</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{t('communities.title')}</h1>
             <p className="text-muted-foreground">{t('communities.subtitle')}</p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" disabled={selectedRows.length === 0}>
@@ -588,7 +588,7 @@ export default function Communities() {
                 />
               </div>
               <Select value={countryFilter} onValueChange={setCountryFilter}>
-                <SelectTrigger className="w-[150px]"><SelectValue placeholder={t('communities.countriesServed')} /></SelectTrigger>
+                <SelectTrigger className="w-full sm:w-[150px]"><SelectValue placeholder={t('communities.countriesServed')} /></SelectTrigger>
                 <SelectContent className="bg-popover border-border max-h-64">
                   <SelectItem value="all">{t('communities.allCountries')}</SelectItem>
                   {allCountries.map((country) => (
@@ -597,7 +597,7 @@ export default function Communities() {
                 </SelectContent>
               </Select>
               <Select value={visibilityFilter} onValueChange={setVisibilityFilter}>
-                <SelectTrigger className="w-[130px]"><SelectValue placeholder="Visibility" /></SelectTrigger>
+                <SelectTrigger className="w-full sm:w-[130px]"><SelectValue placeholder="Visibility" /></SelectTrigger>
                 <SelectContent className="bg-popover border-border">
                   <SelectItem value="all">All</SelectItem>
                   <SelectItem value="PUBLIC">Public</SelectItem>
@@ -605,7 +605,7 @@ export default function Communities() {
                 </SelectContent>
               </Select>
               <Select value={typeFilter} onValueChange={setTypeFilter}>
-                <SelectTrigger className="w-[160px]"><SelectValue placeholder="Type" /></SelectTrigger>
+                <SelectTrigger className="w-full sm:w-[160px]"><SelectValue placeholder="Type" /></SelectTrigger>
                 <SelectContent className="bg-popover border-border">
                   <SelectItem value="all">All Types</SelectItem>
                   {communityTypes.map((type) => (
@@ -614,7 +614,7 @@ export default function Communities() {
                 </SelectContent>
               </Select>
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-[180px]"><SelectValue placeholder={t('communities.sortBy')} /></SelectTrigger>
+                <SelectTrigger className="w-full sm:w-[180px]"><SelectValue placeholder={t('communities.sortBy')} /></SelectTrigger>
                 <SelectContent className="bg-popover border-border">
                   <SelectItem value="name-az">{t('communities.nameAZ')}</SelectItem>
                   <SelectItem value="name-za">{t('communities.nameZA')}</SelectItem>
@@ -782,11 +782,11 @@ export default function Communities() {
                 </TableBody>
               </Table>
             </div>
-            <div className="flex items-center justify-between border-t border-border/50 px-4 py-3">
+            <div className="flex flex-col gap-2 border-t border-border/50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-muted-foreground">
                 {t('communities.showing')} {listLoading ? "…" : `${page * pageSize + 1}-${Math.min((page + 1) * pageSize, totalCount)}`} {t('communities.of')} {totalCount} {t('communities.title').toLowerCase()}
               </p>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Select value={String(pageSize)} onValueChange={(v) => { setPageSize(Number(v)); setPage(0); }}>
                   <SelectTrigger className="w-[80px]"><SelectValue /></SelectTrigger>
                   <SelectContent className="bg-popover border-border">
@@ -1017,7 +1017,7 @@ export default function Communities() {
                     </Select>
                   </div>
 
-                  <div className="flex items-center justify-between p-3 border border-border rounded-md">
+                  <div className="flex items-center justify-between gap-3 p-3 border border-border rounded-md">
                     <div>
                       <Label>{t('communities.form.postModeration')}</Label>
                       <p className="text-xs text-muted-foreground">{t('communities.form.postModerationDesc')}</p>
@@ -1067,7 +1067,7 @@ export default function Communities() {
                 </div>
 
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-3">
                     <Label>Create new community admins (optional)</Label>
                     <Button type="button" variant="outline" size="sm" onClick={handleAddCommunityAdminDraft}>
                       <Plus className="h-3.5 w-3.5 mr-1" /> Add admin
