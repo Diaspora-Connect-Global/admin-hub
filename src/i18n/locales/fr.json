@@ -2634,6 +2634,13 @@
       "s": "{{s}} s",
       "ms": "{{m}} min {{s}} s",
       "hm": "{{h}} h {{m}} min"
+    },
+    "app": {
+      "WEB": "Application web",
+      "ADMIN_HUB": "Console d'administration",
+      "COMMUNITY_HUB": "Console communauté",
+      "ASSOCIATION_HUB": "Console association",
+      "UNKNOWN": "Autre"
     }
   }
 }

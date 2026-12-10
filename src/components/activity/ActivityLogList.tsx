@@ -8,7 +8,7 @@ import { Loader2 } from "lucide-react";
 import type { ActivityLogEntry } from "@/services/networks/graphql/admin/activityLog";
 import { useActivityLog } from "@/hooks/admin/useActivityLog";
 import type { ActivityLogFilter } from "@/services/networks/graphql/admin/activityLog";
-import { clientSummary, formatActivityTime, formatDuration, maskIds } from "./activityLogFormat";
+import { appLabel, clientSummary, formatActivityTime, formatDuration, humanizeCode, maskIds } from "./activityLogFormat";
 import { ActorKindBadge, OutcomeBadge } from "./ActivityBadges";
 import { ActivityLogDetailsDialog } from "./ActivityLogDetailsDialog";
 
@@ -28,7 +28,7 @@ export function ActivityLogList({ filter }: { filter: ActivityLogFilter }) {
   // A page view reads "Opened page" + its route pattern + time on page; other rows as recorded.
   const actionOf = (e: ActivityLogEntry) => (e.operationType === "CLIENT" ? t("activity.pageView") : mask(e.actionLabel));
   const targetOf = (e: ActivityLogEntry) => {
-    if (e.operationType !== "CLIENT") return mask(e.targetLabel) || mask(e.targetType) || "—";
+    if (e.operationType !== "CLIENT") return mask(e.targetLabel) || (e.targetType ? humanizeCode(mask(e.targetType)) : "") || "—";
     const c = clientSummary(e.argsJson, linked);
     return [c.route || "—", c.visibleMs !== null ? t("activity.timeOnPageShort", { time: formatDuration(c.visibleMs, t) }) : ""]
       .filter(Boolean)
@@ -43,8 +43,8 @@ export function ActivityLogList({ filter }: { filter: ActivityLogFilter }) {
 
   return (
     <div className="space-y-4">
-      {/* Phones: one card per entry. */}
-      <ul className="space-y-2 md:hidden" aria-label={t("activity.title")}>
+      {/* Phones, tablets and narrow laptops (the sidebar takes 256 px): one card per entry. */}
+      <ul className="space-y-2 xl:hidden" aria-label={t("activity.title")}>
         {log.items.map((e) => (
           <li key={e.id}>
             <button
@@ -62,7 +62,7 @@ export function ActivityLogList({ filter }: { filter: ActivityLogFilter }) {
               <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                 <ActorKindBadge kind={e.actorKind} />
                 <span>{formatActivityTime(e.occurredAt, i18n.language)}</span>
-                <span>{mask(e.clientApp)}</span>
+                <span>{appLabel(e.clientApp, t)}</span>
               </div>
             </button>
           </li>
@@ -70,12 +70,12 @@ export function ActivityLogList({ filter }: { filter: ActivityLogFilter }) {
       </ul>
 
       {/* Desktop: table. */}
-      <div className="hidden overflow-x-auto rounded-lg border border-border md:block">
+      <div className="hidden overflow-x-auto rounded-lg border border-border xl:block">
         <Table>
           <TableHeader>
             <TableRow className="border-border bg-muted/50 hover:bg-transparent">
               {(["time", "actor", "action", "target", "outcome", "app", "ip"] as const).map((c) => (
-                <TableHead key={c} className="text-muted-foreground">
+                <TableHead key={c} className={c === "ip" || c === "app" ? "hidden text-muted-foreground 2xl:table-cell" : "text-muted-foreground"}>
                   {t(`activity.col.${c}`)}
                 </TableHead>
               ))}
@@ -95,21 +95,23 @@ export function ActivityLogList({ filter }: { filter: ActivityLogFilter }) {
                   }
                 }}
               >
-                <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
+                <TableCell className="min-w-[96px] max-w-[120px] text-xs text-muted-foreground">
                   {formatActivityTime(e.occurredAt, i18n.language)}
+                  {/* The app gets its own column only on very wide screens. */}
+                  <span className="mt-1 block whitespace-nowrap 2xl:hidden">{appLabel(e.clientApp, t)}</span>
                 </TableCell>
-                <TableCell className="max-w-[220px] text-sm">
+                <TableCell className="max-w-[170px] text-sm">
                   <span className="block truncate" title={actorOf(e)}>
                     {actorOf(e)}
                   </span>
                   <ActorKindBadge kind={e.actorKind} className="mt-1" />
                 </TableCell>
-                <TableCell className="max-w-[200px] text-sm">
+                <TableCell className="max-w-[170px] text-sm">
                   <span className="block truncate" title={actionOf(e)}>
                     {actionOf(e)}
                   </span>
                 </TableCell>
-                <TableCell className="max-w-[220px] text-sm">
+                <TableCell className="max-w-[170px] text-sm">
                   <span className="block truncate" title={targetOf(e)}>
                     {targetOf(e)}
                   </span>
@@ -118,8 +120,8 @@ export function ActivityLogList({ filter }: { filter: ActivityLogFilter }) {
                   <OutcomeBadge outcome={e.outcome} />
                   {e.errorCode && <span className="mt-1 block font-mono text-xs text-muted-foreground">{mask(e.errorCode)}</span>}
                 </TableCell>
-                <TableCell className="text-xs">{mask(e.clientApp)}</TableCell>
-                <TableCell className="font-mono text-xs text-muted-foreground">{e.ipAddress ?? "—"}</TableCell>
+                <TableCell className="hidden whitespace-nowrap text-xs 2xl:table-cell">{appLabel(e.clientApp, t)}</TableCell>
+                <TableCell className="hidden font-mono text-xs text-muted-foreground 2xl:table-cell">{e.ipAddress ?? "—"}</TableCell>
               </TableRow>
             ))}
           </TableBody>

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import type { ActivityLogEntry } from "@/services/networks/graphql/admin/activityLog";
-import { argsToRows, clientSummary, formatActivityTime, formatDuration, maskIds } from "./activityLogFormat";
+import { appLabel, argsToRows, clientSummary, formatActivityTime, formatDuration, humanizeCode, maskIds } from "./activityLogFormat";
 import { ActorKindBadge, OutcomeBadge } from "./ActivityBadges";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -55,9 +55,9 @@ export function ActivityLogDetailsDialog({
                 <div className="font-mono text-xs text-muted-foreground">{mask(entry.action)}</div>
               </Field>
               <Field label={t("activity.col.target")}>
-                <div>{mask(entry.targetLabel ?? entry.targetType)}</div>
+                <div>{entry.targetLabel ? mask(entry.targetLabel) : humanizeCode(mask(entry.targetType))}</div>
                 {entry.targetType && entry.targetLabel && (
-                  <div className="text-xs text-muted-foreground">{mask(entry.targetType)}</div>
+                  <div className="text-xs text-muted-foreground">{humanizeCode(mask(entry.targetType))}</div>
                 )}
               </Field>
               {client && (
@@ -70,7 +70,7 @@ export function ActivityLogDetailsDialog({
                 </>
               )}
               <Field label={t("activity.details.operation")}>{t(`activity.operationType.${entry.operationType}`)}</Field>
-              <Field label={t("activity.col.app")}>{mask(entry.clientApp)}</Field>
+              <Field label={t("activity.col.app")}>{appLabel(entry.clientApp, t)}</Field>
               <Field label={t("activity.col.ip")}>
                 <span className="font-mono text-xs">{entry.ipAddress ?? "—"}</span>
               </Field>

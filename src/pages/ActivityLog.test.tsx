@@ -9,7 +9,7 @@ import i18n from "@/i18n";
 import ActivityLog from "./ActivityLog";
 import { Tabs } from "@/components/ui/tabs";
 import { UserActivityTab } from "@/components/user/UserActivityTab";
-import { argsToRows, maskIds } from "@/components/activity/activityLogFormat";
+import { appLabel, argsToRows, humanizeCode, maskIds } from "@/components/activity/activityLogFormat";
 
 vi.mock("@/components/layout/AdminLayout", () => ({
   AdminLayout: ({ children }: { children: ReactNode }) => <div>{children}</div>,
@@ -246,5 +246,20 @@ describe("masking helpers", () => {
       { key: "none", value: "—" },
     ]);
     expect(argsToRows("not json " + POST_ID, "X")).toEqual([{ key: "—", value: "not json X" }]);
+  });
+});
+
+describe("label helpers", () => {
+  it("names the app in words and reads UPPER_SNAKE codes as words", () => {
+    const t = (k: string) => i18n.t(k, { lng: "en" });
+    expect(appLabel("WEB", t)).toBe("Web app");
+    expect(appLabel("ADMIN_HUB", t)).toBe("Admin hub");
+    expect(appLabel("UNKNOWN", t)).toBe("Other");
+    expect(appLabel("NEW_APP", t)).toBe("New app");
+    expect(appLabel(null, t)).toBe("—");
+    expect(humanizeCode("SERVICE_REQUEST")).toBe("Service request");
+    expect(humanizeCode("POST")).toBe("Post");
+    expect(humanizeCode("Post")).toBe("Post");
+    expect(humanizeCode("[linked record]")).toBe("[linked record]");
   });
 });

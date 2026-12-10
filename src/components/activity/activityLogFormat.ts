@@ -91,3 +91,18 @@ export function formatDuration(ms: number | null, t: Tr): string {
   if (m > 0) return t("activity.duration.ms", { m, s });
   return t("activity.duration.s", { s });
 }
+
+const KNOWN_APPS = new Set(["WEB", "ADMIN_HUB", "COMMUNITY_HUB", "ASSOCIATION_HUB", "UNKNOWN"]);
+
+/** The app a request came from, as a translated name ("Web app"), never the raw code. */
+export function appLabel(clientApp: string | null | undefined, t: Tr): string {
+  if (!clientApp) return "—";
+  return KNOWN_APPS.has(clientApp) ? t(`activity.app.${clientApp}`) : humanizeCode(clientApp);
+}
+
+/** An UPPER_SNAKE code ("SERVICE_REQUEST") read as words ("Service request"); anything else unchanged. */
+export function humanizeCode(code: string): string {
+  if (!/^[A-Z][A-Z0-9_]*$/.test(code)) return code;
+  const words = code.toLowerCase().replace(/_+/g, " ").trim();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
