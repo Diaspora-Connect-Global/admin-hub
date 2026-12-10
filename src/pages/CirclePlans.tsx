@@ -432,7 +432,7 @@ export default function CirclePlans() {
                 </DropdownMenu>
               </CardHeader>
 
-              <CardContent className="grid gap-6 lg:grid-cols-2">
+              <CardContent className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                 <div>
                   <h3 className="mb-2 text-sm font-medium">{t("circlePlans.prices")}</h3>
                   {plan.prices.length === 0 ? (
@@ -612,7 +612,7 @@ export default function CirclePlans() {
             <DialogDescription>{t("circlePlans.setPriceDescription")}</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label>{t("circlePlans.currency")}</Label>
                 <Select

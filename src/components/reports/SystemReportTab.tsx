@@ -55,7 +55,7 @@ export function SystemReportTab({ systemHealthPieData, services, auditItems }: S
   const { t } = useTranslation();
   return (
     <TabsContent value="system" className="space-y-6">
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="glass rounded-xl p-5">
           <div className="mb-4">
             <h3 className="font-semibold text-foreground">Service Status Overview</h3>

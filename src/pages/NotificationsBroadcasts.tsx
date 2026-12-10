@@ -556,7 +556,7 @@ export default function NotificationsBroadcasts() {
               Manage push notifications, in-app alerts, and system-wide broadcasts.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap lg:flex-nowrap gap-2">
             <Button variant="outline" size="sm" onClick={() => refetchBroadcasts()}>
               <RefreshCw className="mr-2 h-4 w-4" /> Refresh
             </Button>
@@ -579,7 +579,7 @@ export default function NotificationsBroadcasts() {
           {/* ───────── Dashboard Tab ───────────────────────────────────────── */}
           <TabsContent value="dashboard" className="space-y-6">
             {/* Stat Cards */}
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
               <Card
                 className="cursor-pointer hover:border-primary/30 transition-colors"
                 onClick={() => setActiveTab("broadcasts")}
@@ -647,7 +647,7 @@ export default function NotificationsBroadcasts() {
             </div>
 
             {/* Charts */}
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* Volume by Day — Bar Chart */}
               <Card>
                 <CardHeader>
@@ -756,7 +756,7 @@ export default function NotificationsBroadcasts() {
             </div>
 
             {/* Type Distribution Pie + Recent Broadcasts */}
-            <div className="grid gap-6 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
               {/* Type Distribution Pie */}
               <Card>
                 <CardHeader>
@@ -1011,7 +1011,7 @@ export default function NotificationsBroadcasts() {
           {/* ───────── In-App Notifications Tab ───────────────────────────── */}
           <TabsContent value="inapp" className="space-y-4">
             <Card>
-              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
+              <CardHeader className="flex flex-row flex-wrap lg:flex-nowrap items-center justify-between gap-3">
                 <div>
                   <CardTitle>In-App Notifications</CardTitle>
                   <CardDescription>
@@ -1168,7 +1168,7 @@ export default function NotificationsBroadcasts() {
           {/* ───────── Broadcasts Tab ─────────────────────────────────────── */}
           <TabsContent value="broadcasts" className="space-y-4">
             <Card>
-              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
+              <CardHeader className="flex flex-row flex-wrap lg:flex-nowrap items-center justify-between gap-3">
                 <div>
                   <CardTitle>System Broadcasts</CardTitle>
                   <CardDescription>
@@ -1332,7 +1332,7 @@ export default function NotificationsBroadcasts() {
           {/* ───────── Templates Tab ──────────────────────────────────────── */}
           <TabsContent value="templates" className="space-y-4">
             <Card>
-              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
+              <CardHeader className="flex flex-row flex-wrap lg:flex-nowrap items-center justify-between gap-3">
                 <div>
                   <CardTitle>Notification Templates</CardTitle>
                   <CardDescription>
@@ -1486,7 +1486,7 @@ export default function NotificationsBroadcasts() {
 
           {/* ───────── Settings Tab ────────────────────────────────────────── */}
           <TabsContent value="settings" className="space-y-6">
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
               {/* Push Notification Settings */}
               <Card>
                 <CardHeader>

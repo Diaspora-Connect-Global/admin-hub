@@ -562,7 +562,7 @@ export default function SupportTicketing() {
                 total,
               })}
             </p>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
@@ -639,7 +639,7 @@ export default function SupportTicketing() {
                 </div>
 
                 <Tabs defaultValue="overview" className="mt-6">
-                  <TabsList className="flex h-auto w-full flex-wrap sm:grid sm:grid-cols-4">
+                  <TabsList className="flex h-auto w-full flex-wrap lg:flex-nowrap sm:grid sm:grid-cols-4">
                     <TabsTrigger value="overview">{t("supportCases.tabOverview")}</TabsTrigger>
                     <TabsTrigger value="evidence">{t("supportCases.tabEvidence")}</TabsTrigger>
                     <TabsTrigger value="notes">{t("supportCases.tabNotes")}</TabsTrigger>

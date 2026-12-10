@@ -571,7 +571,7 @@ export default function Opportunities() {
         </div>
 
         {/* Right: View Toggle and Actions */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
           <Tabs value={viewMode} onValueChange={(v) => setViewMode(v as "list" | "card")}>
             <TabsList className="h-9">
               <TabsTrigger value="list" className="px-3" aria-label="List view">
@@ -600,7 +600,7 @@ export default function Opportunities() {
       </div>
 
       {/* Stats Summary */}
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border border-border bg-card p-4">
           <p className="text-sm text-foreground/80">{t.totalOpportunities}</p>
           <p className="text-2xl font-semibold text-foreground">{opportunities.length}</p>

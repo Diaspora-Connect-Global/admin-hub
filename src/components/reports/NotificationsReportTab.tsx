@@ -48,7 +48,7 @@ export function NotificationsReportTab({
 }: NotificationsReportTabProps) {
   return (
     <TabsContent value="notifications" className="space-y-6">
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Chart 1: BarChart - Notification Volume by Day */}
         <div className="glass rounded-xl p-5">
           <div className="mb-4">

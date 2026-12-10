@@ -51,7 +51,7 @@ export function EscrowReportTab({ escrowSummary, escrowStatusData, escrows }: Es
   return (
     <TabsContent value="escrow" className="space-y-6">
       {/* Summary metrics row */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="glass rounded-xl p-5">
           <p className="text-sm text-muted-foreground">Total Escrow Value</p>
           <p className="mt-1 text-2xl font-bold text-foreground">
@@ -72,7 +72,7 @@ export function EscrowReportTab({ escrowSummary, escrowStatusData, escrows }: Es
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="glass rounded-xl p-5">
           <div className="mb-4">
             <h3 className="font-semibold text-foreground">Escrow Transactions by Status</h3>

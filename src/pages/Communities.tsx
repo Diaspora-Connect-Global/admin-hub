@@ -537,7 +537,7 @@ export default function Communities() {
             <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{t('communities.title')}</h1>
             <p className="text-muted-foreground">{t('communities.subtitle')}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-3">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" disabled={selectedRows.length === 0}>
@@ -786,7 +786,7 @@ export default function Communities() {
               <p className="text-sm text-muted-foreground">
                 {t('communities.showing')} {listLoading ? "…" : `${page * pageSize + 1}-${Math.min((page + 1) * pageSize, totalCount)}`} {t('communities.of')} {totalCount} {t('communities.title').toLowerCase()}
               </p>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
                 <Select value={String(pageSize)} onValueChange={(v) => { setPageSize(Number(v)); setPage(0); }}>
                   <SelectTrigger className="w-[80px]"><SelectValue /></SelectTrigger>
                   <SelectContent className="bg-popover border-border">
@@ -933,7 +933,7 @@ export default function Communities() {
 
                 <div className="space-y-2">
                   <Label>{t('communities.form.logoBanner')}</Label>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {/* Avatar / logo */}
                     <div className="space-y-2">
                       <Label className="text-xs text-muted-foreground">{t('communities.form.logo')}</Label>

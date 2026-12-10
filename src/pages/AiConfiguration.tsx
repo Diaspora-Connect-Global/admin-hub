@@ -544,7 +544,7 @@ export default function AiConfiguration() {
                       {job?.dryRun ? " • dry-run" : ""}
                     </p>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
                     {job?.status === "RUNNING" && (
                       <StatusBadge variant="info">Running</StatusBadge>
                     )}

@@ -451,7 +451,7 @@ export function CreateEditOpportunityModal({
 
         <ScrollArea className="max-h-[calc(90vh-180px)]">
           <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as (typeof tabOrder)[number])} className="px-6">
-            <TabsList className="mb-4 h-auto flex-wrap justify-start">
+            <TabsList className="mb-4 h-auto flex-wrap lg:flex-nowrap justify-start">
               <TabsTrigger value="details">Core Details</TabsTrigger>
               <TabsTrigger value="application">Application Settings</TabsTrigger>
               <TabsTrigger value="additional">Additional Details</TabsTrigger>
@@ -931,11 +931,11 @@ export function CreateEditOpportunityModal({
         </ScrollArea>
 
         <DialogFooter className="px-6 py-4 border-t border-border">
-          <div className="flex w-full flex-wrap justify-between gap-2">
+          <div className="flex w-full flex-wrap lg:flex-nowrap justify-between gap-2">
             <Button variant="outline" onClick={() => onOpenChange(false)}>
               Cancel
             </Button>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap lg:flex-nowrap gap-2">
               {!isFirstTab && (
                 <Button variant="outline" onClick={goToPreviousTab}>
                   <ChevronLeft className="h-4 w-4" />

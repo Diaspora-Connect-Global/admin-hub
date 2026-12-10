@@ -407,7 +407,7 @@ export default function AssociationDetail() {
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <div className="min-w-0 flex-1">
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-3">
               <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{association?.name ?? "Association"}</h1>
               {getStatusBadge(association?.membershipStatus ?? "Active")}
               {association?.isVerified && (
@@ -418,7 +418,7 @@ export default function AssociationDetail() {
               <span>{countriesLabel}</span>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
             {association && (
               <VerifiedToggle kind="ASSOCIATION" id={association.id} isVerified={!!association.isVerified} onChanged={refetchAssociation} />
             )}
@@ -452,7 +452,7 @@ export default function AssociationDetail() {
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-4">
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <Card className="glass">
                 <CardHeader>
                   <CardTitle className="text-base">Basic Information</CardTitle>
@@ -572,7 +572,7 @@ export default function AssociationDetail() {
                     <CardTitle className="text-base">Members ({membersTotal})</CardTitle>
                     <CardDescription>Active association members.</CardDescription>
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap lg:flex-nowrap gap-2">
                     <Button variant="outline" size="sm">
                       <Download className="mr-2 h-4 w-4" /> Export CSV
                     </Button>
@@ -989,7 +989,7 @@ export default function AssociationDetail() {
             <div className="space-y-6 py-4">
               <div className="space-y-4">
                 <h3 className="font-semibold text-foreground">Basic Information</h3>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2 sm:col-span-2">
                     <Label>Name <span className="text-destructive">*</span></Label>
                     <Input
@@ -1044,7 +1044,7 @@ export default function AssociationDetail() {
 
               <div className="space-y-4">
                 <h3 className="font-semibold text-foreground">Logo &amp; banner</h3>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label>Logo</Label>
                     <div className="border-2 border-dashed border-border rounded-lg p-4 text-center hover:border-primary/50 transition-colors">
@@ -1132,7 +1132,7 @@ export default function AssociationDetail() {
 
               <div className="space-y-4">
                 <h3 className="font-semibold text-foreground">Contact Information</h3>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2 sm:col-span-2">
                     <Label>Address</Label>
                     <Input

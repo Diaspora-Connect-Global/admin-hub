@@ -90,7 +90,7 @@ export function CommunityMembersTab({
                       .join(" · ")}
                   </p>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap lg:flex-nowrap gap-2">
                   <Button size="sm" variant="outline" className="text-success" onClick={() => onApprove(req.userId)}>
                     <Check className="mr-1 h-3 w-3" /> Approve
                   </Button>
@@ -121,7 +121,7 @@ export function CommunityMembersTab({
               <CardTitle className="text-base">Members ({membersTotal || communityMemberRows.length})</CardTitle>
               <CardDescription>Community members and their roles.</CardDescription>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-wrap lg:flex-nowrap gap-2">
               <Button variant="outline" size="sm"><Download className="mr-2 h-4 w-4" /> Export CSV</Button>
               <Button size="sm" onClick={() => setInviteMemberOpen(true)}><UserPlus className="mr-2 h-4 w-4" /> Invite Member</Button>
             </div>

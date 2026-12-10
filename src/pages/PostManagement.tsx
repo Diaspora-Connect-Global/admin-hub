@@ -279,7 +279,7 @@ export default function PostManagement() {
               <Button onClick={applySearch}>{t("common.search")}</Button>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               <Select value={authorType} onValueChange={onFilterChange(setAuthorType)}>
                 <SelectTrigger>
                   <SelectValue placeholder={t("posts.authorType")} />

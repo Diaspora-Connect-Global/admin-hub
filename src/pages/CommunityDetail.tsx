@@ -980,7 +980,7 @@ export default function CommunityDetail() {
               <AvatarFallback className="rounded-lg bg-muted text-base font-semibold">{communityInitials}</AvatarFallback>
             </Avatar>
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap lg:flex-nowrap items-center gap-3">
                 <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{community.name}</h1>
                 {community.communityType && (
                   <Badge variant="outline" className={community.communityType.isEmbassy ? "border-info text-info" : ""}>
@@ -999,7 +999,7 @@ export default function CommunityDetail() {
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
             <VerifiedToggle kind="COMMUNITY" id={community.id} isVerified={!!community.isVerified} onChanged={refetch} />
             <Button variant="outline" onClick={() => setEditOpen(true)}><Edit className="mr-2 h-4 w-4" /> Edit</Button>
             <Button variant="outline" onClick={() => setLinkAssociationOpen(true)}><Link2 className="mr-2 h-4 w-4" /> Link Associations</Button>

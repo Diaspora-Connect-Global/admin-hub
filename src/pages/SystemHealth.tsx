@@ -392,7 +392,7 @@ export default function SystemHealth() {
                         {services.length}
                       </Badge>
                     </h2>
-                    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                       {services.map((svc) => (
                         <div key={svc.service} className="glass rounded-xl p-4">
                           <div className="flex items-start justify-between gap-2">

@@ -172,7 +172,7 @@ export default function UserManagement() {
             <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{t('users.title')}</h1>
             <p className="text-muted-foreground">{t('users.searchPlaceholder')}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-3">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" disabled={selectedUsers.length === 0}>

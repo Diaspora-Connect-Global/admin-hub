@@ -254,7 +254,7 @@ export function TaskDrawer({ taskId, onClose }: TaskDrawerProps) {
         </section>
 
         {/* People, priority and due date */}
-        <section aria-label={t("tasks.drawer.details")} className="grid gap-4 sm:grid-cols-2">
+        <section aria-label={t("tasks.drawer.details")} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="space-y-1">
             <Label htmlFor={`${uid}-assignee`}>{t("tasks.field.assignee")}</Label>
             {p.canReassign ? (

@@ -82,7 +82,7 @@ export function CommunityOverviewTab({
 
   return (
     <TabsContent value="overview" className="space-y-4">
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         <Card className="glass">
           <CardHeader><CardTitle className="text-base">Basic Information</CardTitle></CardHeader>
           <CardContent className="space-y-4">

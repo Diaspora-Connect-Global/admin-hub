@@ -217,7 +217,7 @@ export default function Dashboard() {
             <h1 className="text-xl sm:text-2xl font-bold text-foreground">{t('dashboard.title')}</h1>
             <p className="text-muted-foreground">{t('dashboard.overview')}</p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-3">
             <Select value={dateRange} onValueChange={setDateRange}>
               <SelectTrigger className="w-[160px] bg-card border-border">
                 <Calendar className="w-4 h-4 mr-2" />

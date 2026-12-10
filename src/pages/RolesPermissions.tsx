@@ -346,7 +346,7 @@ export default function RolesPermissions() {
 
         {/* Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-secondary/50 border border-border h-auto w-full flex-wrap justify-start sm:w-auto">
+          <TabsList className="bg-secondary/50 border border-border h-auto w-full flex-wrap lg:flex-nowrap justify-start sm:w-auto">
             <TabsTrigger
               value="roles"
               className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
@@ -681,7 +681,7 @@ export default function RolesPermissions() {
                       Editing: {selectedRole.name}
                     </Badge>
                   </div>
-                  <div className="flex flex-wrap items-center gap-2">
+                  <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
                     <Button
                       variant="outline"
                       className="gap-2"

@@ -336,7 +336,7 @@ export default function VendorManagement() {
 
         {/* Top Bar */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-1 flex-wrap items-center gap-4">
+          <div className="flex flex-1 flex-wrap lg:flex-nowrap items-center gap-4">
             <div className="relative flex-1 max-w-sm">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
@@ -350,7 +350,7 @@ export default function VendorManagement() {
               />
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" disabled={selectedVendors.length === 0}>
@@ -546,7 +546,7 @@ export default function VendorManagement() {
             <p className="text-sm text-muted-foreground">
               Page {page + 1} of {totalPages}
             </p>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
@@ -658,7 +658,7 @@ export default function VendorManagement() {
                 </div>
 
                 <Tabs defaultValue="overview" className="mt-6">
-                  <TabsList className="flex h-auto w-full flex-wrap sm:grid sm:grid-cols-4">
+                  <TabsList className="flex h-auto w-full flex-wrap lg:flex-nowrap sm:grid sm:grid-cols-4">
                     <TabsTrigger value="overview">Overview</TabsTrigger>
                     <TabsTrigger value="products">Products</TabsTrigger>
                     <TabsTrigger value="orders">Orders</TabsTrigger>

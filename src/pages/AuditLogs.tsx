@@ -445,7 +445,7 @@ export default function AuditLogs() {
         </div>
 
         {/* Pagination */}
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+        <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 text-sm">
           <span className="text-muted-foreground">
             Showing {offset + 1}–{Math.min(offset + PAGE_SIZE, total)} of {total} logs
           </span>

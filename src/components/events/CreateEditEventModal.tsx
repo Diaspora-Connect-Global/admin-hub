@@ -439,7 +439,7 @@ export function CreateEditEventModal({
         </DialogHeader>
 
         {/* Step Indicator */}
-        <div className="flex items-center justify-between gap-3 mb-6">
+        <div className="flex items-center justify-between gap-1 sm:gap-3 mb-6">
           {steps.map((step, index) => (
             <div key={step.id} className="flex items-center">
               <div className="flex flex-col items-center">
@@ -462,7 +462,7 @@ export function CreateEditEventModal({
               {index < steps.length - 1 && (
                 <div
                   className={cn(
-                    "w-6 sm:w-20 h-0.5 mx-1 sm:mx-2",
+                    "w-4 sm:w-20 h-0.5 mx-0.5 sm:mx-2",
                     currentStep > step.id ? "bg-primary" : "bg-muted"
                   )}
                 />
@@ -980,7 +980,7 @@ export function CreateEditEventModal({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-border">
+        <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 pt-4 border-t border-border">
           <Button
             variant="outline"
             onClick={handleBack}
@@ -989,7 +989,7 @@ export function CreateEditEventModal({
             <ChevronLeft className="h-4 w-4 mr-1" />
             {t.back}
           </Button>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap lg:flex-nowrap gap-2">
             <Button variant="outline" onClick={handleClose} disabled={isSubmitting}>
               {t.cancel}
             </Button>

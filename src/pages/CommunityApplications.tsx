@@ -61,7 +61,7 @@ export default function CommunityApplications() {
           <p className="text-muted-foreground">{t("orgApplications.queue.subtitle")}</p>
         </div>
 
-        <div className="grid gap-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_auto] md:items-end">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_auto] md:items-end">
           <div className="space-y-1">
             <Label htmlFor="org-app-search">{t("orgApplications.queue.search")}</Label>
             <Input

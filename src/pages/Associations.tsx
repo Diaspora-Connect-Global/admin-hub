@@ -584,7 +584,7 @@ export default function Associations() {
             <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{t('associations.title')}</h1>
             <p className="text-muted-foreground">{t('associations.subtitle')}</p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-3">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" disabled={selectedAssociations.length === 0}>
@@ -857,7 +857,7 @@ export default function Associations() {
               {/* Basic Information */}
               <div className="space-y-4">
                 <h3 className="font-semibold text-foreground">{t('associations.form.basicInfo')}</h3>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2 sm:col-span-2">
                     <Label>{t('associations.form.name')} <span className="text-destructive">*</span></Label>
                     <Input 
@@ -900,7 +900,7 @@ export default function Associations() {
               {/* Logo / Banner */}
               <div className="space-y-4">
                 <h3 className="font-semibold text-foreground">{t('associations.form.logoBanner')}</h3>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label>Logo</Label>
                     <div className="border-2 border-dashed border-border rounded-lg p-4 text-center hover:border-primary/50 transition-colors">
@@ -989,7 +989,7 @@ export default function Associations() {
               {/* Settings */}
               <div className="space-y-4">
                 <h3 className="font-semibold text-foreground">{t('associations.form.settings')}</h3>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label>{t('associations.form.joinPolicy')} <span className="text-destructive">*</span></Label>
                     <Select value={formData.joinPolicy} onValueChange={(val) => setFormData(prev => ({ ...prev, joinPolicy: val }))}>
@@ -1028,7 +1028,7 @@ export default function Associations() {
               {/* Contact Information */}
               <div className="space-y-4">
                 <h3 className="font-semibold text-foreground">{t('associations.form.contactInfo')}</h3>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2 sm:col-span-2">
                     <Label>{t('associations.form.address')}</Label>
                     <Input 
@@ -1102,7 +1102,7 @@ export default function Associations() {
                   />
                 </div>
                 {formData.isPaid && (
-                  <div className="grid gap-4 sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div className="space-y-2">
                       <Label>{t('associations.form.paymentType')} <span className="text-destructive">*</span></Label>
                       <Select value={formData.paymentType} onValueChange={(val) => setFormData(prev => ({ ...prev, paymentType: val }))}>
@@ -1142,7 +1142,7 @@ export default function Associations() {
               <div className="space-y-4">
                 <h3 className="font-semibold text-foreground">Auto-create Association Admin</h3>
                 <p className="text-sm text-muted-foreground">Optionally create an admin panel account scoped to this association.</p>
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-2">
                     <Label>Admin Email</Label>
                     <Input
@@ -1191,7 +1191,7 @@ export default function Associations() {
           </DialogHeader>
           {selectedAssociation && (
             <Tabs defaultValue="basic" className="w-full">
-              <TabsList className="flex h-auto w-full flex-wrap sm:grid sm:grid-cols-5">
+              <TabsList className="flex h-auto w-full flex-wrap lg:flex-nowrap sm:grid sm:grid-cols-5">
                 <TabsTrigger value="basic">{t('associations.detail.basicInfo')}</TabsTrigger>
                 <TabsTrigger value="communities">{t('associations.detail.linkedCommunities')}</TabsTrigger>
                 <TabsTrigger value="admins">{t('associations.detail.admins')}</TabsTrigger>
@@ -1200,7 +1200,7 @@ export default function Associations() {
               </TabsList>
               <ScrollArea className="max-h-[50vh] mt-4">
                 <TabsContent value="basic" className="space-y-4">
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <Label className="text-muted-foreground">{t('associations.form.name')}</Label>
                       <p className="font-medium">{selectedAssociation.name}</p>
@@ -1318,7 +1318,7 @@ export default function Associations() {
                   </div>
                 </TabsContent>
                 <TabsContent value="payment" className="space-y-4">
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <div>
                       <Label className="text-muted-foreground">{t('associations.form.isPaid')}</Label>
                       <Badge className={selectedAssociation.isPaid ? "bg-success/20 text-success" : "bg-muted text-muted-foreground"}>
@@ -1340,7 +1340,7 @@ export default function Associations() {
                   </div>
                 </TabsContent>
                 <TabsContent value="metrics" className="space-y-4">
-                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     <Card>
                       <CardContent className="p-4">
                         <p className="text-sm text-muted-foreground">{t('associations.detail.members')}</p>

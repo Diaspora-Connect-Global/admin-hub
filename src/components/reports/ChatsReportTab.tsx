@@ -77,7 +77,7 @@ export function ChatsReportTab({
   return (
     <TabsContent value="chats" className="space-y-6">
       {/* Period selector */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
         <div className="flex w-full items-center gap-3 sm:w-auto">
           <Select value={chatPeriod} onValueChange={setChatPeriod}>
             <SelectTrigger className="w-full sm:w-[180px] bg-background/50 border-border/50">
@@ -93,7 +93,7 @@ export function ChatsReportTab({
       </div>
 
       {/* Key metrics cards */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="glass rounded-xl p-5 flex flex-col gap-1">
           <div className="flex items-center gap-2 text-muted-foreground text-sm">
             <MessageSquare className="h-4 w-4" />
@@ -139,7 +139,7 @@ export function ChatsReportTab({
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Chart 1: BarChart - Message Volume by Day */}
         <div className="glass rounded-xl p-5">
           <div className="mb-4">

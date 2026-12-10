@@ -225,7 +225,7 @@ export function EditCommunityDialog({
 
                 <div className="space-y-2">
                   <Label>{t("communities.form.logoBanner")}</Label>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     {/* Avatar / logo */}
                     <div className="space-y-2">
                       <Label className="text-xs text-muted-foreground">{t("communities.form.logo")}</Label>

@@ -26,7 +26,7 @@ export function OpportunityBulkActionsBar({
 
   return (
     <div className="fixed bottom-6 left-1/2 z-50 w-[calc(100vw-2rem)] -translate-x-1/2 animate-in sm:w-auto slide-in-from-bottom-4">
-      <div className="flex flex-wrap items-center justify-center gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-lg">
+      <div className="flex flex-wrap lg:flex-nowrap items-center justify-center gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-lg">
         <span className="text-sm font-medium">
           {selectedCount} opportunit{selectedCount > 1 ? "ies" : "y"} selected
         </span>

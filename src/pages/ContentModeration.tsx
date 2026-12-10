@@ -618,7 +618,7 @@ export default function ContentModeration() {
                   </p>
                 </SheetHeader>
 
-                <div className="flex flex-wrap gap-2 mt-4">
+                <div className="flex flex-wrap lg:flex-nowrap gap-2 mt-4">
                   {OPEN_REPORT_STATUSES.has(selectedItem.status) && (
                     <>
                       <Button size="sm" onClick={() => { setIsDetailOpen(false); setIsApproveModalOpen(true); }}>

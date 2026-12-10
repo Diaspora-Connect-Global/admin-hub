@@ -52,7 +52,7 @@ export function DisputesReportTab({ disputeSummary, disputeStatusData, disputes 
   return (
     <TabsContent value="disputes" className="space-y-6">
       {/* Summary metrics row */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="glass rounded-xl p-5">
           <p className="text-sm text-muted-foreground">Total Disputes</p>
           <p className="mt-1 text-2xl font-bold text-foreground">
@@ -88,7 +88,7 @@ export function DisputesReportTab({ disputeSummary, disputeStatusData, disputes 
         </div>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="glass rounded-xl p-5">
           <div className="mb-4">
             <h3 className="font-semibold text-foreground">Disputes by Status</h3>

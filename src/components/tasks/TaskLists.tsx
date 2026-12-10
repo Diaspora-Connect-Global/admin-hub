@@ -65,7 +65,7 @@ function CardGrid({
   showStatus?: boolean;
 }) {
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {tasks.map((task) => (
         <li key={task.id}>
           <TaskCard task={task} onOpen={onOpen} showStatus={showStatus} />
@@ -177,7 +177,7 @@ export function TeamBoardTab({ onOpen }: { onOpen: (id: string) => void }) {
         </select>
       </div>
       <ListStatus list={open} />
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
         {BOARD_COLUMNS.map((status) => {
           const column = grouped[status];
           const source = status === "DONE" ? done : open;

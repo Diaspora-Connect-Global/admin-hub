@@ -432,7 +432,7 @@ export default function Reports() {
               Generate, view, and export detailed reports on platform activity and performance.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
             <Button variant="outline" size="sm" className="gap-2" onClick={handleRefresh}>
               <RefreshCw className="h-4 w-4" />
               Refresh
@@ -477,7 +477,7 @@ export default function Reports() {
                 className="pl-10 bg-background/50 border-border/50"
               />
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-3">
               <Select value={reportType} onValueChange={setReportType}>
                 <SelectTrigger className="w-full sm:w-[200px] bg-background/50 border-border/50">
                   <SelectValue placeholder="Report Type" />

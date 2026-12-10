@@ -171,7 +171,7 @@ export function EventDetailsModal({
 
             {/* Tabs */}
             <Tabs defaultValue="overview" className="w-full">
-              <TabsList className="flex h-auto w-full flex-wrap sm:grid sm:grid-cols-3">
+              <TabsList className="flex h-auto w-full flex-wrap lg:flex-nowrap sm:grid sm:grid-cols-3">
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="registrations">Registrations</TabsTrigger>
                 <TabsTrigger value="comments">Comments</TabsTrigger>

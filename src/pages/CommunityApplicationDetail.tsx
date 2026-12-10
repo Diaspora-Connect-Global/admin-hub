@@ -199,7 +199,7 @@ export default function CommunityApplicationDetail() {
           </Alert>
         )}
 
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div className="space-y-6">
             <ApplicationFields app={app} link={link} />
             <DocumentsCard app={app} onRefresh={reload} />
@@ -252,7 +252,7 @@ function ApplicationFields({ app, link }: { app: OrgApplicationAdminView; link: 
         <CardTitle className="text-base">{t("orgApplications.detail.application")}</CardTitle>
       </CardHeader>
       <CardContent>
-        <dl className="grid gap-4 sm:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label={t("orgApplications.columns.country")}>
             {countryDisplayName(app.country, i18n.language)}
             {app.city ? `, ${app.city}` : ""}

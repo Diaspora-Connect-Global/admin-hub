@@ -538,7 +538,7 @@ export default function Events() {
       </div>
 
       {/* Stats */}
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-lg border border-border bg-card p-4">
           <p className="text-sm text-foreground/80">{t.upcomingEvents}</p>
           <p className="text-2xl font-bold text-foreground">{upcomingCount}</p>
@@ -574,7 +574,7 @@ export default function Events() {
             <div className="text-center py-16 text-destructive">Failed to load events. Try again.</div>
           ) : filteredEvents.length > 0 ? (
             <div className="space-y-4">
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {filteredEvents.map((event, index) => (
                   <div
                     key={event.id}
@@ -597,7 +597,7 @@ export default function Events() {
                 <span>
                   Showing {filteredEvents.length} of {totalEvents} events • Page {currentPage}
                 </span>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
                   <Button
                     variant="outline"
                     size="sm"

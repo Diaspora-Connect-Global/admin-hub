@@ -267,7 +267,7 @@ export default function CircleDetail() {
               <AvatarFallback>{initialsOf(circle.name)}</AvatarFallback>
             </Avatar>
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
                 <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{circle.name}</h1>
                 <StatusBadge variant={circleStatusVariant(circle.status)}>
                   {t(`circles.statusValue.${circle.status}`, circle.status)}
@@ -304,7 +304,7 @@ export default function CircleDetail() {
           <CardHeader className="pb-3">
             <CardTitle className="text-base">{t("circles.overview")}</CardTitle>
           </CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <CardContent className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <Detail label={t("circles.members")}>
               <span className="inline-flex items-center gap-1">
                 <Users className="h-4 w-4 text-muted-foreground" />
@@ -370,7 +370,7 @@ export default function CircleDetail() {
               </p>
             ) : (
               <div className="space-y-5">
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   {/* planCode is display only — nothing branches on a tier name. */}
                   <Detail label={t("circles.plan")}>
                     <Badge variant="outline">
@@ -411,7 +411,7 @@ export default function CircleDetail() {
                   <p className="mb-2 text-xs text-muted-foreground">
                     {t("circles.entitlementsSnapshotHelp")}
                   </p>
-                  <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
                     {CIRCLE_ENTITLEMENT_KEYS.map(({ key }) => {
                       const ent = subscription.entitlements.find((e) => e.key === key);
                       return (

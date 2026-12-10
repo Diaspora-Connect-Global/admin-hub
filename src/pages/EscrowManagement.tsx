@@ -472,7 +472,7 @@ export default function EscrowManagement() {
             <p className="text-sm text-muted-foreground">
               Showing {filteredEscrows.length} of {total} escrows
             </p>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap lg:flex-nowrap items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
@@ -519,7 +519,7 @@ export default function EscrowManagement() {
             </SheetHeader>
 
             <Tabs defaultValue="overview" className="mt-6">
-              <TabsList className="h-auto flex-wrap justify-start bg-muted/50">
+              <TabsList className="h-auto flex-wrap lg:flex-nowrap justify-start bg-muted/50">
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="history">Transaction History</TabsTrigger>
                 <TabsTrigger value="attachments">Attachments</TabsTrigger>
