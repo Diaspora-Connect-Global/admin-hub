@@ -248,7 +248,7 @@ export default function CaseTypeConfig() {
                         {ct.isActive ? t("caseTypes.active") : t("caseTypes.inactive")}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-right">
+                    <TableCell className="whitespace-nowrap text-right">
                       <div className="flex items-center justify-end gap-1">
                         <Button
                           variant="ghost"

@@ -61,7 +61,7 @@ export default function VendorOfferingChanges() {
       <div className="space-y-6">
         <SectionTabs section="vendors" labelKey="nav.vendors" />
         <div>
-          <h1 className="text-2xl font-semibold text-foreground">{t("vendorReview.changes.title")}</h1>
+          <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{t("vendorReview.changes.title")}</h1>
           <p className="text-muted-foreground">{t("vendorReview.changes.subtitle")}</p>
         </div>
 

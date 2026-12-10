@@ -30,7 +30,7 @@ export default function VendorVerificationQueue() {
       <div className="space-y-6">
         <SectionTabs section="vendors" labelKey="nav.vendors" />
         <div>
-          <h1 className="text-2xl font-semibold text-foreground">{t("vendorReview.queue.title")}</h1>
+          <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{t("vendorReview.queue.title")}</h1>
           <p className="text-muted-foreground">{t("vendorReview.queue.subtitle")}</p>
         </div>
 
