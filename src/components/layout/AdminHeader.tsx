@@ -1,6 +1,6 @@
 import { Search, ChevronDown, LogOut, User, Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -71,6 +71,12 @@ export function AdminHeader({ onOpenMobileNav }: AdminHeaderProps) {
                 {userEmail ?? "Admin"}
               </DropdownMenuItem>
               <DropdownMenuSeparator />
+              <DropdownMenuItem asChild>
+                <Link to="/profile">
+                  <User className="w-4 h-4 mr-2" />
+                  {t("adminSecurity.profile.menu")}
+                </Link>
+              </DropdownMenuItem>
               <DropdownMenuItem onClick={handleLogout} className="text-destructive focus:text-destructive">
                 <LogOut className="w-4 h-4 mr-2" />
                 Log out

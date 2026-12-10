@@ -23,6 +23,7 @@ const NUMERIC_RE = /^[0-9]+$/;
 export const APP_ROUTE_PATTERNS: readonly string[] = [
   '/',
   '/login',
+  '/profile',
   '/set-password',
   '/reset',
   '/reset-password',

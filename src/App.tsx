@@ -65,6 +65,8 @@ const WalletLedger = lazyRoute(() => import("./pages/WalletLedger"));
 const Payouts = lazyRoute(() => import("./pages/Payouts"));
 // Admin tasks (platform team, admin-service AdminTaskService).
 const Tasks = lazyRoute(() => import("./pages/Tasks"));
+// The signed-in admin's own profile + sign-in security: every admin role (own account only).
+const Profile = lazyRoute(() => import("./pages/Profile"));
 
 const queryClient = new QueryClient();
 
@@ -93,6 +95,7 @@ const App = () => (
               <Route path="/reset-password" element={<SetPassword />} />
               <Route element={<ProtectedRoute />}>
                 <Route path="/" element={<Index />} />
+                <Route path="/profile" element={<Profile />} />
                 {/* Pages scoped portal admins can use (per backend role guards) */}
                 <Route path="/communities" element={<Communities />} />
                 <Route path="/communities/:id" element={<CommunityDetail />} />
