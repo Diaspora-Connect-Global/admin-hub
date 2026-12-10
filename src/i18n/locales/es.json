@@ -84,7 +84,8 @@
     "tasks": "Tareas",
     "moderation": "Moderación",
     "payments": "Pagos",
-    "communityApplications": "Solicitudes"
+    "communityApplications": "Solicitudes",
+    "activityLog": "Registro de actividad"
   },
   "navSection": {
     "menu": "Menú principal",
@@ -281,7 +282,8 @@
         "groups": "Grupos",
         "opportunities": "Oportunidades",
         "transactions": "Transacciones",
-        "enforcement": "Historial de sanciones"
+        "enforcement": "Historial de sanciones",
+        "activity": "Actividad"
       },
       "overview": {
         "basicInfo": "Información básica",
@@ -385,6 +387,13 @@
         "emptyHint": "No se ha sancionado esta cuenta, o el registro aún no está disponible.",
         "exportCsv": "Exportar CSV",
         "exportEmpty": "Todavía no hay nada que exportar."
+      },
+      "activity": {
+        "title": "Actividad",
+        "description": "Acciones registradas relacionadas con esta cuenta.",
+        "direction": "Dirección",
+        "doneBy": "Hecho por este usuario",
+        "doneTo": "Hecho a este usuario"
       }
     }
   },
@@ -2551,6 +2560,69 @@
         "approved": "Cambio aprobado.",
         "rejected": "Cambio rechazado."
       }
+    }
+  },
+  "activity": {
+    "title": "Registro de actividad",
+    "subtitle": "Cada acción registrada de usuarios y administradores en la plataforma.",
+    "loadMore": "Cargar más",
+    "loadingMore": "Cargando…",
+    "loadMoreFailed": "No se pudieron cargar más entradas. Inténtalo de nuevo.",
+    "empty": "No se encontró actividad",
+    "emptyHint": "Todavía no hay nada que coincida con estos filtros.",
+    "linkedRecord": "Registro vinculado",
+    "filter": {
+      "any": "Cualquiera",
+      "actorKind": "Quién",
+      "outcome": "Resultado",
+      "operationType": "Tipo de operación",
+      "dateRange": "Rango de fechas",
+      "app": "Aplicación",
+      "appPlaceholder": "p. ej. web",
+      "action": "Acción",
+      "actionPlaceholder": "Nombre exacto, p. ej. createPost",
+      "identifier": "Correo o teléfono",
+      "identifierPlaceholder": "Buscar intentos de inicio de sesión fallidos"
+    },
+    "actorKind": {
+      "USER": "Usuario",
+      "PLATFORM_ADMIN": "Administrador de la plataforma",
+      "ORG_ADMIN": "Administrador de organización",
+      "ANONYMOUS": "Sin sesión iniciada"
+    },
+    "outcome": {
+      "SUCCESS": "Correcto",
+      "FAILURE": "Fallido"
+    },
+    "operationType": {
+      "MUTATION": "Cambio",
+      "QUERY": "Lectura",
+      "REST": "Llamada REST"
+    },
+    "range": {
+      "all": "Todo el tiempo",
+      "today": "Hoy",
+      "7days": "Últimos 7 días",
+      "30days": "Últimos 30 días"
+    },
+    "col": {
+      "time": "Hora",
+      "actor": "Quién",
+      "action": "Acción",
+      "target": "Destino",
+      "outcome": "Resultado",
+      "app": "Aplicación",
+      "ip": "Dirección IP"
+    },
+    "details": {
+      "title": "Detalles de la actividad",
+      "operation": "Operación",
+      "duration": "Duración",
+      "userAgent": "Agente de usuario",
+      "arguments": "Argumentos",
+      "noArguments": "No se registraron argumentos.",
+      "openActor": "Abrir a la persona que lo hizo",
+      "openTarget": "Abrir a la persona afectada"
     }
   }
 }

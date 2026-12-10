@@ -84,7 +84,8 @@
     "tasks": "Tâches",
     "moderation": "Modération",
     "payments": "Paiements",
-    "communityApplications": "Candidatures"
+    "communityApplications": "Candidatures",
+    "activityLog": "Journal d’activité"
   },
   "navSection": {
     "menu": "Menu principal",
@@ -281,7 +282,8 @@
         "groups": "Groupes",
         "opportunities": "Opportunités",
         "transactions": "Transactions",
-        "enforcement": "Historique des sanctions"
+        "enforcement": "Historique des sanctions",
+        "activity": "Activité"
       },
       "overview": {
         "basicInfo": "Informations de base",
@@ -385,6 +387,13 @@
         "emptyHint": "Aucune sanction n'a visé ce compte, ou l'historique n'est pas encore disponible.",
         "exportCsv": "Exporter en CSV",
         "exportEmpty": "Il n'y a encore rien à exporter."
+      },
+      "activity": {
+        "title": "Activité",
+        "description": "Actions enregistrées concernant ce compte.",
+        "direction": "Sens",
+        "doneBy": "Faites par cet utilisateur",
+        "doneTo": "Subies par cet utilisateur"
       }
     }
   },
@@ -2551,6 +2560,69 @@
         "approved": "Changement approuvé.",
         "rejected": "Changement refusé."
       }
+    }
+  },
+  "activity": {
+    "title": "Journal d’activité",
+    "subtitle": "Chaque action enregistrée des utilisateurs et des administrateurs sur la plateforme.",
+    "loadMore": "Charger plus",
+    "loadingMore": "Chargement…",
+    "loadMoreFailed": "Impossible de charger d’autres entrées. Réessayez.",
+    "empty": "Aucune activité trouvée",
+    "emptyHint": "Rien ne correspond encore à ces filtres.",
+    "linkedRecord": "Enregistrement lié",
+    "filter": {
+      "any": "Tous",
+      "actorKind": "Qui",
+      "outcome": "Résultat",
+      "operationType": "Type d’opération",
+      "dateRange": "Période",
+      "app": "Application",
+      "appPlaceholder": "p. ex. web",
+      "action": "Action",
+      "actionPlaceholder": "Nom exact, p. ex. createPost",
+      "identifier": "E-mail ou téléphone",
+      "identifierPlaceholder": "Retrouver les tentatives de connexion échouées"
+    },
+    "actorKind": {
+      "USER": "Utilisateur",
+      "PLATFORM_ADMIN": "Administrateur de la plateforme",
+      "ORG_ADMIN": "Administrateur d’organisation",
+      "ANONYMOUS": "Non connecté"
+    },
+    "outcome": {
+      "SUCCESS": "Réussi",
+      "FAILURE": "Échec"
+    },
+    "operationType": {
+      "MUTATION": "Modification",
+      "QUERY": "Lecture",
+      "REST": "Appel REST"
+    },
+    "range": {
+      "all": "Toute la période",
+      "today": "Aujourd’hui",
+      "7days": "7 derniers jours",
+      "30days": "30 derniers jours"
+    },
+    "col": {
+      "time": "Heure",
+      "actor": "Qui",
+      "action": "Action",
+      "target": "Cible",
+      "outcome": "Résultat",
+      "app": "Application",
+      "ip": "Adresse IP"
+    },
+    "details": {
+      "title": "Détails de l’activité",
+      "operation": "Opération",
+      "duration": "Durée",
+      "userAgent": "Agent utilisateur",
+      "arguments": "Arguments",
+      "noArguments": "Aucun argument n’a été enregistré.",
+      "openActor": "Ouvrir la personne à l’origine de l’action",
+      "openTarget": "Ouvrir la personne concernée"
     }
   }
 }

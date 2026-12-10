@@ -84,7 +84,8 @@
     "tasks": "Aufgaben",
     "moderation": "Moderation",
     "payments": "Zahlungen",
-    "communityApplications": "Anträge"
+    "communityApplications": "Anträge",
+    "activityLog": "Aktivitätsprotokoll"
   },
   "navSection": {
     "menu": "Hauptmenü",
@@ -281,7 +282,8 @@
         "groups": "Gruppen",
         "opportunities": "Chancen",
         "transactions": "Transaktionen",
-        "enforcement": "Verlauf der Maßnahmen"
+        "enforcement": "Verlauf der Maßnahmen",
+        "activity": "Aktivität"
       },
       "overview": {
         "basicInfo": "Basisdaten",
@@ -385,6 +387,13 @@
         "emptyHint": "Gegen dieses Konto wurde nichts unternommen, oder die Aufzeichnung ist noch nicht verfügbar.",
         "exportCsv": "CSV exportieren",
         "exportEmpty": "Es gibt noch nichts zu exportieren."
+      },
+      "activity": {
+        "title": "Aktivität",
+        "description": "Aufgezeichnete Aktionen zu diesem Konto.",
+        "direction": "Richtung",
+        "doneBy": "Von diesem Nutzer ausgeführt",
+        "doneTo": "An diesem Nutzer ausgeführt"
       }
     }
   },
@@ -2551,6 +2560,69 @@
         "approved": "Änderung genehmigt.",
         "rejected": "Änderung abgelehnt."
       }
+    }
+  },
+  "activity": {
+    "title": "Aktivitätsprotokoll",
+    "subtitle": "Jede aufgezeichnete Aktion von Nutzern und Admins auf der Plattform.",
+    "loadMore": "Mehr laden",
+    "loadingMore": "Wird geladen…",
+    "loadMoreFailed": "Weitere Einträge konnten nicht geladen werden. Bitte erneut versuchen.",
+    "empty": "Keine Aktivität gefunden",
+    "emptyHint": "Zu diesen Filtern gibt es noch nichts.",
+    "linkedRecord": "Verknüpfter Datensatz",
+    "filter": {
+      "any": "Alle",
+      "actorKind": "Wer",
+      "outcome": "Ergebnis",
+      "operationType": "Operationsart",
+      "dateRange": "Zeitraum",
+      "app": "App",
+      "appPlaceholder": "z. B. web",
+      "action": "Aktion",
+      "actionPlaceholder": "Exakter Name, z. B. createPost",
+      "identifier": "E-Mail oder Telefonnummer",
+      "identifierPlaceholder": "Fehlgeschlagene Anmeldeversuche finden"
+    },
+    "actorKind": {
+      "USER": "Nutzer",
+      "PLATFORM_ADMIN": "Plattform-Admin",
+      "ORG_ADMIN": "Organisations-Admin",
+      "ANONYMOUS": "Nicht angemeldet"
+    },
+    "outcome": {
+      "SUCCESS": "Erfolg",
+      "FAILURE": "Fehlgeschlagen"
+    },
+    "operationType": {
+      "MUTATION": "Änderung",
+      "QUERY": "Lesen",
+      "REST": "REST-Aufruf"
+    },
+    "range": {
+      "all": "Gesamter Zeitraum",
+      "today": "Heute",
+      "7days": "Letzte 7 Tage",
+      "30days": "Letzte 30 Tage"
+    },
+    "col": {
+      "time": "Zeit",
+      "actor": "Wer",
+      "action": "Aktion",
+      "target": "Ziel",
+      "outcome": "Ergebnis",
+      "app": "App",
+      "ip": "IP-Adresse"
+    },
+    "details": {
+      "title": "Aktivitätsdetails",
+      "operation": "Operation",
+      "duration": "Dauer",
+      "userAgent": "User-Agent",
+      "arguments": "Argumente",
+      "noArguments": "Es wurden keine Argumente aufgezeichnet.",
+      "openActor": "Person öffnen, die es getan hat",
+      "openTarget": "Person öffnen, an der es getan wurde"
     }
   }
 }

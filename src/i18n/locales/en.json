@@ -84,7 +84,8 @@
     "tasks": "Tasks",
     "moderation": "Moderation",
     "payments": "Payments",
-    "communityApplications": "Applications"
+    "communityApplications": "Applications",
+    "activityLog": "Activity log"
   },
   "navSection": {
     "menu": "Main menu",
@@ -281,7 +282,8 @@
         "groups": "Groups",
         "opportunities": "Opportunities",
         "transactions": "Transactions",
-        "enforcement": "Enforcement history"
+        "enforcement": "Enforcement history",
+        "activity": "Activity"
       },
       "overview": {
         "basicInfo": "Basic info",
@@ -385,6 +387,13 @@
         "emptyHint": "Nothing has been enforced against this account, or the record is not available yet.",
         "exportCsv": "Export CSV",
         "exportEmpty": "There is nothing to export yet."
+      },
+      "activity": {
+        "title": "Activity",
+        "description": "Recorded actions involving this account.",
+        "direction": "Direction",
+        "doneBy": "Done by this user",
+        "doneTo": "Done to this user"
       }
     }
   },
@@ -2551,6 +2560,69 @@
         "approved": "Change approved.",
         "rejected": "Change rejected."
       }
+    }
+  },
+  "activity": {
+    "title": "Activity log",
+    "subtitle": "Every recorded action by users and admins across the platform.",
+    "loadMore": "Load more",
+    "loadingMore": "Loading…",
+    "loadMoreFailed": "Could not load more entries. Try again.",
+    "empty": "No activity found",
+    "emptyHint": "Nothing matches these filters yet.",
+    "linkedRecord": "Linked record",
+    "filter": {
+      "any": "Any",
+      "actorKind": "Who",
+      "outcome": "Outcome",
+      "operationType": "Operation type",
+      "dateRange": "Date range",
+      "app": "App",
+      "appPlaceholder": "e.g. web",
+      "action": "Action",
+      "actionPlaceholder": "Exact name, e.g. createPost",
+      "identifier": "Email or phone",
+      "identifierPlaceholder": "Find failed sign-in attempts"
+    },
+    "actorKind": {
+      "USER": "User",
+      "PLATFORM_ADMIN": "Platform admin",
+      "ORG_ADMIN": "Organisation admin",
+      "ANONYMOUS": "Not signed in"
+    },
+    "outcome": {
+      "SUCCESS": "Success",
+      "FAILURE": "Failure"
+    },
+    "operationType": {
+      "MUTATION": "Change",
+      "QUERY": "Read",
+      "REST": "REST call"
+    },
+    "range": {
+      "all": "All time",
+      "today": "Today",
+      "7days": "Last 7 days",
+      "30days": "Last 30 days"
+    },
+    "col": {
+      "time": "Time",
+      "actor": "Who",
+      "action": "Action",
+      "target": "Target",
+      "outcome": "Outcome",
+      "app": "App",
+      "ip": "IP address"
+    },
+    "details": {
+      "title": "Activity details",
+      "operation": "Operation",
+      "duration": "Duration",
+      "userAgent": "User agent",
+      "arguments": "Arguments",
+      "noArguments": "No arguments were recorded.",
+      "openActor": "Open the person who did it",
+      "openTarget": "Open the person it was done to"
     }
   }
 }

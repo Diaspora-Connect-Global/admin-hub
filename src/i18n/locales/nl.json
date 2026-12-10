@@ -84,7 +84,8 @@
     "tasks": "Taken",
     "moderation": "Moderatie",
     "payments": "Betalingen",
-    "communityApplications": "Aanvragen"
+    "communityApplications": "Aanvragen",
+    "activityLog": "Activiteitenlogboek"
   },
   "navSection": {
     "menu": "Hoofdmenu",
@@ -281,7 +282,8 @@
         "groups": "Groepen",
         "opportunities": "Kansen",
         "transactions": "Transacties",
-        "enforcement": "Handhavingsgeschiedenis"
+        "enforcement": "Handhavingsgeschiedenis",
+        "activity": "Activiteit"
       },
       "overview": {
         "basicInfo": "Basisgegevens",
@@ -385,6 +387,13 @@
         "emptyHint": "Er is niets tegen dit account ondernomen, of de registratie is nog niet beschikbaar.",
         "exportCsv": "CSV exporteren",
         "exportEmpty": "Er valt nog niets te exporteren."
+      },
+      "activity": {
+        "title": "Activiteit",
+        "description": "Vastgelegde acties rond dit account.",
+        "direction": "Richting",
+        "doneBy": "Gedaan door deze gebruiker",
+        "doneTo": "Gedaan bij deze gebruiker"
       }
     }
   },
@@ -2551,6 +2560,69 @@
         "approved": "Wijziging goedgekeurd.",
         "rejected": "Wijziging afgewezen."
       }
+    }
+  },
+  "activity": {
+    "title": "Activiteitenlogboek",
+    "subtitle": "Elke vastgelegde actie van gebruikers en beheerders op het platform.",
+    "loadMore": "Meer laden",
+    "loadingMore": "Laden…",
+    "loadMoreFailed": "Meer items laden is mislukt. Probeer het opnieuw.",
+    "empty": "Geen activiteit gevonden",
+    "emptyHint": "Er komt nog niets overeen met deze filters.",
+    "linkedRecord": "Gekoppeld record",
+    "filter": {
+      "any": "Alle",
+      "actorKind": "Wie",
+      "outcome": "Resultaat",
+      "operationType": "Soort bewerking",
+      "dateRange": "Periode",
+      "app": "App",
+      "appPlaceholder": "bijv. web",
+      "action": "Actie",
+      "actionPlaceholder": "Exacte naam, bijv. createPost",
+      "identifier": "E-mail of telefoonnummer",
+      "identifierPlaceholder": "Mislukte inlogpogingen vinden"
+    },
+    "actorKind": {
+      "USER": "Gebruiker",
+      "PLATFORM_ADMIN": "Platformbeheerder",
+      "ORG_ADMIN": "Organisatiebeheerder",
+      "ANONYMOUS": "Niet ingelogd"
+    },
+    "outcome": {
+      "SUCCESS": "Gelukt",
+      "FAILURE": "Mislukt"
+    },
+    "operationType": {
+      "MUTATION": "Wijziging",
+      "QUERY": "Lezen",
+      "REST": "REST-aanroep"
+    },
+    "range": {
+      "all": "Alle tijd",
+      "today": "Vandaag",
+      "7days": "Laatste 7 dagen",
+      "30days": "Laatste 30 dagen"
+    },
+    "col": {
+      "time": "Tijd",
+      "actor": "Wie",
+      "action": "Actie",
+      "target": "Doel",
+      "outcome": "Resultaat",
+      "app": "App",
+      "ip": "IP-adres"
+    },
+    "details": {
+      "title": "Activiteitsdetails",
+      "operation": "Bewerking",
+      "duration": "Duur",
+      "userAgent": "User-agent",
+      "arguments": "Argumenten",
+      "noArguments": "Er zijn geen argumenten vastgelegd.",
+      "openActor": "Open de persoon die het deed",
+      "openTarget": "Open de persoon bij wie het gedaan werd"
     }
   }
 }
