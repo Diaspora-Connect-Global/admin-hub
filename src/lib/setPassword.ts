@@ -1,11 +1,10 @@
 /**
- * Logic for the public "set your password" page that a new administrator reaches
- * from the welcome email.
+ * Logic for the public "set your password" / forgot-password page.
  *
- * The backend has no token-link flow: an admin account is a normal account, and the
- * password is set with the one-time-code reset flow (`forgotPassword(email)` sends the
- * code, `resetPassword(email, resetCode, newPassword)` consumes it). Both mutations
- * answer with a status STRING instead of throwing ("Password reset failed: ..." on error).
+ * Admin accounts have their OWN reset (not the shared user reset, which tries a user account
+ * first and so reset the wrong password for admins who also have a user account):
+ * `requestAdminPasswordReset(email)` always succeeds, whether or not an admin uses the address,
+ * and `resetAdminPassword(email, code, newPassword)` refuses with an `extensions.code`.
  *
  * Kept free of React and of any GraphQL client so it can be unit-tested; the page injects
  * the two requests.
@@ -31,7 +30,8 @@ export type SetPasswordErrorKey =
   | "errInvalidCode"
   | "errWeak"
   | "errGeneric"
-  | "errSend";
+  | "errSend"
+  | "errRateLimited";
 
 export function isValidEmail(email: string): boolean {
   return EMAIL_RE.test(email.trim());
@@ -60,22 +60,29 @@ export function readSetPasswordParams(search: string): SetPasswordParams {
   return { email: clean(params.get("email"), 254), code: clean(params.get("code"), 32) };
 }
 
-/** Returns the server's failure message, or null when the status string means success. */
-export function gatewayFailure(result: string | null | undefined): string | null {
-  if (typeof result !== "string") return "";
-  if (/failed/i.test(result)) return result.replace(/^Password reset failed:\s*/i, "").trim();
-  return null;
+function codeOf(err: unknown): string | undefined {
+  const code = (err as { code?: unknown } | null)?.code;
+  return typeof code === "string" ? code : undefined;
 }
 
-export function classifyFailure(message: string): SetPasswordErrorKey {
-  if (/common|breach|pwned|compromised|weak/i.test(message)) return "errWeak";
-  if (/invalid|expired|incorrect|not found|used|code/i.test(message)) return "errInvalidCode";
-  return "errGeneric";
+export function classifyFailure(err: unknown): SetPasswordErrorKey {
+  switch (codeOf(err)) {
+    case "ADMIN_RESET_CODE_INVALID":
+      return "errInvalidCode";
+    case "ADMIN_PASSWORD_WEAK":
+      return "errWeak";
+    case "RATE_LIMITED":
+      return "errRateLimited";
+    default:
+      return "errGeneric";
+  }
 }
 
 export interface SetPasswordApi {
-  forgotPassword: (email: string) => Promise<string>;
-  resetPassword: (input: { email: string; resetCode: string; newPassword: string }) => Promise<string>;
+  /** Resolves when the request went through (it never says whether the address is an admin). */
+  forgotPassword: (email: string) => Promise<void>;
+  /** Resolves on success; throws (with a `code`) when the code or password is refused. */
+  resetPassword: (input: { email: string; resetCode: string; newPassword: string }) => Promise<void>;
 }
 
 export type SetPasswordOutcome = { ok: true } | { ok: false; error: SetPasswordErrorKey };
@@ -83,10 +90,10 @@ export type SetPasswordOutcome = { ok: true } | { ok: false; error: SetPasswordE
 export async function requestCode(email: string, api: SetPasswordApi): Promise<SetPasswordOutcome> {
   if (!isValidEmail(email)) return { ok: false, error: "errEmail" };
   try {
-    const result = await api.forgotPassword(email.trim());
-    return gatewayFailure(result) === null ? { ok: true } : { ok: false, error: "errSend" };
-  } catch {
-    return { ok: false, error: "errSend" };
+    await api.forgotPassword(email.trim());
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: codeOf(err) === "RATE_LIMITED" ? "errRateLimited" : "errSend" };
   }
 }
 
@@ -100,15 +107,14 @@ export async function submitNewPassword(
   if (issue) return { ok: false, error: issue };
   if (input.password !== input.confirm) return { ok: false, error: "errMismatch" };
   try {
-    const result = await api.resetPassword({
+    await api.resetPassword({
       email: input.email.trim(),
       resetCode: input.code.trim(),
       newPassword: input.password,
     });
-    const failure = gatewayFailure(result);
-    return failure === null ? { ok: true } : { ok: false, error: classifyFailure(failure) };
-  } catch {
-    return { ok: false, error: "errGeneric" };
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: classifyFailure(err) };
   }
 }
 

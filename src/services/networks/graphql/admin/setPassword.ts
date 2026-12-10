@@ -1,36 +1,15 @@
-import { gql } from "@apollo/client";
-import { adminClient } from "./client";
+import { requestAdminPasswordReset, resetAdminPassword } from "./accountSecurity";
 
-const FORGOT_PASSWORD = gql`
-  mutation ForgotPassword($email: String!) {
-    forgotPassword(email: $email)
-  }
-`;
-
-const RESET_PASSWORD = gql`
-  mutation ResetPassword($email: String!, $resetCode: String!, $newPassword: String!) {
-    resetPassword(email: $email, resetCode: $resetCode, newPassword: $newPassword)
-  }
-`;
-
-/** Sends a one-time reset code. The gateway answers with a status string, not an error. */
-export async function forgotPasswordRequest(email: string): Promise<string> {
-  const result = await adminClient.mutate<{ forgotPassword: string }>({
-    mutation: FORGOT_PASSWORD,
-    variables: { email },
-  });
-  return result.data?.forgotPassword ?? "Password reset failed";
+/** Asks for a one-time reset code. Resolves for any address: the answer never says whether an admin uses it. */
+export async function forgotPasswordRequest(email: string): Promise<void> {
+  await requestAdminPasswordReset(email);
 }
 
-/** Consumes the code and sets the password. Failure comes back as "Password reset failed: ...". */
+/** Consumes the code and sets the password. Throws an AdminSecurityError (with a `code`) when refused. */
 export async function resetPasswordRequest(input: {
   email: string;
   resetCode: string;
   newPassword: string;
-}): Promise<string> {
-  const result = await adminClient.mutate<{ resetPassword: string }>({
-    mutation: RESET_PASSWORD,
-    variables: input,
-  });
-  return result.data?.resetPassword ?? "Password reset failed";
+}): Promise<void> {
+  await resetAdminPassword({ email: input.email, code: input.resetCode, newPassword: input.newPassword });
 }

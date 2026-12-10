@@ -11,8 +11,8 @@ import {
 
 const GOOD = "Correct-Horse-9-Battery";
 const api = (over: Partial<SetPasswordApi> = {}): SetPasswordApi => ({
-  forgotPassword: vi.fn().mockResolvedValue("Password reset instructions sent to a@b.co"),
-  resetPassword: vi.fn().mockResolvedValue("Password reset successfully! You can now log in."),
+  forgotPassword: vi.fn().mockResolvedValue(undefined),
+  resetPassword: vi.fn().mockResolvedValue(undefined),
   ...over,
 });
 const input = { email: "a@b.co", code: "123456", password: GOOD, confirm: GOOD };
@@ -43,10 +43,10 @@ describe("requestCode", () => {
     expect(await requestCode("nope", a)).toEqual({ ok: false, error: "errEmail" });
     expect(a.forgotPassword).not.toHaveBeenCalled();
   });
-  it("succeeds, and reports a failure string or a thrown error as errSend", async () => {
+  it("succeeds, and reports a thrown error as errSend (a rate limit as errRateLimited)", async () => {
     expect(await requestCode("a@b.co", api())).toEqual({ ok: true });
-    const failed = api({ forgotPassword: vi.fn().mockResolvedValue("Password reset failed: boom") });
-    expect(await requestCode("a@b.co", failed)).toEqual({ ok: false, error: "errSend" });
+    const limited = api({ forgotPassword: vi.fn().mockRejectedValue(Object.assign(new Error("x"), { code: "RATE_LIMITED" })) });
+    expect(await requestCode("a@b.co", limited)).toEqual({ ok: false, error: "errRateLimited" });
     const thrown = api({ forgotPassword: vi.fn().mockRejectedValue(new Error("net")) });
     expect(await requestCode("a@b.co", thrown)).toEqual({ ok: false, error: "errSend" });
   });
@@ -68,14 +68,13 @@ describe("submitNewPassword", () => {
     expect(await submitNewPassword({ ...input, code: " 123456 " }, a)).toEqual({ ok: true });
     expect(a.resetPassword).toHaveBeenCalledWith({ email: "a@b.co", resetCode: "123456", newPassword: GOOD });
   });
-  it("maps an expired/used/invalid code, a weak password and anything else", async () => {
-    const fail = (m: string) => api({ resetPassword: vi.fn().mockResolvedValue(`Password reset failed: ${m}`) });
-    expect(await submitNewPassword(input, fail("Invalid reset code"))).toEqual({ ok: false, error: "errInvalidCode" });
-    expect(await submitNewPassword(input, fail("Reset code has expired"))).toEqual({ ok: false, error: "errInvalidCode" });
-    expect(await submitNewPassword(input, fail("Password is too common"))).toEqual({ ok: false, error: "errWeak" });
-    expect(await submitNewPassword(input, fail("Internal server error"))).toEqual({ ok: false, error: "errGeneric" });
-    const thrown = api({ resetPassword: vi.fn().mockRejectedValue(new Error("net")) });
-    expect(await submitNewPassword(input, thrown)).toEqual({ ok: false, error: "errGeneric" });
+  it("maps a refused code, a weak password, a rate limit and anything else by the gateway's code", async () => {
+    const fail = (code?: string) =>
+      api({ resetPassword: vi.fn().mockRejectedValue(Object.assign(new Error("x"), code ? { code } : {})) });
+    expect(await submitNewPassword(input, fail("ADMIN_RESET_CODE_INVALID"))).toEqual({ ok: false, error: "errInvalidCode" });
+    expect(await submitNewPassword(input, fail("ADMIN_PASSWORD_WEAK"))).toEqual({ ok: false, error: "errWeak" });
+    expect(await submitNewPassword(input, fail("RATE_LIMITED"))).toEqual({ ok: false, error: "errRateLimited" });
+    expect(await submitNewPassword(input, fail())).toEqual({ ok: false, error: "errGeneric" });
   });
 });
 
