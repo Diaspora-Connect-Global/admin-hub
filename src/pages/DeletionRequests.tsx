@@ -41,7 +41,7 @@ export default function DeletionRequests() {
         {/* Header */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold text-foreground">{t("deletionRequests.title")}</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{t("deletionRequests.title")}</h1>
             <p className="text-muted-foreground">{t("deletionRequests.subtitle")}</p>
           </div>
         </div>

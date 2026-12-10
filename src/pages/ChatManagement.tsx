@@ -241,14 +241,14 @@ export default function ChatManagement() {
       <div className="space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-bold text-foreground">{t('chat.title')}</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground">{t('chat.title')}</h1>
           <p className="text-muted-foreground mt-1">
             Manage encrypted chat metadata. E2E encryption ensures message content is never accessible.
           </p>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid w-full grid-cols-4 lg:w-auto lg:inline-grid">
+          <TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-4 lg:h-10 lg:w-auto lg:inline-grid">
             <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
             <TabsTrigger value="flagged">Flagged Chats</TabsTrigger>
             <TabsTrigger value="private-replies">Private Replies</TabsTrigger>

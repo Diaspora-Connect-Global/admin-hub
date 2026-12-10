@@ -331,11 +331,11 @@ export default function RolesPermissions() {
 
   return (
     <AdminLayout>
-      <div className="p-6 space-y-6">
+      <div className="p-0 sm:p-6 space-y-6">
         {/* Header */}
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold text-foreground">
+            <h1 className="text-xl sm:text-2xl font-semibold text-foreground">
               {t("roles.title")}
             </h1>
             <p className="text-sm text-muted-foreground mt-1">
@@ -346,7 +346,7 @@ export default function RolesPermissions() {
 
         {/* Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="bg-secondary/50 border border-border">
+          <TabsList className="bg-secondary/50 border border-border h-auto w-full flex-wrap justify-start sm:w-auto">
             <TabsTrigger
               value="roles"
               className="gap-2 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
@@ -378,8 +378,8 @@ export default function RolesPermissions() {
 
           {/* Roles Tab */}
           <TabsContent value="roles" className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="relative max-w-sm">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="relative w-full sm:max-w-sm">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
                   placeholder="Search roles..."
@@ -529,8 +529,8 @@ export default function RolesPermissions() {
 
           {/* Admin Accounts Tab */}
           <TabsContent value="admins" className="space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="relative max-w-sm">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="relative w-full sm:max-w-sm">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
                   placeholder="Search by email or type..."
@@ -666,9 +666,9 @@ export default function RolesPermissions() {
             {selectedRole && (
               <>
                 {/* Toolbar */}
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="relative max-w-xs">
+                <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <div className="relative w-full sm:max-w-xs">
                       <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                       <Input
                         placeholder="Filter resources..."
@@ -681,7 +681,7 @@ export default function RolesPermissions() {
                       Editing: {selectedRole.name}
                     </Badge>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <Button
                       variant="outline"
                       className="gap-2"

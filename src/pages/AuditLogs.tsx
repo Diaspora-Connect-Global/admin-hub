@@ -219,10 +219,10 @@ export default function AuditLogs() {
 
   return (
     <AdminLayout>
-      <div className="p-6 space-y-6">
+      <div className="p-0 sm:p-6 space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-semibold text-foreground">{t('audit.title')}</h1>
+          <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{t('audit.title')}</h1>
           <p className="text-sm text-muted-foreground mt-1">
             Monitor platform activity and admin actions.
           </p>
@@ -230,7 +230,7 @@ export default function AuditLogs() {
 
         {/* Filters Bar */}
         <div className="flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 min-w-[200px] max-w-md">
+          <div className="relative w-full flex-1 sm:min-w-[200px] sm:max-w-md">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
               placeholder="Search by user, action, entity..."
@@ -243,7 +243,7 @@ export default function AuditLogs() {
           {/* Date Range */}
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" className="gap-2 min-w-[180px] justify-start">
+              <Button variant="outline" className="gap-2 w-full sm:w-auto sm:min-w-[180px] justify-start">
                 <CalendarIcon className="w-4 h-4" />
                 {dateRange === "all" ? "All Time" : 
                  dateRange === "today" ? "Today" :
@@ -301,7 +301,7 @@ export default function AuditLogs() {
 
           {/* Action Filter */}
           <Select value={actionFilter} onValueChange={(v) => { setActionFilter(v); setOffset(0); }}>
-            <SelectTrigger className="bg-secondary border-border w-[180px]">
+            <SelectTrigger className="bg-secondary border-border w-full sm:w-[180px]">
               <SelectValue placeholder="Action Type" />
             </SelectTrigger>
             <SelectContent className="bg-popover border-border">
@@ -445,7 +445,7 @@ export default function AuditLogs() {
         </div>
 
         {/* Pagination */}
-        <div className="flex items-center justify-between text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
           <span className="text-muted-foreground">
             Showing {offset + 1}–{Math.min(offset + PAGE_SIZE, total)} of {total} logs
           </span>
@@ -467,7 +467,7 @@ export default function AuditLogs() {
             </DialogHeader>
             {selectedLog && (
               <div className="space-y-4 mt-4">
-                <div className="grid grid-cols-2 gap-4 text-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                   <div>
                     <span className="text-muted-foreground block text-xs mb-1">Timestamp</span>
                     <span className="font-mono">{format(new Date(selectedLog.createdAt), "yyyy-MM-dd HH:mm:ss")}</span>
@@ -478,11 +478,11 @@ export default function AuditLogs() {
                       {selectedLog.action}
                     </Badge>
                   </div>
-                  <div className="col-span-2">
+                  <div className="sm:col-span-2">
                     <span className="text-muted-foreground block text-xs mb-1">{t('audit.user')}</span>
                     <span className="text-sm break-all">{actorOf(selectedLog, unknownUser)}</span>
                   </div>
-                  <div className="col-span-2">
+                  <div className="sm:col-span-2">
                     <span className="text-muted-foreground block text-xs mb-1">{t('audit.resource')}</span>
                     <span className="text-sm break-all">{resourceOf(selectedLog, unknownUser)}</span>
                     <span className="font-mono text-[11px] text-muted-foreground block break-all mt-0.5">

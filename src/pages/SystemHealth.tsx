@@ -265,7 +265,7 @@ export default function SystemHealth() {
         {/* Header */}
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">{t("systemHealth.title")}</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">{t("systemHealth.title")}</h1>
             <p className="text-muted-foreground">{t("systemHealth.serverStatus")}</p>
             <div className="mt-2 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1.5">
@@ -366,7 +366,7 @@ export default function SystemHealth() {
                 />
               </div>
               <Select value={statusFilter} onValueChange={setStatusFilter}>
-                <SelectTrigger className="w-[160px]">
+                <SelectTrigger className="w-full md:w-[160px]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent className="bg-popover">

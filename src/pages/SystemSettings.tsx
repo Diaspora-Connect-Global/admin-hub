@@ -383,10 +383,10 @@ export default function SystemSettings() {
 
   return (
     <AdminLayout>
-      <div className="p-6 space-y-6">
+      <div className="p-0 sm:p-6 space-y-6">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-semibold text-foreground">{t('settings.title')}</h1>
+          <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{t('settings.title')}</h1>
           <p className="text-sm text-muted-foreground mt-1">
             Control and configure global platform behavior.
           </p>
@@ -1145,7 +1145,7 @@ export default function SystemSettings() {
                 <CardContent className="space-y-6">
                   <div className="space-y-2">
                     <Label>FCM Server Key</Label>
-                    <div className="flex gap-2">
+                    <div className="flex flex-col gap-2 sm:flex-row">
                       <Input 
                         type="password"
                         placeholder="••••••••"
@@ -1319,7 +1319,7 @@ export default function SystemSettings() {
             {/* Community Types Section */}
             <Card className="border-border">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <CardTitle>Community Types</CardTitle>
                     <CardDescription>
@@ -1404,7 +1404,7 @@ export default function SystemSettings() {
             {/* Association Types Section */}
             <Card className="border-border">
               <CardHeader>
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <CardTitle>Association Types</CardTitle>
                     <CardDescription>

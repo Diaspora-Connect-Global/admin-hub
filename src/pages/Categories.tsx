@@ -106,9 +106,9 @@ export default function Categories() {
 
   return (
     <AdminLayout>
-      <div className="space-y-6 p-6">
+      <div className="space-y-6 p-0 sm:p-6">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-semibold text-foreground">
+          <h1 className="flex items-center gap-2 text-xl sm:text-2xl font-semibold text-foreground">
             <ListTree className="h-6 w-6 text-primary" />
             {t("taxonomy.page.title")}
           </h1>
@@ -125,7 +125,7 @@ export default function Categories() {
 
           <TabsContent value="list" className="space-y-4">
             <div className="flex flex-wrap items-end gap-4">
-              <div className="min-w-[14rem] flex-1 space-y-1.5">
+              <div className="min-w-0 w-full flex-1 space-y-1.5 sm:min-w-[14rem]">
                 <Label htmlFor="tax-search">{t("taxonomy.page.search")}</Label>
                 <div className="relative">
                   <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" aria-hidden="true" />

@@ -169,10 +169,10 @@ export default function UserManagement() {
         {/* Header */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold text-foreground">{t('users.title')}</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{t('users.title')}</h1>
             <p className="text-muted-foreground">{t('users.searchPlaceholder')}</p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="outline" disabled={selectedUsers.length === 0}>
@@ -204,8 +204,8 @@ export default function UserManagement() {
               <CardTitle className="text-sm font-medium">Filters</CardTitle>
             </CardHeader>
             <CardContent className="overflow-x-auto">
-              <div className="flex min-w-[920px] items-end gap-4">
-                <div className="w-56 space-y-2">
+              <div className="flex flex-col gap-4 md:min-w-[920px] md:flex-row md:items-end">
+                <div className="w-full space-y-2 md:w-56">
                   <Label className="text-xs text-muted-foreground">Community</Label>
                   <Select value={communityFilter} onValueChange={setCommunityFilter}>
                     <SelectTrigger><SelectValue placeholder="Select community..." /></SelectTrigger>
@@ -221,7 +221,7 @@ export default function UserManagement() {
                     </SelectContent>
                   </Select>
                 </div>
-                <div className="w-56 space-y-2">
+                <div className="w-full space-y-2 md:w-56">
                   <Label className="text-xs text-muted-foreground">Association</Label>
                   <Select value={associationFilter} onValueChange={setAssociationFilter}>
                     <SelectTrigger><SelectValue placeholder="Select association..." /></SelectTrigger>
@@ -248,7 +248,7 @@ export default function UserManagement() {
           {/* Main Table */}
           <Card className="glass">
               <CardHeader className="pb-3">
-                <div className="flex items-center gap-4">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
                   <div className="relative flex-1">
                     <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <Input placeholder="Name, email, phone, user ID" className="pl-10" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />

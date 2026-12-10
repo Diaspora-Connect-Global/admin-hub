@@ -549,14 +549,14 @@ export default function NotificationsBroadcasts() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-foreground">
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground">
               {t("notifications.title")}
             </h1>
             <p className="text-muted-foreground mt-1">
               Manage push notifications, in-app alerts, and system-wide broadcasts.
             </p>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={() => refetchBroadcasts()}>
               <RefreshCw className="mr-2 h-4 w-4" /> Refresh
             </Button>
@@ -567,7 +567,7 @@ export default function NotificationsBroadcasts() {
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="grid w-full grid-cols-3 lg:grid-cols-6 lg:w-auto lg:inline-grid">
+          <TabsList className="grid h-auto w-full grid-cols-2 sm:grid-cols-3 lg:h-10 lg:grid-cols-6 lg:w-auto lg:inline-grid">
             <TabsTrigger value="dashboard">Dashboard</TabsTrigger>
             <TabsTrigger value="push">Push</TabsTrigger>
             <TabsTrigger value="inapp">In-App</TabsTrigger>
@@ -584,7 +584,7 @@ export default function NotificationsBroadcasts() {
                 className="cursor-pointer hover:border-primary/30 transition-colors"
                 onClick={() => setActiveTab("broadcasts")}
               >
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
                   <CardTitle className="text-sm font-medium">Broadcasts Sent</CardTitle>
                   <Send className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
@@ -600,7 +600,7 @@ export default function NotificationsBroadcasts() {
                 className="cursor-pointer hover:border-primary/30 transition-colors"
                 onClick={() => setActiveTab("broadcasts")}
               >
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
                   <CardTitle className="text-sm font-medium">Total Campaigns</CardTitle>
                   <Megaphone className="h-4 w-4 text-muted-foreground" />
                 </CardHeader>
@@ -616,7 +616,7 @@ export default function NotificationsBroadcasts() {
                 className="cursor-pointer hover:border-warning/30 transition-colors border-warning/20"
                 onClick={() => setActiveTab("broadcasts")}
               >
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
                   <CardTitle className="text-sm font-medium">Pending</CardTitle>
                   <Clock className="h-4 w-4 text-warning" />
                 </CardHeader>
@@ -629,7 +629,7 @@ export default function NotificationsBroadcasts() {
               </Card>
 
               <Card className="hover:border-primary/30 transition-colors">
-                <CardHeader className="flex flex-row items-center justify-between pb-2">
+                <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
                   <CardTitle className="text-sm font-medium">Delivery Rate</CardTitle>
                   <CheckCircle className="h-4 w-4 text-success" />
                 </CardHeader>
@@ -886,7 +886,7 @@ export default function NotificationsBroadcasts() {
                     />
                   </div>
                   <Select value={pushStatusFilter} onValueChange={setPushStatusFilter}>
-                    <SelectTrigger className="w-[150px]">
+                    <SelectTrigger className="w-full sm:w-[150px]">
                       <SelectValue placeholder="Status" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1011,7 +1011,7 @@ export default function NotificationsBroadcasts() {
           {/* ───────── In-App Notifications Tab ───────────────────────────── */}
           <TabsContent value="inapp" className="space-y-4">
             <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
+              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
                 <div>
                   <CardTitle>In-App Notifications</CardTitle>
                   <CardDescription>
@@ -1044,7 +1044,7 @@ export default function NotificationsBroadcasts() {
                     value={inAppPriorityFilter}
                     onValueChange={setInAppPriorityFilter}
                   >
-                    <SelectTrigger className="w-[150px]">
+                    <SelectTrigger className="w-full sm:w-[150px]">
                       <SelectValue placeholder="Priority" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1168,7 +1168,7 @@ export default function NotificationsBroadcasts() {
           {/* ───────── Broadcasts Tab ─────────────────────────────────────── */}
           <TabsContent value="broadcasts" className="space-y-4">
             <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
+              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
                 <div>
                   <CardTitle>System Broadcasts</CardTitle>
                   <CardDescription>
@@ -1195,7 +1195,7 @@ export default function NotificationsBroadcasts() {
                     value={broadcastStatusFilter}
                     onValueChange={setBroadcastStatusFilter}
                   >
-                    <SelectTrigger className="w-[150px]">
+                    <SelectTrigger className="w-full sm:w-[150px]">
                       <SelectValue placeholder="Status" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1332,7 +1332,7 @@ export default function NotificationsBroadcasts() {
           {/* ───────── Templates Tab ──────────────────────────────────────── */}
           <TabsContent value="templates" className="space-y-4">
             <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
+              <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
                 <div>
                   <CardTitle>Notification Templates</CardTitle>
                   <CardDescription>
@@ -1356,7 +1356,7 @@ export default function NotificationsBroadcasts() {
                     />
                   </div>
                   <Select value={templateTypeFilter} onValueChange={setTemplateTypeFilter}>
-                    <SelectTrigger className="w-[150px]">
+                    <SelectTrigger className="w-full sm:w-[150px]">
                       <SelectValue placeholder="Type" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1370,7 +1370,7 @@ export default function NotificationsBroadcasts() {
                     value={templateStatusFilter}
                     onValueChange={setTemplateStatusFilter}
                   >
-                    <SelectTrigger className="w-[150px]">
+                    <SelectTrigger className="w-full sm:w-[150px]">
                       <SelectValue placeholder="Status" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1817,7 +1817,7 @@ export default function NotificationsBroadcasts() {
                 onChange={(e) => setBroadcastForm((f) => ({ ...f, body: e.target.value }))}
               />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Channels</Label>
                 <div className="space-y-2">
@@ -1920,7 +1920,7 @@ export default function NotificationsBroadcasts() {
                 onChange={(e) => setTemplateForm((f) => ({ ...f, name: e.target.value }))}
               />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Type</Label>
                 <Select
@@ -2049,7 +2049,7 @@ export default function NotificationsBroadcasts() {
                 onChange={(e) => setInAppForm((f) => ({ ...f, body: e.target.value }))}
               />
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Type</Label>
                 <Select
@@ -2085,7 +2085,7 @@ export default function NotificationsBroadcasts() {
                 </Select>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Target Audience</Label>
                 <Select

@@ -23,10 +23,10 @@ export default function OtpDeliverySettings() {
 
   return (
     <AdminLayout>
-      <div className="p-6 space-y-6">
-        <div className="flex items-start justify-between gap-4">
+      <div className="p-0 sm:p-6 space-y-6">
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
           <div>
-            <h1 className="text-2xl font-semibold text-foreground flex items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-semibold text-foreground flex items-center gap-2">
               <Send className="w-6 h-6 text-primary" />
               OTP Delivery
             </h1>

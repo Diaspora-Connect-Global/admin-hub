@@ -240,11 +240,11 @@ export default function AiConfiguration() {
 
   return (
     <AdminLayout>
-      <div className="p-6 space-y-6">
+      <div className="p-0 sm:p-6 space-y-6">
         {/* Header */}
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
           <div>
-            <h1 className="text-2xl font-semibold text-foreground flex items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-semibold text-foreground flex items-center gap-2">
               <Brain className="w-6 h-6 text-primary" />
               AI Configuration
             </h1>
@@ -336,7 +336,7 @@ export default function AiConfiguration() {
         {/* Classifier Config */}
         <Card className="bg-card border-border">
           <CardHeader>
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
               <div>
                 <CardTitle className="text-lg flex items-center gap-2">
                   Classifier Config
@@ -536,7 +536,7 @@ export default function AiConfiguration() {
             {/* Active job */}
             {activeJobId && (
               <div className="rounded-md border border-border bg-secondary/50 p-4 space-y-3">
-                <div className="flex items-center justify-between gap-4">
+                <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                   <div>
                     <p className="text-sm font-medium">Backfill job</p>
                     <p className="text-xs text-muted-foreground">
@@ -544,7 +544,7 @@ export default function AiConfiguration() {
                       {job?.dryRun ? " • dry-run" : ""}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {job?.status === "RUNNING" && (
                       <StatusBadge variant="info">Running</StatusBadge>
                     )}
@@ -568,7 +568,7 @@ export default function AiConfiguration() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-3 text-sm">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
                   <div>
                     <p className="text-xs text-muted-foreground">Processed</p>
                     <p className="font-semibold">{job?.processed ?? 0}</p>

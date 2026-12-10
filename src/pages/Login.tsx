@@ -278,7 +278,7 @@ export default function Login() {
       <div className="hidden lg:flex flex-1 items-center justify-center bg-gradient-to-br from-primary/10 via-primary/5 to-background p-12">
         <div className="max-w-lg text-center space-y-6">
           <div className="text-8xl">🌍</div>
-          <h2 className="text-3xl font-bold text-foreground">
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
             Connect Your Community
           </h2>
           <p className="text-lg text-muted-foreground">

@@ -263,7 +263,7 @@ export default function UserDetail() {
             </Avatar>
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-2xl font-semibold text-foreground">{displayName}</h1>
+                <h1 className="text-xl sm:text-2xl font-semibold text-foreground">{displayName}</h1>
                 <AccountStatusBadge {...status} />
                 {profile.isVerified && (
                   <StatusBadge variant="info">{t("users.verified")}</StatusBadge>

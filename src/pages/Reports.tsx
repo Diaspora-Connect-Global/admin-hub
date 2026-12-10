@@ -427,12 +427,12 @@ export default function Reports() {
         {/* Header */}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-foreground">{t('reports.title')}</h1>
+            <h1 className="text-xl sm:text-2xl font-bold text-foreground">{t('reports.title')}</h1>
             <p className="text-muted-foreground">
               Generate, view, and export detailed reports on platform activity and performance.
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button variant="outline" size="sm" className="gap-2" onClick={handleRefresh}>
               <RefreshCw className="h-4 w-4" />
               Refresh
@@ -468,7 +468,7 @@ export default function Reports() {
         {/* Top Bar Filters */}
         <div className="glass rounded-xl p-4">
           <div className="flex flex-col gap-4 md:flex-row md:items-center">
-            <div className="relative flex-1 max-w-md">
+            <div className="relative w-full flex-1 md:max-w-md">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 placeholder="Search reports..."
@@ -477,9 +477,9 @@ export default function Reports() {
                 className="pl-10 bg-background/50 border-border/50"
               />
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Select value={reportType} onValueChange={setReportType}>
-                <SelectTrigger className="w-[200px] bg-background/50 border-border/50">
+                <SelectTrigger className="w-full sm:w-[200px] bg-background/50 border-border/50">
                   <SelectValue placeholder="Report Type" />
                 </SelectTrigger>
                 <SelectContent className="bg-card border-border">
