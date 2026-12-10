@@ -6,6 +6,7 @@
 import { adminClient } from "./client";
 import { ADMIN_LOGIN, LOGOUT } from "./operations";
 import { exchangeRefreshTokenForSession } from "./refreshAccessToken";
+import { completeAdminTwoFactorLogin, toSecurityError, type AdminLoginPayload } from "./accountSecurity";
 import { getAccessToken, clearSession } from "@/stores/session";
 import { decodeJwt } from "@/lib/jwt";
 import { logger } from "@/lib/logger";
@@ -80,67 +81,89 @@ export interface LoginError {
   message: string;
 }
 
-interface AdminLoginMutationData {
-  adminLogin: {
-    success: boolean;
-    message: string | null;
-    error: string | null;
-    accessToken: string | null;
-    refreshToken: string | null;
-    admin: {
-      id: string;
-      userId: string;
-      scopeType: string;
-      scopeId: string | null;
-      isActive: boolean;
-      role: {
-        id: string;
-        name: string;
-        scopeType: string;
-        permissions: string[];
-        description: string | null;
-      } | null;
-    } | null;
+/** The password was right and this admin has a second step: no tokens yet, only a challenge. */
+export interface TwoFactorChallenge {
+  method: "EMAIL" | "TOTP";
+  /** Opaque, single-use, short-lived: held in component state only, never stored. */
+  token: string;
+  emailMasked: string | null;
+}
+
+export type LoginResult =
+  | { ok: true; data: LoginResponse; twoFactor?: undefined }
+  | { ok: true; twoFactor: TwoFactorChallenge; data?: undefined }
+  | { ok: false; error: LoginError };
+
+function toLoginResult(data: AdminLoginPayload, email: string): LoginResult {
+  if (data.requiresTwoFactor && data.twoFactorToken) {
+    return {
+      ok: true,
+      twoFactor: {
+        method: data.twoFactorMethod === "TOTP" ? "TOTP" : "EMAIL",
+        token: data.twoFactorToken,
+        emailMasked: data.twoFactorEmailMasked ?? null,
+      },
+    };
+  }
+  if (!data.success || !data.accessToken) {
+    const message = data.error ?? data.message ?? "Login failed";
+    return { ok: false, error: { code: "LOGIN_FAILED", message } };
+  }
+
+  logTokenRoleDiagnostics(data.accessToken, data.admin ?? null);
+
+  return {
+    ok: true,
+    data: {
+      accessToken: data.accessToken,
+      refreshToken: data.refreshToken ?? null,
+      email,
+      admin: data.admin ?? null,
+    },
   };
 }
 
-export async function login(
-  email: string,
-  password: string
-): Promise<{ ok: true; data: LoginResponse } | { ok: false; error: LoginError }> {
+export async function login(email: string, password: string): Promise<LoginResult> {
   try {
-    const result = await adminClient.mutate<AdminLoginMutationData>({
+    const result = await adminClient.mutate<{ adminLogin: AdminLoginPayload }>({
       mutation: ADMIN_LOGIN,
       variables: { input: { email, password } },
     });
 
     const data = result.data?.adminLogin;
-    const gqlErrors = (result as { errors?: Array<{ message: string }> }).errors;
+    const gqlErrors = (result as { errors?: Array<{ message: string; extensions?: { code?: string } }> }).errors;
     if (!data) {
-      const msg = gqlErrors?.[0]?.message ?? result.error?.message ?? "Login failed";
-      return { ok: false, error: { code: "LOGIN_FAILED", message: msg } };
+      const first = gqlErrors?.[0];
+      const msg = first?.message ?? result.error?.message ?? "Login failed";
+      return { ok: false, error: { code: first?.extensions?.code ?? "LOGIN_FAILED", message: msg } };
     }
 
-    if (!data.success || !data.accessToken) {
-      const message = data.error ?? data.message ?? "Login failed";
-      return { ok: false, error: { code: "LOGIN_FAILED", message } };
-    }
-
-    logTokenRoleDiagnostics(data.accessToken, data.admin ?? null);
-
-    return {
-      ok: true,
-      data: {
-        accessToken: data.accessToken,
-        refreshToken: data.refreshToken ?? null,
-        email,
-        admin: data.admin ?? null,
-      },
-    };
+    return toLoginResult(data, email);
   } catch (e) {
     const err = e as { graphQLErrors?: Array<{ message: string }>; message?: string };
     const message = err.graphQLErrors?.[0]?.message ?? err.message ?? "Network error";
     return { ok: false, error: { code: "LOGIN_FAILED", message } };
+  }
+}
+
+/**
+ * Second sign-in step. Success is exactly a normal sign-in; a refusal carries the gateway's
+ * `extensions.code` (ADMIN_2FA_CODE_INVALID, ADMIN_2FA_CODE_EXPIRED, ...) in `error.code`.
+ */
+export async function completeTwoFactorLogin(
+  email: string,
+  twoFactorToken: string,
+  code: string,
+): Promise<LoginResult> {
+  try {
+    const payload = await completeAdminTwoFactorLogin(twoFactorToken, code);
+    const r = toLoginResult(payload, email);
+    // A second challenge here would loop forever; treat anything but tokens as a failure.
+    if (r.ok && !r.data) return { ok: false, error: { code: "LOGIN_FAILED", message: "Login failed" } };
+    return r;
+  } catch (e) {
+    const err = toSecurityError(e);
+    return { ok: false, error: { code: err.code ?? "LOGIN_FAILED", message: err.message } };
   }
 }
 

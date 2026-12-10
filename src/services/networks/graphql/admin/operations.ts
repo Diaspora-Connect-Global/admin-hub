@@ -323,6 +323,10 @@ export const ADMIN_LOGIN = gql`
       error
       accessToken
       refreshToken
+      requiresTwoFactor
+      twoFactorMethod
+      twoFactorToken
+      twoFactorEmailMasked
       admin {
         id
         userId
@@ -1054,6 +1058,8 @@ export interface AdminAccount {
   email: string;
   status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
   adminType: "SYSTEM_ADMIN" | "COMMUNITY_ADMIN" | "ASSOCIATION_ADMIN" | "MODERATOR";
+  /** NONE | EMAIL | TOTP; absent when the gateway does not send it. */
+  twoFactorMethod?: string | null;
   roles: Array<{
     id: string;
     roleType: string;
@@ -1116,6 +1122,7 @@ export const LIST_ADMINS = gql`
         email
         status
         adminType
+        twoFactorMethod
         roles {
           id
           roleType
