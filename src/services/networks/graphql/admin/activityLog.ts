@@ -10,7 +10,7 @@ import { gql } from "@apollo/client";
 
 export type ActivityLogActorKind = "USER" | "PLATFORM_ADMIN" | "ORG_ADMIN" | "ANONYMOUS";
 export type ActivityLogOutcome = "SUCCESS" | "FAILURE";
-export type ActivityLogOperationType = "MUTATION" | "QUERY" | "REST";
+export type ActivityLogOperationType = "MUTATION" | "QUERY" | "REST" | "CLIENT";
 
 export interface ActivityLogEntry {
   id: string;

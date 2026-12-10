@@ -2597,7 +2597,8 @@
     "operationType": {
       "MUTATION": "Änderung",
       "QUERY": "Lesen",
-      "REST": "REST-Aufruf"
+      "REST": "REST-Aufruf",
+      "CLIENT": "Geöffnete Seiten"
     },
     "range": {
       "all": "Gesamter Zeitraum",
@@ -2622,7 +2623,17 @@
       "arguments": "Argumente",
       "noArguments": "Es wurden keine Argumente aufgezeichnet.",
       "openActor": "Person öffnen, die es getan hat",
-      "openTarget": "Person öffnen, an der es getan wurde"
+      "openTarget": "Person öffnen, an der es getan wurde",
+      "route": "Seite",
+      "timeOnPage": "Zeit auf der Seite (sichtbar)",
+      "totalTime": "Gesamtzeit auf der Seite"
+    },
+    "pageView": "Seite geöffnet",
+    "timeOnPageShort": "{{time}} auf der Seite",
+    "duration": {
+      "s": "{{s}} s",
+      "ms": "{{m}} Min. {{s}} s",
+      "hm": "{{h}} Std. {{m}} Min."
     }
   }
 }

@@ -17,7 +17,7 @@ import type {
 const ALL = "all";
 const ACTOR_KINDS: ActivityLogActorKind[] = ["USER", "PLATFORM_ADMIN", "ORG_ADMIN", "ANONYMOUS"];
 const OUTCOMES: ActivityLogOutcome[] = ["SUCCESS", "FAILURE"];
-const OPERATIONS: ActivityLogOperationType[] = ["MUTATION", "QUERY", "REST"];
+const OPERATIONS: ActivityLogOperationType[] = ["MUTATION", "QUERY", "REST", "CLIENT"];
 const RANGES = ["all", "today", "7days", "30days"] as const;
 type Range = (typeof RANGES)[number];
 

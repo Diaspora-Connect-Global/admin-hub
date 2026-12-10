@@ -2597,7 +2597,8 @@
     "operationType": {
       "MUTATION": "Modification",
       "QUERY": "Lecture",
-      "REST": "Appel REST"
+      "REST": "Appel REST",
+      "CLIENT": "Pages ouvertes"
     },
     "range": {
       "all": "Toute la période",
@@ -2622,7 +2623,17 @@
       "arguments": "Arguments",
       "noArguments": "Aucun argument n’a été enregistré.",
       "openActor": "Ouvrir la personne à l’origine de l’action",
-      "openTarget": "Ouvrir la personne concernée"
+      "openTarget": "Ouvrir la personne concernée",
+      "route": "Page",
+      "timeOnPage": "Temps sur la page (visible)",
+      "totalTime": "Temps total sur la page"
+    },
+    "pageView": "Page ouverte",
+    "timeOnPageShort": "{{time}} sur la page",
+    "duration": {
+      "s": "{{s}} s",
+      "ms": "{{m}} min {{s}} s",
+      "hm": "{{h}} h {{m}} min"
     }
   }
 }

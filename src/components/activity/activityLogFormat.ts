@@ -56,3 +56,38 @@ export function formatActivityTime(iso: string, locale: string): string {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? "—" : d.toLocaleString(locale, { dateStyle: "medium", timeStyle: "medium" });
 }
+
+export interface ClientSummary {
+  route: string;
+  visibleMs: number | null;
+  totalMs: number | null;
+}
+
+const asMs = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null);
+
+/** Route + timings of a browser page view (operationType CLIENT), read from the sanitised args. */
+export function clientSummary(argsJson: string | null | undefined, linkedRecord: string): ClientSummary {
+  let a: Record<string, unknown> = {};
+  try {
+    const p = JSON.parse(argsJson || "{}");
+    if (p && typeof p === "object") a = p as Record<string, unknown>;
+  } catch {
+    /* fall through to the empty summary */
+  }
+  const route = typeof a.route === "string" ? maskIds(a.route, linkedRecord) : "";
+  return { route, visibleMs: asMs(a.visibleMs), totalMs: asMs(a.totalMs) };
+}
+
+type Tr = (key: string, opts?: Record<string, unknown>) => string;
+
+/** "45 s", "2 min 14 s", "1 h 05 min". */
+export function formatDuration(ms: number | null, t: Tr): string {
+  if (ms === null) return "—";
+  const total = Math.round(ms / 1000);
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total % 3600) / 60);
+  const s = total % 60;
+  if (h > 0) return t("activity.duration.hm", { h, m: String(m).padStart(2, "0") });
+  if (m > 0) return t("activity.duration.ms", { m, s });
+  return t("activity.duration.s", { s });
+}

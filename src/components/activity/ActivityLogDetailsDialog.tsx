@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import type { ActivityLogEntry } from "@/services/networks/graphql/admin/activityLog";
-import { argsToRows, formatActivityTime, maskIds } from "./activityLogFormat";
+import { argsToRows, clientSummary, formatActivityTime, formatDuration, maskIds } from "./activityLogFormat";
 import { ActorKindBadge, OutcomeBadge } from "./ActivityBadges";
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -27,13 +27,15 @@ export function ActivityLogDetailsDialog({
   const linked = t("activity.linkedRecord");
   const mask = (s: string | null | undefined) => (s ? maskIds(s, linked) : "—");
   const rows = entry ? argsToRows(entry.argsJson, linked) : [];
+  const client = entry?.operationType === "CLIENT" ? clientSummary(entry.argsJson, linked) : null;
+  const actionLabel = entry ? (client ? t("activity.pageView") : mask(entry.actionLabel)) : "";
 
   return (
     <Dialog open={!!entry} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="max-h-[90vh] w-[calc(100vw-1.5rem)] max-w-xl overflow-y-auto bg-card border-border">
         <DialogHeader>
           <DialogTitle>{t("activity.details.title")}</DialogTitle>
-          <DialogDescription>{entry ? mask(entry.actionLabel) : ""}</DialogDescription>
+          <DialogDescription>{actionLabel}</DialogDescription>
         </DialogHeader>
         {entry && (
           <div className="space-y-4">
@@ -49,7 +51,7 @@ export function ActivityLogDetailsDialog({
                 <ActorKindBadge kind={entry.actorKind} className="mt-1" />
               </Field>
               <Field label={t("activity.col.action")}>
-                <div>{mask(entry.actionLabel)}</div>
+                <div>{actionLabel}</div>
                 <div className="font-mono text-xs text-muted-foreground">{mask(entry.action)}</div>
               </Field>
               <Field label={t("activity.col.target")}>
@@ -58,6 +60,15 @@ export function ActivityLogDetailsDialog({
                   <div className="text-xs text-muted-foreground">{mask(entry.targetType)}</div>
                 )}
               </Field>
+              {client && (
+                <>
+                  <Field label={t("activity.details.route")}>
+                    <span className="font-mono text-xs">{client.route || "—"}</span>
+                  </Field>
+                  <Field label={t("activity.details.timeOnPage")}>{formatDuration(client.visibleMs, t)}</Field>
+                  <Field label={t("activity.details.totalTime")}>{formatDuration(client.totalMs, t)}</Field>
+                </>
+              )}
               <Field label={t("activity.details.operation")}>{t(`activity.operationType.${entry.operationType}`)}</Field>
               <Field label={t("activity.col.app")}>{mask(entry.clientApp)}</Field>
               <Field label={t("activity.col.ip")}>

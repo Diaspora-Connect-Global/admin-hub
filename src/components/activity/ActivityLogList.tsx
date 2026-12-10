@@ -8,7 +8,7 @@ import { Loader2 } from "lucide-react";
 import type { ActivityLogEntry } from "@/services/networks/graphql/admin/activityLog";
 import { useActivityLog } from "@/hooks/admin/useActivityLog";
 import type { ActivityLogFilter } from "@/services/networks/graphql/admin/activityLog";
-import { formatActivityTime, maskIds } from "./activityLogFormat";
+import { clientSummary, formatActivityTime, formatDuration, maskIds } from "./activityLogFormat";
 import { ActorKindBadge, OutcomeBadge } from "./ActivityBadges";
 import { ActivityLogDetailsDialog } from "./ActivityLogDetailsDialog";
 
@@ -25,7 +25,15 @@ export function ActivityLogList({ filter }: { filter: ActivityLogFilter }) {
   const mask = (s: string | null | undefined) => (s ? maskIds(s, linked) : "");
 
   const actorOf = (e: ActivityLogEntry) => mask(e.actorLabel) || t("common.unknownUser");
-  const targetOf = (e: ActivityLogEntry) => mask(e.targetLabel) || mask(e.targetType) || "—";
+  // A page view reads "Opened page" + its route pattern + time on page; other rows as recorded.
+  const actionOf = (e: ActivityLogEntry) => (e.operationType === "CLIENT" ? t("activity.pageView") : mask(e.actionLabel));
+  const targetOf = (e: ActivityLogEntry) => {
+    if (e.operationType !== "CLIENT") return mask(e.targetLabel) || mask(e.targetType) || "—";
+    const c = clientSummary(e.argsJson, linked);
+    return [c.route || "—", c.visibleMs !== null ? t("activity.timeOnPageShort", { time: formatDuration(c.visibleMs, t) }) : ""]
+      .filter(Boolean)
+      .join(" · ");
+  };
 
   if (log.loading) return <LoadingState rows={6} />;
   if (log.error) return <ErrorState message={friendlyErrorMessage(log.error)} onRetry={() => log.refetch()} />;
@@ -45,7 +53,7 @@ export function ActivityLogList({ filter }: { filter: ActivityLogFilter }) {
               className="w-full min-w-0 rounded-lg border border-border bg-card p-3 text-left hover:bg-secondary/50"
             >
               <div className="flex items-start justify-between gap-2">
-                <span className="min-w-0 break-words text-sm font-medium">{mask(e.actionLabel)}</span>
+                <span className="min-w-0 break-words text-sm font-medium">{actionOf(e)}</span>
                 <OutcomeBadge outcome={e.outcome} className="shrink-0" />
               </div>
               <div className="mt-1 break-words text-xs text-muted-foreground">
@@ -97,8 +105,8 @@ export function ActivityLogList({ filter }: { filter: ActivityLogFilter }) {
                   <ActorKindBadge kind={e.actorKind} className="mt-1" />
                 </TableCell>
                 <TableCell className="max-w-[200px] text-sm">
-                  <span className="block truncate" title={mask(e.actionLabel)}>
-                    {mask(e.actionLabel)}
+                  <span className="block truncate" title={actionOf(e)}>
+                    {actionOf(e)}
                   </span>
                 </TableCell>
                 <TableCell className="max-w-[220px] text-sm">

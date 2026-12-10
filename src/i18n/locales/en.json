@@ -2597,7 +2597,8 @@
     "operationType": {
       "MUTATION": "Change",
       "QUERY": "Read",
-      "REST": "REST call"
+      "REST": "REST call",
+      "CLIENT": "Pages opened"
     },
     "range": {
       "all": "All time",
@@ -2622,7 +2623,17 @@
       "arguments": "Arguments",
       "noArguments": "No arguments were recorded.",
       "openActor": "Open the person who did it",
-      "openTarget": "Open the person it was done to"
+      "openTarget": "Open the person it was done to",
+      "route": "Page",
+      "timeOnPage": "Time on page (visible)",
+      "totalTime": "Total time on page"
+    },
+    "pageView": "Opened page",
+    "timeOnPageShort": "{{time}} on page",
+    "duration": {
+      "s": "{{s}} s",
+      "ms": "{{m}} min {{s}} s",
+      "hm": "{{h}} h {{m}} min"
     }
   }
 }

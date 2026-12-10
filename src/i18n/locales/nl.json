@@ -2597,7 +2597,8 @@
     "operationType": {
       "MUTATION": "Wijziging",
       "QUERY": "Lezen",
-      "REST": "REST-aanroep"
+      "REST": "REST-aanroep",
+      "CLIENT": "Geopende pagina’s"
     },
     "range": {
       "all": "Alle tijd",
@@ -2622,7 +2623,17 @@
       "arguments": "Argumenten",
       "noArguments": "Er zijn geen argumenten vastgelegd.",
       "openActor": "Open de persoon die het deed",
-      "openTarget": "Open de persoon bij wie het gedaan werd"
+      "openTarget": "Open de persoon bij wie het gedaan werd",
+      "route": "Pagina",
+      "timeOnPage": "Tijd op de pagina (zichtbaar)",
+      "totalTime": "Totale tijd op de pagina"
+    },
+    "pageView": "Pagina geopend",
+    "timeOnPageShort": "{{time}} op de pagina",
+    "duration": {
+      "s": "{{s}} s",
+      "ms": "{{m}} min {{s}} s",
+      "hm": "{{h}} u {{m}} min"
     }
   }
 }
