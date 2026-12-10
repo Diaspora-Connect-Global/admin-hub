@@ -12,6 +12,7 @@ import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 import { RequireSystemAdmin } from "@/components/auth/RequireSystemAdmin";
 import { RequireOrgApplicationReviewer } from "@/components/auth/RequireOrgApplicationReviewer";
 import { TokenExpiryMonitor } from "@/components/auth/TokenExpiryMonitor";
+import ActivityTracker from "@/components/ActivityTracker";
 import "@/i18n";
 // Eager: small, needed immediately
 import Login from "./pages/Login";
@@ -81,6 +82,7 @@ const App = () => (
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <ActivityTracker />
             <TokenExpiryMonitor />
             <Suspense fallback={<PageFallback />}>
               <Routes>
