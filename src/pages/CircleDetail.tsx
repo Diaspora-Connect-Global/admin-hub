@@ -261,14 +261,14 @@ export default function CircleDetail() {
 
         {/* Header */}
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-          <div className="flex items-center gap-3">
+          <div className="flex min-w-0 items-center gap-3">
             <Avatar className="h-14 w-14">
               <AvatarImage src={circle.avatarUrl ?? undefined} />
               <AvatarFallback>{initialsOf(circle.name)}</AvatarFallback>
             </Avatar>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="text-2xl font-semibold tracking-tight">{circle.name}</h1>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{circle.name}</h1>
                 <StatusBadge variant={circleStatusVariant(circle.status)}>
                   {t(`circles.statusValue.${circle.status}`, circle.status)}
                 </StatusBadge>
@@ -417,7 +417,7 @@ export default function CircleDetail() {
                       return (
                         <div
                           key={key}
-                          className="flex items-center justify-between rounded-md border border-border px-3 py-2"
+                          className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2"
                         >
                           <span className="text-xs text-muted-foreground">
                             {t(`circlePlans.entitlementKey.${key}`, key)}

@@ -309,7 +309,7 @@ export default function CirclePlans() {
       <div className="space-y-6">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight">{t("circlePlans.title")}</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight">{t("circlePlans.title")}</h1>
             <p className="text-sm text-muted-foreground">{t("circlePlans.subtitle")}</p>
           </div>
           <Button onClick={() => setCreateOpen(true)}>
@@ -474,7 +474,7 @@ export default function CirclePlans() {
                       return (
                         <div
                           key={key}
-                          className="flex items-center justify-between rounded-md border border-border px-3 py-2"
+                          className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-2"
                         >
                           <span className="text-xs text-muted-foreground">
                             {t(`circlePlans.entitlementKey.${key}`, key)}
@@ -710,7 +710,7 @@ export default function CirclePlans() {
             </div>
 
             {entKind === "BOOL" ? (
-              <div className="flex items-center justify-between rounded-md border border-border px-3 py-3">
+              <div className="flex items-center justify-between gap-3 rounded-md border border-border px-3 py-3">
                 <Label htmlFor="ent-bool" className="cursor-pointer">
                   {t(`circlePlans.entitlementKey.${entForm.key}`, entForm.key)}
                 </Label>
