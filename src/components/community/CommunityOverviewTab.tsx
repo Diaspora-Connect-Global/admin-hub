@@ -156,7 +156,7 @@ export function CommunityOverviewTab({
         <div className="space-y-4">
           <Card className="glass">
             <CardHeader className="pb-2">
-              <div gap->
+              <div className="flex items-center justify-between gap-2">
                 <div>
                   <CardTitle className="text-base">
                     Linked Associations
@@ -184,7 +184,7 @@ export function CommunityOverviewTab({
                 <>
                   <div className="space-y-2">
                     {linkedAssociations.map((assoc) => (
-                      <div key={assoc.id} gap->
+                      <div key={assoc.id} className="flex items-start justify-between gap-2 p-2 rounded-lg bg-muted/50">
                         <div className="flex items-start gap-2 min-w-0">
                           <Building2 className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
                           <div className="min-w-0">
