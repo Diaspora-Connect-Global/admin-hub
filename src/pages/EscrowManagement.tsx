@@ -321,7 +321,7 @@ export default function EscrowManagement() {
       <div className="space-y-6 animate-fade-in">
         {/* Header */}
         <div>
-          <h1 className="text-2xl font-bold text-foreground">{t('escrow.title')}</h1>
+          <h1 className="text-xl sm:text-2xl font-bold text-foreground">{t('escrow.title')}</h1>
           <p className="text-muted-foreground">{t('escrow.searchPlaceholder')}</p>
         </div>
 
@@ -346,7 +346,7 @@ export default function EscrowManagement() {
                 setPage(1);
               }}
             >
-              <SelectTrigger className="w-[160px] bg-card border-border">
+              <SelectTrigger className="w-full sm:w-[160px] bg-card border-border">
                 <SelectValue placeholder="Status" />
               </SelectTrigger>
               <SelectContent>
@@ -468,11 +468,11 @@ export default function EscrowManagement() {
           </div>
 
           {/* Pagination */}
-          <div className="flex items-center justify-between px-4 py-3 border-t border-border">
+          <div className="flex flex-col gap-2 px-4 py-3 border-t border-border sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-muted-foreground">
               Showing {filteredEscrows.length} of {total} escrows
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant="outline"
                 size="sm"
@@ -519,14 +519,14 @@ export default function EscrowManagement() {
             </SheetHeader>
 
             <Tabs defaultValue="overview" className="mt-6">
-              <TabsList className="bg-muted/50">
+              <TabsList className="h-auto flex-wrap justify-start bg-muted/50">
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="history">Transaction History</TabsTrigger>
                 <TabsTrigger value="attachments">Attachments</TabsTrigger>
               </TabsList>
 
               <TabsContent value="overview" className="space-y-4 mt-4">
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <Label className="text-muted-foreground text-xs">Total Amount</Label>
                     <p className="text-foreground font-semibold">
@@ -624,7 +624,7 @@ export default function EscrowManagement() {
 
               <TabsContent value="history" className="mt-4">
                 <div className="space-y-4">
-                  <div className="flex justify-between items-center">
+                  <div className="flex justify-between gap-3 items-center">
                     <h4 className="text-sm font-medium text-foreground">Transaction History</h4>
                     <Button variant="outline" size="sm">
                       <Download className="h-4 w-4 mr-2" /> Export CSV
@@ -667,7 +667,7 @@ export default function EscrowManagement() {
 
               <TabsContent value="attachments" className="mt-4">
                 <div className="space-y-4">
-                  <div className="flex justify-between items-center">
+                  <div className="flex justify-between gap-3 items-center">
                     <h4 className="text-sm font-medium text-foreground">Attachments / Proof</h4>
                     <Button variant="outline" size="sm">
                       <Upload className="h-4 w-4 mr-2" /> Upload File

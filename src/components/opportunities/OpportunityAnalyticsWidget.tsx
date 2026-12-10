@@ -21,7 +21,7 @@ export function OpportunityAnalyticsWidget({
   onOpenApplicantsDrawer,
 }: OpportunityAnalyticsWidgetProps) {
   return (
-    <div className="w-80 flex-shrink-0 space-y-4">
+    <div className="w-full flex-shrink-0 space-y-4 sm:w-80">
       {/* Quick Analytics */}
       <Card>
         <CardHeader className="pb-3">

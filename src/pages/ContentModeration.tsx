@@ -505,7 +505,7 @@ export default function ContentModeration() {
               </SelectContent>
             </Select>
           </div>
-          <Button variant="outline" size="sm" className="mt-5" onClick={() => {
+          <Button variant="outline" size="sm" className="sm:mt-5" onClick={() => {
             setContentTypeFilter("all");
             setStatusFilter("all");
           }}>
