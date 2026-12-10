@@ -103,7 +103,7 @@ export function CommunityOverviewTab({
                 <p className="text-muted-foreground text-xs">Type</p>
                 <p>{community.communityType?.name ?? "—"}</p>
               </div>
-              <div className="col-span-2">
+              <div className="sm:col-span-2">
                 <p className="text-muted-foreground text-xs">Countries served</p>
                 <div className="flex items-center gap-2 flex-wrap">
                   <Globe className="h-3 w-3 text-muted-foreground shrink-0" />
@@ -115,7 +115,7 @@ export function CommunityOverviewTab({
                 </div>
               </div>
               {community.embassyCountry && community.locationCountry && (
-                <div className="col-span-2">
+                <div className="sm:col-span-2">
                   <p className="text-muted-foreground text-xs">Embassy</p>
                   <p>
                     {iso2OrLabelToDisplayName(community.embassyCountry)} →{" "}
@@ -123,7 +123,7 @@ export function CommunityOverviewTab({
                   </p>
                 </div>
               )}
-              <div className="col-span-2">
+              <div className="sm:col-span-2">
                 <p className="text-muted-foreground text-xs">Description</p>
                 <p>{community.description ?? "—"}</p>
               </div>
@@ -140,7 +140,7 @@ export function CommunityOverviewTab({
                 <p>{community.updatedAt ?? "—"}</p>
               </div>
               {(community.contactEmail || community.contactPhone || community.website) && (
-                <div className="col-span-2 space-y-1">
+                <div className="sm:col-span-2 space-y-1">
                   <p className="text-muted-foreground text-xs">Contact</p>
                   <p className="text-sm">
                     {community.contactEmail && <span>{community.contactEmail}</span>}
