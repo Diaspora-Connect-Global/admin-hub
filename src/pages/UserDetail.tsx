@@ -50,6 +50,7 @@ import { UserGroupsTab } from "@/components/user/UserGroupsTab";
 import { UserOpportunitiesTab } from "@/components/user/UserOpportunitiesTab";
 import { UserTransactionsTab } from "@/components/user/UserTransactionsTab";
 import { UserEnforcementTab } from "@/components/user/UserEnforcementTab";
+import { UserActivityTab } from "@/components/user/UserActivityTab";
 import { ArrowLeft, Ban, Gavel, Key, Loader2, MoreHorizontal, Pause, Play, ShieldOff } from "lucide-react";
 
 const PAGE_SIZE = 20;
@@ -386,6 +387,7 @@ export default function UserDetail() {
               </TabsTrigger>
               <TabsTrigger value="transactions">{t("users.detail.tabs.transactions")}</TabsTrigger>
               <TabsTrigger value="enforcement">{t("users.detail.tabs.enforcement")}</TabsTrigger>
+              <TabsTrigger value="activity">{t("users.detail.tabs.activity")}</TabsTrigger>
             </TabsList>
           </ScrollArea>
 
@@ -465,6 +467,8 @@ export default function UserDetail() {
             adminEmailById={adminEmailById}
             t={t}
           />
+
+          {userId && <UserActivityTab userId={userId} />}
         </Tabs>
       </div>
 
