@@ -44,6 +44,7 @@ import {
   AlertTriangle,
   Lock,
   Loader2,
+  ShieldOff,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -59,6 +60,10 @@ import { UpdateAdminStatusModal } from "@/components/admin/UpdateAdminStatusModa
 import { AssignRoleModal } from "@/components/admin/AssignRoleModal";
 import type { AdminAccount, RoleDefinition } from "@/services/networks/graphql/admin";
 import { friendlyErrorMessage } from "@/lib/graphqlErrors";
+import { useAdminAuth } from "@/hooks/auth/useAdminAuth";
+import { canResetTwoFactor } from "@/lib/adminSecurity";
+import { TwoFactorBadge } from "@/components/admin/TwoFactorBadge";
+import { ResetTwoFactorDialog } from "@/components/admin/ResetTwoFactorDialog";
 
 const resources = [
   { id: "users", label: "Users" },
@@ -106,6 +111,8 @@ const emptyPermissionMatrix = buildPermissionMatrix([]);
 export default function RolesPermissions() {
   const { toast } = useToast();
   const { t } = useTranslation();
+  const { hasPlatformRole, adminProfile, userEmail } = useAdminAuth();
+  const [resetTwoFactorTarget, setResetTwoFactorTarget] = useState<{ id: string; email: string } | null>(null);
   const [activeTab, setActiveTab] = useState("roles");
   const [selectedRole, setSelectedRole] = useState<RoleDefinition | null>(null);
   const [selectedAdmin, setSelectedAdmin] = useState<AdminAccount | null>(null);
@@ -561,6 +568,7 @@ export default function RolesPermissions() {
                       <TableHead className="text-muted-foreground">Type</TableHead>
                       <TableHead className="text-muted-foreground">Status</TableHead>
                       <TableHead className="text-muted-foreground">Roles</TableHead>
+                      <TableHead className="text-muted-foreground">{t("adminSecurity.twoFactor.columnTitle")}</TableHead>
                       <TableHead className="text-muted-foreground">Created</TableHead>
                       <TableHead className="text-muted-foreground text-right">
                         Actions
@@ -598,6 +606,9 @@ export default function RolesPermissions() {
                               </span>
                             )}
                           </div>
+                        </TableCell>
+                        <TableCell>
+                          <TwoFactorBadge method={admin.twoFactorMethod} />
                         </TableCell>
                         <TableCell className="text-muted-foreground">
                           {admin.createdAt
@@ -638,6 +649,18 @@ export default function RolesPermissions() {
                               >
                                 <Plus className="w-4 h-4" /> Assign Role
                               </DropdownMenuItem>
+                              {canResetTwoFactor({
+                                hasPlatformRole,
+                                target: admin,
+                                me: { adminId: adminProfile?.id, email: userEmail },
+                              }) && (
+                                <DropdownMenuItem
+                                  className="gap-2"
+                                  onClick={() => setResetTwoFactorTarget({ id: admin.id, email: admin.email })}
+                                >
+                                  <ShieldOff className="w-4 h-4" /> {t("adminSecurity.admins.reset")}
+                                </DropdownMenuItem>
+                              )}
                               {admin.roles && admin.roles.length > 0 && (
                                 <DropdownMenuItem
                                   className="gap-2 text-destructive"
@@ -1026,6 +1049,12 @@ export default function RolesPermissions() {
             refetchAdmins();
             setSelectedAdmin(null);
           }}
+        />
+
+        <ResetTwoFactorDialog
+          target={resetTwoFactorTarget}
+          onClose={() => setResetTwoFactorTarget(null)}
+          onDone={() => refetchAdmins()}
         />
 
         <AssignRoleModal
