@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, Wallet, Settings, Bell, FileText, HeadphonesIcon, Shield, Store, Key, Activity, MessageSquare, Calendar, Briefcase, Landmark, CircleDot, ListChecks, ClipboardCheck } from "lucide-react";
+import { LayoutDashboard, Users, Wallet, Settings, Bell, FileText, HeadphonesIcon, Shield, Store, Key, Activity, MessageSquare, Calendar, Briefcase, Landmark, CircleDot, ListChecks, ClipboardCheck, ScrollText } from "lucide-react";
 import { isNavItemVisible, type NavViewer, type NavVisibilityRules } from "@/lib/navVisibility";
 import { pathMatches, visibleSectionTabs, type SectionId } from "@/lib/navSections";
 
@@ -99,6 +99,8 @@ const navGroups: NavGroup[] = [
       { id: "system_settings", titleKey: "nav.settings", icon: Settings, path: "/settings" },
       { id: "roles_permissions", titleKey: "nav.roles", icon: Key, path: "/roles" },
       { id: "audit_logs", titleKey: "nav.audit", icon: FileText, path: "/audit" },
+      // Every recorded user and admin action; same audience as the audit log (system admins).
+      { id: "activity_log", titleKey: "nav.activityLog", icon: ScrollText, path: "/activity-log" },
       { id: "system_health", titleKey: "nav.systemHealth", icon: Activity, path: "/health" },
     ],
   },

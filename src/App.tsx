@@ -45,6 +45,7 @@ const PostManagement = lazyRoute(() => import("./pages/PostManagement"));
 const DisputesResolution = lazyRoute(() => import("./pages/DisputesResolution"));
 const SystemSettings = lazyRoute(() => import("./pages/SystemSettings"));
 const AuditLogs = lazyRoute(() => import("./pages/AuditLogs"));
+const ActivityLog = lazyRoute(() => import("./pages/ActivityLog"));
 const RolesPermissions = lazyRoute(() => import("./pages/RolesPermissions"));
 const Reports = lazyRoute(() => import("./pages/Reports"));
 const ChatManagement = lazyRoute(() => import("./pages/ChatManagement"));
@@ -121,6 +122,7 @@ const App = () => (
                   <Route path="/settings/categories" element={<Categories />} />
                   <Route path="/notifications" element={<NotificationsBroadcasts />} />
                   <Route path="/audit" element={<AuditLogs />} />
+                  <Route path="/activity-log" element={<ActivityLog />} />
                   <Route path="/support" element={<SupportTicketing />} />
                   <Route path="/support/case-types" element={<CaseTypeConfig />} />
                   <Route path="/moderation" element={<ContentModeration />} />

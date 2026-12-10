@@ -53,7 +53,7 @@ describe("AdminSidebar", () => {
       "/moderation", "/events", "/opportunities",
       "/vendors", "/escrow",
       "/support", "/chats", "/notifications",
-      "/settings", "/roles", "/audit", "/health",
+      "/settings", "/roles", "/audit", "/activity-log", "/health",
     ]);
   });
 
