@@ -2707,6 +2707,12 @@
       "passwordFailed": "Wir konnten Ihr Passwort nicht ändern. Prüfen Sie Ihr aktuelles Passwort und versuchen Sie es erneut."
     },
     "twoFactor": {
+      "prompt": {
+        "title": "Schützen Sie Ihr Administratorkonto",
+        "body": "Die Bestätigung in zwei Schritten fügt der Anmeldung eine zweite Prüfung hinzu, sodass ein gestohlenes Passwort allein diese Konsole nicht öffnet. Die Einrichtung dauert etwa eine Minute.",
+        "turnOn": "Bestätigung in zwei Schritten aktivieren",
+        "later": "Später erinnern"
+      },
       "title": "Bestätigung in zwei Schritten",
       "intro": "Fügt der Anmeldung einen Einmalcode hinzu, sodass ein gestohlenes Passwort allein nicht ausreicht, um in Ihr Konto zu gelangen.",
       "loadError": "Wir konnten den Status der Bestätigung in zwei Schritten nicht laden.",

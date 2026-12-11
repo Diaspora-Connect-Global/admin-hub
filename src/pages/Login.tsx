@@ -13,6 +13,7 @@ import { consumeSignOutReason, writeStoredActivity } from "@/lib/idleSessionChan
 import { login as authLogin, completeTwoFactorLogin, type LoginResponse, type TwoFactorChallenge } from "@/services/networks/graphql/admin";
 import { TwoFactorLoginStep } from "@/components/auth/TwoFactorLoginStep";
 import { setAccessToken, setRefreshToken, setUserId, setUserEmail, setAdminProfile } from "@/stores/session";
+import { clearTwoFactorPromptSeen } from "@/lib/twoFactorPrompt";
 import { useSessionStore } from "@/stores/sessionStore";
 import { useSessionStoreHydrated } from "@/hooks/useSessionStoreHydrated";
 import { SessionHydrationFallback } from "@/components/auth/SessionHydrationFallback";
@@ -96,6 +97,7 @@ export default function Login() {
 
   /** Everything a successful sign-in does, whether or not it needed a second step. */
   const finishSignIn = (data: LoginResponse) => {
+    clearTwoFactorPromptSeen(); // a new sign-in session may show the two-step recommendation again
     writeStoredActivity(Date.now()); // a fresh sign-in is activity (a stale value must not sign it straight out)
     setAccessToken(data.accessToken);
     setRefreshToken(data.refreshToken ?? null);

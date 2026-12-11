@@ -2707,6 +2707,12 @@
       "passwordFailed": "Nous n'avons pas pu changer votre mot de passe. Vérifiez votre mot de passe actuel et réessayez."
     },
     "twoFactor": {
+      "prompt": {
+        "title": "Protégez votre compte administrateur",
+        "body": "La vérification en deux étapes ajoute un second contrôle à la connexion : un mot de passe volé ne suffit plus pour ouvrir cette console. La configuration prend environ une minute.",
+        "turnOn": "Activer la vérification en deux étapes",
+        "later": "Me le rappeler plus tard"
+      },
       "title": "Vérification en deux étapes",
       "intro": "Ajoute un code à usage unique à la connexion, pour qu'un mot de passe volé ne suffise pas à accéder à votre compte.",
       "loadError": "Nous n'avons pas pu charger l'état de la vérification en deux étapes.",

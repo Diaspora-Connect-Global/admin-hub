@@ -2707,6 +2707,12 @@
       "passwordFailed": "We konden je wachtwoord niet wijzigen. Controleer je huidige wachtwoord en probeer het opnieuw."
     },
     "twoFactor": {
+      "prompt": {
+        "title": "Beveilig uw beheerdersaccount",
+        "body": "Verificatie in twee stappen voegt bij het inloggen een tweede controle toe, zodat een gestolen wachtwoord alleen deze console niet opent. Het instellen duurt ongeveer een minuut.",
+        "turnOn": "Verificatie in twee stappen inschakelen",
+        "later": "Herinner me later"
+      },
       "title": "Verificatie in twee stappen",
       "intro": "Voegt een eenmalige code toe aan het aanmelden, zodat een gestolen wachtwoord alleen niet genoeg is om in je account te komen.",
       "loadError": "We konden de status van verificatie in twee stappen niet laden.",

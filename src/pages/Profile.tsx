@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { AdminLayout } from "@/components/layout/AdminLayout";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,8 @@ export default function Profile() {
   const [profile, setProfile] = useState<AdminProfile | null>(null);
   const [failed, setFailed] = useState(false);
   const mounted = useRef(true);
+  const { hash } = useLocation();
+  const twoFactorRef = useRef<HTMLDivElement>(null);
 
   const load = useCallback(async () => {
     setFailed(false);
@@ -32,6 +35,13 @@ export default function Profile() {
       mounted.current = false;
     };
   }, [load]);
+
+  // Arriving from the two-step recommendation: bring the card into view once it has rendered.
+  useEffect(() => {
+    if (hash !== "#two-factor") return;
+    const id = window.setTimeout(() => twoFactorRef.current?.scrollIntoView?.({ block: "center" }), 150);
+    return () => window.clearTimeout(id);
+  }, [hash]);
 
   return (
     <AdminLayout>
@@ -59,7 +69,9 @@ export default function Profile() {
         )}
         {profile && <PersonalDetailsCard profile={profile} />}
         <PasswordCard />
-        <TwoFactorCard />
+        <div id="two-factor" ref={twoFactorRef} className="scroll-mt-24">
+          <TwoFactorCard />
+        </div>
       </div>
     </AdminLayout>
   );

@@ -2707,6 +2707,12 @@
       "passwordFailed": "No hemos podido cambiar tu contraseña. Comprueba la contraseña actual e inténtalo de nuevo."
     },
     "twoFactor": {
+      "prompt": {
+        "title": "Protege tu cuenta de administrador",
+        "body": "La verificación en dos pasos añade una segunda comprobación al iniciar sesión, de modo que una contraseña robada no basta para abrir esta consola. Se configura en un minuto aproximadamente.",
+        "turnOn": "Activar la verificación en dos pasos",
+        "later": "Recordármelo más tarde"
+      },
       "title": "Verificación en dos pasos",
       "intro": "Añade un código de un solo uso al inicio de sesión, de modo que una contraseña robada no baste para entrar en tu cuenta.",
       "loadError": "No hemos podido cargar el estado de la verificación en dos pasos.",

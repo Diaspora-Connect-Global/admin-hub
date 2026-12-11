@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { clearTwoFactorPromptSeen } from "@/lib/twoFactorPrompt";
 import { onLocalSignOut } from "@/lib/idleSessionChannel";
 
 export const SESSION_STORAGE_KEY = "admin-hub-session";
@@ -57,6 +58,7 @@ export const useSessionStore = create<SessionState>()(
       setUserEmail: (email) => set({ userEmail: email ?? null }),
       setAdminProfile: (adminProfile) => set({ adminProfile: adminProfile ?? null }),
       clearSession: () => {
+        clearTwoFactorPromptSeen();
         set({ adminProfile: null, accessToken: null, sessionId: null, refreshToken: null, userId: null, devUserId: null, userEmail: null });
         onLocalSignOut();
       },

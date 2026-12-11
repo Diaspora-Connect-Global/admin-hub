@@ -3,6 +3,7 @@ import { useSessionStore } from "@/stores/sessionStore";
 import { logRouteAccessDenied } from "@/services/core/audit";
 import { useSessionStoreHydrated } from "@/hooks/useSessionStoreHydrated";
 import { SessionHydrationFallback } from "@/components/auth/SessionHydrationFallback";
+import { TwoFactorRecommendationModal } from "@/components/auth/TwoFactorRecommendationModal";
 import { ErrorBoundary } from "@/components/ui/ErrorBoundary";
 
 /**
@@ -27,6 +28,7 @@ export function ProtectedRoute() {
   return (
     <ErrorBoundary>
       <Outlet />
+      <TwoFactorRecommendationModal />
     </ErrorBoundary>
   );
 }

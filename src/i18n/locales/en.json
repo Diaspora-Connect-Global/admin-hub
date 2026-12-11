@@ -2707,6 +2707,12 @@
       "passwordFailed": "We couldn't change your password. Check your current password and try again."
     },
     "twoFactor": {
+      "prompt": {
+        "title": "Protect your admin account",
+        "body": "Two-step verification adds a second check when you sign in, so a stolen password alone cannot open this console. It takes about a minute to set up.",
+        "turnOn": "Turn on two-step verification",
+        "later": "Remind me later"
+      },
       "title": "Two-step verification",
       "intro": "Adds a one-time code to signing in, so a stolen password alone is not enough to get into your account.",
       "loadError": "We couldn't load your two-step verification status.",
