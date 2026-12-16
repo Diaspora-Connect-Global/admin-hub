@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { OpportunityCategory, OpportunityType } from "@/types/opportunities";
+import { CompensationType, OpportunityCategory, OpportunityType } from "@/types/opportunities";
 import {
   defaultCategoryForType,
   getSubCategoryOptions,
+  payTypeAfterTypeChange,
 } from "./opportunityTaxonomy";
 
 describe("opportunity taxonomy", () => {
@@ -22,5 +23,17 @@ describe("opportunity taxonomy", () => {
     const values = getSubCategoryOptions(OpportunityCategory.EMPLOYMENT_CAREER).map((o) => o.value);
     expect(values).not.toContain("internships");
     expect(values).toEqual(["vocational-training", "graduate-trainee-programs", "career-fairs"]);
+  });
+
+  it("pre-fills a stipend for an internship and undoes it when the type changes again", () => {
+    const { INTERNSHIP, EMPLOYMENT, VOLUNTEER, FELLOWSHIP } = OpportunityType;
+    const { STIPEND, SALARY } = CompensationType;
+    expect(payTypeAfterTypeChange(EMPLOYMENT, INTERNSHIP, "")).toBe(STIPEND);
+    expect(payTypeAfterTypeChange(EMPLOYMENT, INTERNSHIP, SALARY)).toBe(SALARY);
+    expect(payTypeAfterTypeChange(INTERNSHIP, VOLUNTEER, STIPEND)).toBe("");
+    expect(payTypeAfterTypeChange(INTERNSHIP, EMPLOYMENT, STIPEND)).toBe("");
+    expect(payTypeAfterTypeChange(INTERNSHIP, FELLOWSHIP, STIPEND)).toBe(STIPEND);
+    expect(payTypeAfterTypeChange(INTERNSHIP, EMPLOYMENT, SALARY)).toBe(SALARY);
+    expect(payTypeAfterTypeChange(FELLOWSHIP, EMPLOYMENT, STIPEND)).toBe(STIPEND);
   });
 });

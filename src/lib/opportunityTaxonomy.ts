@@ -12,7 +12,7 @@
  * the slug here (not a pretty label) is what makes those sub-tabs resolve to
  * real content. Do not change a `value` without changing the matching public slug.
  */
-import { OpportunityType, OpportunityCategory } from "@/types/opportunities";
+import { CompensationType, OpportunityType, OpportunityCategory } from "@/types/opportunities";
 
 export interface CategoryOption {
   value: OpportunityCategory;
@@ -82,4 +82,19 @@ export const defaultCategoryForType: Record<OpportunityType, OpportunityCategory
   [OpportunityType.INITIATIVE]:  OpportunityCategory.GOVERNMENT_EMBASSY_INITIATIVES,
   [OpportunityType.GRANT]:       OpportunityCategory.FUNDING_GRANTS,
   [OpportunityType.VOLUNTEER]:   OpportunityCategory.VOLUNTEERING_SOCIAL_IMPACT,
+};
+
+/**
+ * An internship is paid as a stipend, so picking that type pre-fills STIPEND when no pay type is
+ * chosen yet. Leaving it undoes the pre-fill: the pay field is hidden for some types but still
+ * saved, so a volunteer role or a job would otherwise be stored as a stipend.
+ */
+export const payTypeAfterTypeChange = (
+  from: OpportunityType,
+  to: OpportunityType,
+  current: CompensationType | "",
+): CompensationType | "" => {
+  if (to === OpportunityType.INTERNSHIP) return current || CompensationType.STIPEND;
+  const leavingStipend = from === OpportunityType.INTERNSHIP && current === CompensationType.STIPEND;
+  return leavingStipend && to !== OpportunityType.FELLOWSHIP ? "" : current;
 };

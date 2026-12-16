@@ -63,6 +63,7 @@ import {
   OPPORTUNITY_CATEGORIES,
   getSubCategoryOptions,
   defaultCategoryForType,
+  payTypeAfterTypeChange,
 } from "@/lib/opportunityTaxonomy";
 
 const NONE_SELECTED = "__NONE__";
@@ -179,8 +180,7 @@ export function CreateEditOpportunityModal({
   // Picking a type pre-fills the category (admin can still override it below).
   const handleTypeChange = (v: OpportunityType) => {
     setType(v);
-    // An internship is paid as a stipend; pre-fill it only when no pay type is chosen yet.
-    if (v === OpportunityType.INTERNSHIP && !compensationType) setCompensationType(CompensationType.STIPEND);
+    setCompensationType(payTypeAfterTypeChange(type, v, compensationType));
     const nextCategory = defaultCategoryForType[v];
     setCategory(nextCategory);
     // Sub-category options depend on the category — reset to avoid a stale value.
