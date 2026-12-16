@@ -558,6 +558,7 @@ export default function Opportunities() {
             <SelectContent>
               <SelectItem value="all">{t.allTypes}</SelectItem>
               <SelectItem value="EMPLOYMENT">{t.employment || "Employment"}</SelectItem>
+              <SelectItem value="INTERNSHIP">{t.internship || "Internship"}</SelectItem>
               <SelectItem value="CONTRACT">{t.contract || "Contract"}</SelectItem>
               <SelectItem value="VOLUNTEER">{t.volunteer || "Volunteer"}</SelectItem>
               <SelectItem value="SCHOLARSHIP">{t.scholarship || "Scholarship"}</SelectItem>

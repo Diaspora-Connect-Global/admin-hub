@@ -76,6 +76,7 @@ export function OpportunitiesTable({
 
   const typeLabels: Record<OpportunityType, string> = {
     EMPLOYMENT: t.employment || "Employment",
+    INTERNSHIP: t.internship || "Internship",
     VOLUNTEER: t.volunteer,
     SCHOLARSHIP: t.scholarship,
     FELLOWSHIP: t.fellowship || "Fellowship",

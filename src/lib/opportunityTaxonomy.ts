@@ -51,7 +51,6 @@ export interface SubCategoryOption {
  */
 export const SUBCATEGORIES_BY_CATEGORY: Partial<Record<OpportunityCategory, SubCategoryOption[]>> = {
   [OpportunityCategory.EMPLOYMENT_CAREER]: [
-    { value: "internships",               label: "Internships" },
     { value: "vocational-training",       label: "Apprenticeships / Vocational Training" },
     { value: "graduate-trainee-programs", label: "Graduate Trainee Programs" },
     { value: "career-fairs",              label: "Career Fairs" },
@@ -74,6 +73,7 @@ export const getSubCategoryOptions = (category: OpportunityCategory): SubCategor
  */
 export const defaultCategoryForType: Record<OpportunityType, OpportunityCategory> = {
   [OpportunityType.EMPLOYMENT]:  OpportunityCategory.EMPLOYMENT_CAREER,
+  [OpportunityType.INTERNSHIP]:  OpportunityCategory.EMPLOYMENT_CAREER,
   [OpportunityType.CONTRACT]:    OpportunityCategory.EMPLOYMENT_CAREER,
   [OpportunityType.SCHOLARSHIP]: OpportunityCategory.EDUCATION_TRAINING,
   [OpportunityType.PROGRAM]:     OpportunityCategory.EDUCATION_TRAINING,

@@ -48,6 +48,7 @@ const statusMap = {
 
 const typeLabels: Record<OpportunityType, string> = {
   EMPLOYMENT: "Employment",
+  INTERNSHIP: "Internship",
   VOLUNTEER: "Volunteer",
   SCHOLARSHIP: "Scholarship",
   FELLOWSHIP: "Fellowship",

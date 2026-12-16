@@ -179,6 +179,8 @@ export function CreateEditOpportunityModal({
   // Picking a type pre-fills the category (admin can still override it below).
   const handleTypeChange = (v: OpportunityType) => {
     setType(v);
+    // An internship is paid as a stipend; pre-fill it only when no pay type is chosen yet.
+    if (v === OpportunityType.INTERNSHIP && !compensationType) setCompensationType(CompensationType.STIPEND);
     const nextCategory = defaultCategoryForType[v];
     setCategory(nextCategory);
     // Sub-category options depend on the category — reset to avoid a stale value.
@@ -405,7 +407,8 @@ export function CreateEditOpportunityModal({
   const subCategoryOptions = getSubCategoryOptions(category);
 
   // ── Type-aware field visibility & labels ──────────────────────────────────
-  const isEmploymentLike = type === OpportunityType.EMPLOYMENT || type === OpportunityType.CONTRACT;
+  const isEmploymentLike = type === OpportunityType.EMPLOYMENT || type === OpportunityType.INTERNSHIP || type === OpportunityType.CONTRACT;
+  const isInternship     = type === OpportunityType.INTERNSHIP;
   const isFellowship     = type === OpportunityType.FELLOWSHIP;
   const isVolunteer      = type === OpportunityType.VOLUNTEER;
   const isProgram        = type === OpportunityType.PROGRAM;
@@ -432,7 +435,7 @@ export function CreateEditOpportunityModal({
   // Compensation — shown for most types but labelled differently
   const showCompensation = isEmploymentLike || isFellowship || isGrant || isScholarship || isInvestment;
   const compensationLabel =
-    isFellowship            ? "Stipend"
+    isFellowship || isInternship ? "Stipend"
     : isGrant || isScholarship ? "Funding Amount"
     : isInvestment          ? "Investment Range"
     : "Compensation";
@@ -479,6 +482,7 @@ export function CreateEditOpportunityModal({
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value={OpportunityType.EMPLOYMENT}>Employment</SelectItem>
+                      <SelectItem value={OpportunityType.INTERNSHIP}>Internship</SelectItem>
                       <SelectItem value={OpportunityType.CONTRACT}>Contract</SelectItem>
                       <SelectItem value={OpportunityType.VOLUNTEER}>Volunteer</SelectItem>
                       <SelectItem value={OpportunityType.SCHOLARSHIP}>Scholarship</SelectItem>
