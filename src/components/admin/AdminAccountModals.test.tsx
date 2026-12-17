@@ -88,4 +88,47 @@ describe("CreateAdminModal", () => {
     expect(screen.queryByRole("alert")).toBeNull();
     expect(button("Create Admin").disabled).toBe(false);
   });
+
+  const pick = (label: string, option: string) => {
+    fireEvent.keyDown(screen.getByRole("combobox", { name: label }), { key: "Enter" });
+    fireEvent.click(screen.getByRole("option", { name: option }));
+  };
+  const scope = () => screen.getByRole("combobox", { name: "Scope Type" }).textContent;
+
+  it("creates a System Admin: the scope becomes Global and no community id is sent", async () => {
+    create.mockResolvedValue({ data: { createAdmin: { success: true, admin: { id: "adm-2" } } } });
+    const onSuccess = vi.fn();
+    render(<CreateAdminModal isOpen admins={[holder]} onClose={vi.fn()} onSuccess={onSuccess} />);
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "new@b.org" } });
+    fireEvent.change(screen.getByLabelText("Password"), { target: { value: "Adinkra!Gold2026" } });
+    // Typed for a community first, then switched to System Admin.
+    fireEvent.change(screen.getByLabelText(/Scope ID/), { target: { value: COMMUNITY } });
+    pick("Admin Type", "System Admin");
+    expect(scope()).toBe("Global");
+    expect(screen.queryByLabelText(/Scope ID/)).toBeNull();
+
+    fireEvent.click(button("Create Admin"));
+    await waitFor(() => expect(onSuccess).toHaveBeenCalledWith({ id: "adm-2" }));
+    expect(create).toHaveBeenCalledWith({
+      variables: {
+        input: {
+          email: "new@b.org", password: "Adinkra!Gold2026",
+          adminType: "SYSTEM_ADMIN", scopeType: "GLOBAL", scopeId: undefined,
+        },
+      },
+    });
+  });
+
+  it("the scope follows the type, and a Moderator keeps the chosen one", () => {
+    render(<CreateAdminModal isOpen admins={[]} onClose={vi.fn()} onSuccess={vi.fn()} />);
+    expect(scope()).toBe("Community");
+    pick("Admin Type", "Association Admin");
+    expect(scope()).toBe("Association");
+    pick("Admin Type", "Moderator");
+    expect(scope()).toBe("Association");
+    pick("Admin Type", "System Admin");
+    expect(scope()).toBe("Global");
+    pick("Admin Type", "Moderator");
+    expect(scope()).toBe("Community");
+  });
 });

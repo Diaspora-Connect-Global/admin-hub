@@ -37,6 +37,14 @@ const ROLE_LABEL: Record<AdminRoleType, string> = {
   MODERATOR: "Moderator",
 };
 
+/** Each type works in one place; a Moderator keeps the community or association already chosen. */
+const scopeFor = (type: AdminRoleType, current: AdminScopeType): AdminScopeType => {
+  if (type === "SYSTEM_ADMIN") return "GLOBAL";
+  if (type === "ASSOCIATION_ADMIN") return "ASSOCIATION";
+  if (type === "COMMUNITY_ADMIN" || current === "GLOBAL") return "COMMUNITY";
+  return current;
+};
+
 interface CreateAdminModalProps {
   isOpen: boolean;
   /** The admins already loaded, to see which roles are taken. */
@@ -112,7 +120,7 @@ export function CreateAdminModal({
             password: formData.password,
             adminType: formData.adminType,
             scopeType: formData.scopeType,
-            scopeId: formData.scopeId || undefined,
+            scopeId: (formData.scopeType !== "GLOBAL" && formData.scopeId) || undefined,
           },
         },
       });
@@ -192,9 +200,14 @@ export function CreateAdminModal({
             <Label htmlFor="adminType">Admin Type</Label>
             <Select
               value={formData.adminType}
-              onValueChange={(value) =>
-                setFormData({ ...formData, adminType: value as AdminRoleType })
-              }
+              onValueChange={(value) => {
+                const adminType = value as AdminRoleType;
+                setFormData({
+                  ...formData,
+                  adminType,
+                  scopeType: scopeFor(adminType, formData.scopeType),
+                });
+              }}
               disabled={isLoading}
             >
               <SelectTrigger id="adminType">
