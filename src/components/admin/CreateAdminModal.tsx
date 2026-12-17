@@ -30,14 +30,24 @@ type AdminRoleType =
 
 type AdminScopeType = "GLOBAL" | "COMMUNITY" | "ASSOCIATION";
 
+const ROLE_LABEL: Record<AdminRoleType, string> = {
+  SYSTEM_ADMIN: "System Admin",
+  COMMUNITY_ADMIN: "Community Admin",
+  ASSOCIATION_ADMIN: "Association Admin",
+  MODERATOR: "Moderator",
+};
+
 interface CreateAdminModalProps {
   isOpen: boolean;
+  /** The admins already loaded, to see which roles are taken. */
+  admins: AdminAccount[];
   onClose: () => void;
   onSuccess: (admin: AdminAccount) => void;
 }
 
 export function CreateAdminModal({
   isOpen,
+  admins,
   onClose,
   onSuccess,
 }: CreateAdminModalProps) {
@@ -50,6 +60,18 @@ export function CreateAdminModal({
     scopeType: "COMMUNITY" as AdminScopeType,
     scopeId: "",
   });
+
+  // A community or association has one holder of each of these roles; the server refuses a second.
+  const roleTaken =
+    formData.scopeType !== "GLOBAL" &&
+    admins.some((a) =>
+      (a.roles ?? []).some(
+        (role) =>
+          role.roleType === formData.adminType &&
+          role.scopeType === formData.scopeType &&
+          role.scopeId === formData.scopeId.trim().toLowerCase(),
+      ),
+    );
 
   const handleCreateAdmin = async () => {
     // Validation
@@ -230,13 +252,21 @@ export function CreateAdminModal({
               />
             </div>
           )}
+
+          {roleTaken && (
+            <p role="alert" className="text-sm text-destructive">
+              This {formData.scopeType === "COMMUNITY" ? "community" : "association"} already has an admin with the{" "}
+              {ROLE_LABEL[formData.adminType]} role. Choose another type, or remove the role from the current admin
+              first.
+            </p>
+          )}
         </div>
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={isLoading}>
             Cancel
           </Button>
-          <Button onClick={handleCreateAdmin} disabled={isLoading}>
+          <Button onClick={handleCreateAdmin} disabled={isLoading || roleTaken}>
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Create Admin
           </Button>

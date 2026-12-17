@@ -1081,7 +1081,8 @@ export interface CreateAdminInput {
 
 export interface UpdateAdminStatusInput {
   adminId: string;
-  status: "ACTIVE" | "INACTIVE" | "SUSPENDED";
+  status: "ACTIVE" | "SUSPENDED";
+  /** Required by the server when suspending. */
   reason?: string;
 }
 

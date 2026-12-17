@@ -69,7 +69,8 @@ export function AssignRoleModal({
             adminId: admin.id,
             roleType,
             scopeType,
-            scopeId: scopeType === "GLOBAL" ? undefined : scopeId.trim(),
+            // The API requires the field; a global role has an empty scope.
+            scopeId: scopeType === "GLOBAL" ? "" : scopeId.trim(),
           },
         },
       });

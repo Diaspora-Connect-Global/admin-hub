@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -22,7 +22,7 @@ import { useUpdateAdminStatus } from "@/hooks/admin/useAdminAccounts";
 import type { AdminAccount } from "@/services/networks/graphql/admin";
 import { Loader2 } from "lucide-react";
 
-type AdminStatus = "ACTIVE" | "INACTIVE" | "SUSPENDED";
+type AdminStatus = "ACTIVE" | "SUSPENDED";
 
 interface UpdateAdminStatusModalProps {
   admin: AdminAccount | null;
@@ -41,6 +41,15 @@ export function UpdateAdminStatusModal({
   const [isLoading, setIsLoading] = useState(false);
   const [status, setStatus] = useState<AdminStatus>("ACTIVE");
   const [reason, setReason] = useState("");
+  // The server refuses a suspension without a reason.
+  const reasonMissing = status === "SUSPENDED" && !reason.trim();
+
+  // Opens on the change that can be made: suspend an active account, reactivate a suspended one.
+  useEffect(() => {
+    if (!isOpen) return;
+    setStatus(admin?.status === "ACTIVE" ? "SUSPENDED" : "ACTIVE");
+    setReason("");
+  }, [isOpen, admin]);
 
   const handleUpdateStatus = async () => {
     if (!admin) return;
@@ -106,14 +115,15 @@ export function UpdateAdminStatusModal({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="ACTIVE">Active</SelectItem>
-                <SelectItem value="INACTIVE">Inactive</SelectItem>
                 <SelectItem value="SUSPENDED">Suspended</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div>
-            <Label htmlFor="reason">Reason (Optional)</Label>
+            <Label htmlFor="reason">
+              {status === "SUSPENDED" ? "Reason" : "Reason (Optional)"}
+            </Label>
             <Textarea
               id="reason"
               placeholder="Provide a reason for this status change..."
@@ -129,7 +139,7 @@ export function UpdateAdminStatusModal({
           <Button variant="outline" onClick={onClose} disabled={isLoading}>
             Cancel
           </Button>
-          <Button onClick={handleUpdateStatus} disabled={isLoading}>
+          <Button onClick={handleUpdateStatus} disabled={isLoading || reasonMissing}>
             {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
             Update Status
           </Button>

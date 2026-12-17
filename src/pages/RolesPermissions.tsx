@@ -1035,6 +1035,7 @@ export default function RolesPermissions() {
         {/* Modals */}
         <CreateAdminModal
           isOpen={createAdminOpen}
+          admins={admins}
           onClose={() => setCreateAdminOpen(false)}
           onSuccess={() => {
             refetchAdmins();
